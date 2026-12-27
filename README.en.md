@@ -2,15 +2,38 @@
 
 [npm](https://www.npmjs.com/package/vibe-awards) · [中文说明](README.md) · [Live demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
-**Turn a moment in your coding chats into something worth sharing.** Vibe Awards reads local Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity history. Ask your agent to invent a format, or use the offline awards show.
+**Turn real AI chats into a personal letter, a practical review or an original awards show.** Vibe Awards reads local Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity history. Ask your agent to invent a format, or use the offline awards show.
 
 ![A postcard about a flicker on a night map, made from fictional sessions](https://gdutxiaoxu.github.io/vibe-awards/creative-en.jpg)
 
 In January, “hold off on coding” meant discussing a night map. In April, it meant reproducing a flash of white. Open `docs/index.html` locally and turn over the postcard to see how an agent connected those two moments.
 
+## Eight creative templates
+
+[Preview and copy prompts](https://gdutxiaoxu.github.io/vibe-awards/#templates) · [Offline preview](docs/index.html) · [Skill entry point](skills/vibe-awards/SKILL.md)
+
+Ask the agent by name, number or intent. Combine ideas, choose a medium or let the agent decide. The website shows fictional excerpts and defaults to demo-only prompts. Switch to **My history** and adjust dates and sources before pasting a personal prompt. The website itself never reads your chats.
+
+| Template | A question worth asking |
+| --- | --- |
+| 01 [A letter to me](skills/vibe-awards/references/templates/letter.md) | What did you understand about me only months later? Where do you disagree with me? |
+| 02 [AI readiness](skills/vibe-awards/references/templates/readiness.md) | Which results improved with AI? Read the article I supplied and tell me what would change your verdict. |
+| 03 [After “done”](skills/vibe-awards/references/templates/after-done.md) | Which follow-ups last month were new work, and which were preventable? |
+| 04 [Keep one tool](skills/vibe-awards/references/templates/one-tool.md) | What deserves my next free weekend, given reuse and upkeep since launch? |
+| 05 [Changed minds](skills/vibe-awards/references/templates/beliefs.md) | Which earlier belief changed? Could a change of project explain it? |
+| 06 [Three bets for next year](skills/vibe-awards/references/templates/advice.md) | What should I try, when should I start, and when should I stop? |
+| 07 [Working with me](skills/vibe-awards/references/templates/manual.md) | Draft a one-page guide for my next agent. Which preferences travel across projects? |
+| 08 [Year in awards](skills/vibe-awards/references/templates/awards.md) | Turn one decision worth repeating into a short award film. |
+
+**Try real history.** Excerpts enter your agent’s model context. For local-only processing use the offline ceremony. For an agent-led review try this prompt.
+
+> Use vibe-awards “After done” with only my Codex chats from this year. Follow one issue I asked about again. Separate my request, the assistant’s claim and what was verified. Suggest one check that could save me a follow-up. Choose the form. Keep dates, session aliases, turns and uncertainties in a separate private note.
+
+In the fictional demo, the assistant reports a passing check and the user requests a commit. That shows a handoff. It proves neither rework nor a successful commit. The Skill encourages checking counterexamples, narrowing claims when coverage is thin and keeping fictional data out of personal work.
+
 ## Creative mode
 
-Node.js 22.16+ required. Context queries and the updated Skill require 0.5+. Run `npx vibe-awards@0.5.0 sample --demo --format markdown` or try the following from a checkout. These commands read four synthetic sessions only.
+Node.js 22.16+ required. Context queries require CLI 0.5+. Run `npx vibe-awards@0.6.0 sample --demo --format markdown` or try the following from a checkout. These commands read four synthetic sessions only.
 
 ```sh
 npm ci
@@ -19,7 +42,14 @@ node bin/vibe-awards.js search "先别改代码" --demo
 node bin/vibe-awards.js context demo_9c10e84ca14bf15c --demo --around 2 --format markdown
 ```
 
-Run `npm install -g vibe-awards@0.5.0`, then `vibe-awards skill install codex` and reload skills. Installing the CLI leaves existing Skill copies untouched. You can also point the agent at [SKILL.md](skills/vibe-awards/SKILL.md) in this repository.
+**Install the Skill with all eight templates.** For Codex, run the following and reload skills. See the [other supported clients](README.md#agent-skill).
+
+```sh
+npm install -g vibe-awards@0.6.0
+vibe-awards skill install codex
+```
+
+**Upgrading an existing Skill?** Updating the CLI leaves installed Skill copies untouched. Move the old `vibe-awards` Skill directory outside the skill search path as a backup, preserving any local edits, then run the Skill installer again. Alternatively, run `npm ci` in a checkout and have the agent read [SKILL.md](skills/vibe-awards/SKILL.md) and query with `node bin/vibe-awards.js`.
 
 > Use vibe-awards with demo data only. Find a moment when someone changed their mind. Choose your own medium and make the finished piece. Preview it and keep the supporting evidence separate.
 

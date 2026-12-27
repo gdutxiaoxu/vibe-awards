@@ -1,4 +1,4 @@
 interface:
   display_name: "Vibe Awards"
-  short_description: "Explore coding chats and create original stories or awards"
-  default_prompt: "Use $vibe-awards to find a turning point in my coding chats and make an original private story."
+  short_description: "Turn chat history into letters, practical reviews or awards"
+  default_prompt: "Use $vibe-awards to find a turning point in my real coding chats, tell me why it matters and keep the evidence separate."

@@ -648,3 +648,156 @@ footer {
     gap: 8px;
   }
 }
+
+#templates {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
+  gap: 4%;
+  margin: 32px 0 22px;
+  align-items: start;
+}
+.briefs {
+  display: grid;
+  counter-reset: brief;
+}
+.briefs button {
+  counter-increment: brief;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 18px;
+  padding: 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.briefs button:before {
+  content: counter(brief, decimal-leading-zero);
+  font: 13px monospace;
+  color: #dfb989;
+}
+.briefs [aria-pressed='true'] {
+  background: #ffdb9c1c;
+  color: var(--gold);
+  box-shadow: inset 3px 0 var(--gold);
+}
+.briefs [aria-pressed='true']:after {
+  content: '→';
+  margin-left: auto;
+}
+.draft {
+  padding: clamp(22px, 3vw, 40px) clamp(22px, 3vw, 40px) 14px;
+  background: #fff4d9;
+  color: #202c32;
+  border-radius: 4px;
+  box-shadow:
+    5px 6px 0 #c59d68,
+    0 22px 40px #0005;
+}
+.folio,
+.tools,
+.scope {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.folio {
+  font: bold 12px monospace;
+  letter-spacing: 0.1em;
+  color: #944322;
+  justify-content: space-between;
+  border-bottom: 1px solid #94432255;
+  padding-bottom: 14px;
+}
+.draft h3 {
+  font-size: clamp(24px, 2.4vw, 33px);
+  line-height: 1.2;
+  color: #202c32;
+  margin: 22px 0 12px;
+}
+blockquote {
+  font:
+    19px/1.65 Georgia,
+    'Songti SC',
+    serif;
+  margin: 0 0 23px;
+  text-wrap: pretty;
+}
+.scope {
+  border-top: 1px dashed #94432265;
+  padding-top: 18px;
+  gap: 6px;
+}
+.scope button,
+.tools {
+  font-size: 14px;
+  font-weight: 600;
+}
+.scope button {
+  padding: 6px 13px;
+  border: 1px solid #94432250;
+  border-radius: 24px;
+}
+.scope [aria-pressed='true'] {
+  background: #203540;
+  color: white;
+}
+#request {
+  font-size: 14px;
+  color: #423d37;
+  margin: 14px 0 20px;
+}
+#copy-brief {
+  padding: 10px 18px;
+  border-radius: 7px;
+  background: #953b1b;
+  color: white;
+}
+#copied {
+  min-height: 24px;
+  padding-top: 6px;
+  font-size: 12px;
+  color: #7b321c;
+}
+.draft button:focus-visible,
+.draft a:focus-visible {
+  outline: 3px solid #984525;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  #templates {
+    padding: 42px 0;
+  }
+  .studio {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .briefs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .briefs button {
+    gap: 7px;
+    padding: 11px 6px;
+    font-size: 14px;
+  }
+  .briefs button:before {
+    font-size: 11px;
+  }
+  .briefs [aria-pressed='true']:after {
+    display: none;
+  }
+  blockquote {
+    font-size: 17px;
+  }
+  .draft {
+    padding: 18px 15px 8px;
+  }
+  .tools,
+  .scope button {
+    font-size: 13px;
+  }
+}

@@ -230,6 +230,15 @@ test('invalid filters cannot silently broaden a query or request the AI endpoint
 
 test('installed skill references and editable assets resolve without the source tree', async () => {
   const dest = await installSkill('codex', await cwd())
+  const guide = await readFile(join(dest, 'SKILL.md'), 'utf8')
+  const briefs = [...guide.matchAll(/\]\((references\/templates\/[^)]+\.md)\)/g)].map((m) => m[1])
+  assert.equal(new Set(briefs).size, 8)
+  assert.deepEqual(
+    briefs.sort(),
+    (await readdir(join(dest, 'references/templates')))
+      .map((name) => 'references/templates/' + name)
+      .sort(),
+  )
   for (const file of ['SKILL.md', 'references/ideas.md']) {
     const md = await readFile(join(dest, file), 'utf8')
     const targets = [...md.matchAll(/\]\(([^)]+)\)/g)]

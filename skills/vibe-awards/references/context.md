@@ -19,3 +19,11 @@ Queries other than discover default to the current local year. Set `--year YYYY`
 Read counts carefully. `sources.<source>.messages` counts eligible user inputs in scope. `total` counts matched rows before pagination. The April demo session has three user inputs but six context rows including the two replies and one status. A `result` is only a structured status, never the original tool output.
 
 Lists default to 12 rows. Follow `nextOffset` with `--offset` and tune `--limit`. Increase `--chars` only for a relevant truncated excerpt. Repeated calls rescan local records. Keep queries focused. Check `sources` for failures, estimated time and duplicates. The CLI removes common secrets, links, home paths and fenced code on a best-effort basis. Readable assistant text and structured tool statuses vary by source. Exit codes and tool success flags alone do not establish the outcome. Do not use the absence of a reply as evidence of failure.
+
+## Following a claim
+
+For a year-long view compare early, middle and recent periods that actually have records. Reapply the chosen source, file, year, project and date filters even when switching roles. If a rolling window crosses January, split it into calendar years. Avoid narrowing the date window so far that you cut off a follow-up. Never expand beyond the user's dates.
+
+- A user request shows intent. Search for later replies with `search "done" --role assistant` or a phrase in the chat's language. Inspect the returned turn and the next user input with `context ID --around N --radius 1`. Read the remaining pages if that exchange is truncated. Follow the same feature or symptom, including other sessions when in scope.
+- Seek disconfirmation. An apparent reversal might be two different projects. An old error may have been solved. Compare like tasks and show when a later turn changes the conclusion. If no assistant messages are available, report only the user's account.
+- Check a risky inference against the synthetic fixture. In the April map chat the assistant describes a reproduction. In October a check reports success and the user asks for a commit. Neither confirms that the flash was fixed or that a release shipped. Run `vibe-awards search "夜间模式" --demo` and inspect the returned IDs with `--demo` to verify this example in isolation.

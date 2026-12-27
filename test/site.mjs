@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { pathToFileURL } from 'node:url'
-import { mkdir, mkdtemp } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 const base = new URL(process.argv[2] || pathToFileURL(resolve('docs') + '/').href)
 const browser = await chromium.launch(
   process.env.VIBE_CHROME ? { executablePath: process.env.VIBE_CHROME } : { channel: 'chrome' },
 )
 const errors = []
+const templates = (await readdir('skills/vibe-awards/references/templates'))
+  .map((name) => name.replace(/\.md$/, ''))
+  .sort()
 await mkdir('.local', { recursive: true })
 const screenshots = await mkdtemp('.local/site5-')
 console.log(screenshots)
@@ -26,6 +29,15 @@ try {
     page.setDefaultTimeout(base.protocol === 'file:' ? 6000 : 25000)
     page.on('pageerror', (e) => errors.push(e.message))
     const click = (sel) => page.locator(sel).click()
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (value) => {
+            window.copiedPrompt = value
+          },
+        },
+      })
+    })
     await page.goto(new URL('index.html', base).href, { timeout: 20000 })
     await page.waitForFunction(() => Array.from(document.images).every((img) => img.naturalWidth > 0))
     await page.screenshot({ path: screenshots + '/' + width + '.png', fullPage: true })
@@ -36,6 +48,55 @@ try {
     assert.ok(await page.locator('#back').isVisible())
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
     await click('#flip')
+    await click('#make')
+    assert.equal(new URL(page.url()).hash, '#templates')
+    const ids = await page
+      .locator('[data-brief]')
+      .evaluateAll((buttons) => buttons.map((b) => b.dataset.brief))
+    assert.deepEqual(ids.sort(), templates)
+    assert.equal(templates.length, 8)
+    const prompts = new Set()
+    const excerpts = new Set()
+    for (const id of ids) {
+      await click('[data-brief="' + id + '"]')
+      excerpts.add(await page.locator('#excerpt').textContent())
+      for (const demo of [true, false]) {
+        if (!demo) await click('#personal')
+        const prompt = await page.locator('#request').textContent()
+        assert.equal(prompt.includes('--demo'), demo)
+        assert.ok(prompt.includes(await page.locator('#topic').textContent()))
+        assert.equal(
+          await page.locator('.scope [aria-pressed="true"]').getAttribute('id'),
+          demo ? 'synthetic' : 'personal',
+        )
+        await click('#copy-brief')
+        assert.equal(await page.evaluate(() => window.copiedPrompt), prompt)
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+        prompts.add(prompt)
+      }
+      await click('#synthetic')
+    }
+    assert.equal(prompts.size, 16)
+    assert.equal(excerpts.size, 8)
+    await click('#personal')
+    await click('#lang')
+    assert.equal(
+      await page.locator('[data-brief][aria-pressed="true"]').getAttribute('data-brief'),
+      ids.at(-1),
+    )
+    const translated = await page.locator('#request').textContent()
+    assert.ok(!prompts.has(translated) && !translated.includes('--demo'))
+    await click('#lang')
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async () => {
+        throw Error('clipboard unavailable')
+      }
+    })
+    await click('#copy-brief')
+    assert.equal(
+      await page.evaluate(() => getSelection().toString()),
+      await page.locator('#request').textContent(),
+    )
     await click('#demo')
     for (const [i, value] of ['stats', 'search', 'context', 'vibe-awards'].entries()) {
       await click('[data-step="' + i + '"]')

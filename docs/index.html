@@ -6,7 +6,7 @@
     <title>Vibe Awards · Stories from your coding chats</title>
     <meta
       name="description"
-      content="Explore your coding chats locally. Make original stories with an agent, or run a private, offline awards show."
+      content="Eight creative prompts for your real AI chats. Write a personal letter, review how you work or run a private, offline awards show."
     />
     <meta property="og:title" content="Vibe Awards · Your chats. Your story." />
     <meta property="og:image" content="https://gdutxiaoxu.github.io/vibe-awards/creative-en.jpg" />
@@ -35,7 +35,7 @@
           <p id="description" aria-live="polite"></p>
           <div class="actions">
             <a class="primary" id="demo" href="#process">See how it works ↓</a
-            ><a href="#start" class="secondary" data-zh="在本机生成 ↘">Make yours ↘</a>
+            ><a href="#start" id="make" class="secondary" data-zh="在本机生成 ↘">Make yours ↘</a>
           </div>
           <small data-zh="现场示例均为虚构记录。网页不读取聊天，也不请求模型。"
             >Synthetic history and prewritten scripts. No chat access or API calls here.</small
@@ -127,8 +127,47 @@
         <span>Codex</span><span>Claude Code</span><span>WorkBuddy</span><span>Cursor</span
         ><span>Google Antigravity</span>
       </div>
+      <section id="templates">
+        <div class="kicker">01 &nbsp; / &nbsp; THE WRITING ROOM</div>
+        <h2 data-zh="同一段对话，八种读法。">Eight ways to read your chats.</h2>
+        <p
+          data-zh="选个问题，看看四段虚构会话能写出什么。把提示词交给 Agent，换个角度、混搭或自由发挥都行。"
+        >
+          Pick a question to see a take on four fictional chats. Copy a prompt for your agent, mix ideas
+          or invent your own.
+        </p>
+        <div class="studio">
+          <div class="briefs"></div>
+          <article class="draft">
+            <div aria-live="polite">
+              <div class="folio">
+                <span data-zh="虚构示例 · 节选">FICTIONAL EXCERPT</span><b id="sheet"></b>
+              </div>
+              <h3 id="topic"></h3>
+              <blockquote id="excerpt"></blockquote>
+            </div>
+            <div class="scope">
+              <button id="synthetic" aria-pressed="true" data-zh="仅用示例">Demo only</button>
+              <button id="personal" aria-pressed="false" data-zh="用我的记录">My history</button>
+            </div>
+            <p id="request" aria-live="polite"></p>
+            <div class="tools">
+              <button id="copy-brief" data-zh="复制提示词 ↗">Copy prompt ↗</button>
+              <a href="#start" data-zh="如何使用 Skill ↓">Skill setup ↓</a>
+            </div>
+            <div id="copied" role="status"></div>
+          </article>
+        </div>
+        <p
+          class="privacy"
+          data-zh="网页只生成提示词。选择真实记录后，先按需修改时间和来源，再粘贴给 Agent。片段会进入它的模型上下文，核对依据请单独保留。"
+        >
+          This page only prepares a prompt. Adjust dates and sources before pasting it. Real excerpts
+          enter your agent’s model context. Keep the evidence separate.
+        </p>
+      </section>
       <section id="process">
-        <div class="kicker">01 &nbsp; / &nbsp; THE MAKING OF</div>
+        <div class="kicker">02 &nbsp; / &nbsp; THE MAKING OF</div>
         <h2 data-zh="一张明信片，取材自两段对话。">Two chats. One postcard.</h2>
         <p data-zh="试着从四段虚构对话里找到一个转折。命令只在你的终端运行，这里展示示例结果。">
           Follow one turning point across four invented chats. These are sample results. Run the commands
@@ -156,7 +195,7 @@
         </p>
       </section>
       <section class="showcase">
-        <div class="kicker">02 &nbsp; / &nbsp; THE GALLERY</div>
+        <div class="kicker">03 &nbsp; / &nbsp; THE GALLERY</div>
         <h2 data-zh="选一张，晒出你的年度奖项。">Pick a look for your awards.</h2>
         <div class="gallery">
           <a data-theme="velvet"
@@ -177,8 +216,8 @@
         </div>
       </section>
       <section id="start">
-        <div class="kicker">03 &nbsp; / &nbsp; GET STARTED</div>
-        <h2 data-zh="在你的电脑上，开启典礼。">Bring the show home.</h2>
+        <div class="kicker">04 &nbsp; / &nbsp; GET STARTED</div>
+        <h2 data-zh="在你的电脑上，开始创作。">Start on your own machine.</h2>
         <p
           data-zh="需要 Node.js 22.16+。上下文命令需要 0.5+，可在源码目录 npm ci 后将 vibe-awards 换成 node bin/vibe-awards.js。"
         >
@@ -196,13 +235,19 @@
           </article>
           <article>
             <h3>✦ Agent Skill</h3>
-            <p data-zh="通过 npm 安装 CLI 和 Skill。以 Codex 为例，重新加载技能后复制下方提示词。">
-              Install the CLI and Skill for Codex, reload skills and try the prompt below.
+            <p
+              data-zh="安装 0.6.0 和八个模板，重载 Codex。升级时先把旧 Skill 移到技能目录外备份，安装器不会覆盖它。"
+            >
+              Install 0.6.0 with all eight templates and reload Codex. Upgrading? Move the old Skill
+              outside the skills folder as a backup first. The installer preserves existing copies.
             </p>
             <button class="copy">
-              <code>npm install -g vibe-awards@0.5.0 &amp;&amp; vibe-awards skill install codex</code
+              <code>npm install -g vibe-awards@0.6.0 &amp;&amp; vibe-awards skill install codex</code
               ><span>⧉</span>
             </button>
+            <a href="https://github.com/gdutxiaoxu/vibe-awards#readme" data-zh="获取源码与安装说明 ↗"
+              >Get the source and setup guide ↗</a
+            >
             <button class="copy prompt">
               <code
                 data-zh="用 vibe-awards 从 demo 虚构对话里找一次改变思路的瞬间，自选形式创作，交付成品并单独说明依据。"

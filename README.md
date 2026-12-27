@@ -2,7 +2,7 @@
 
 [npm](https://www.npmjs.com/package/vibe-awards) · [在线体验](https://gdutxiaoxu.github.io/vibe-awards/) · [中文演示](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [English demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
-**把 AI 对话变成你的故事。** [English guide](README.en.md)
+**把真实 AI 对话写成一封信、一次有依据的复盘，或一场只属于你的颁奖礼。** [English guide](README.en.md)
 
 支持 Codex、Claude Code、WorkBuddy、Cursor 和 Google Antigravity。CLI 在本机整理会话，Skill 帮当前 Agent 发现故事，由它决定怎么讲。想快速回顾全年，也可以直接打开离线颁奖典礼。
 
@@ -10,9 +10,32 @@
 
 > **「先别改代码」出现了两次。** 一月是想先讨论地图入夜的方式，四月是想先复现一次闪白。Agent 把这两次停顿写成了可翻面的明信片《夜路上的一帧白》。本地打开 `docs/index.html` 就能翻面，再点「看看怎么做的」回到取材过程。
 
+## 八个创作模板
+
+[官网试读与复制提示词](https://gdutxiaoxu.github.io/vibe-awards/#templates) · [本地预览](docs/index.html) · [Skill 入口](skills/vibe-awards/SKILL.md)
+
+选一个你真想知道答案的问题，直接告诉装有 Skill 的 Agent。可以用编号、名称，也可以把两个方向混在一起。模板提供查证思路，篇幅、语气、媒介和结构都能变。网页只展示虚构示例，默认复制仅用 `--demo` 的提示词。选择「用我的记录」后，先调整时间和来源，再交给 Agent。
+
+| 模板 | 可以这样问 |
+| --- | --- |
+| 01 [写给我的一封信](skills/vibe-awards/references/templates/letter.md) | 翻翻这一年的聊天，写一件你直到后来才看懂的小事。有什么话想反驳我？ |
+| 02 [AI 时代竞争力评估](skills/vibe-awards/references/templates/readiness.md) | AI 让哪些事情变快了，哪些还得我盯着？结合我给的文章，告诉我什么证据会让你改口。 |
+| 03 [AI 说完成之后](skills/vibe-awards/references/templates/after-done.md) | 追踪最近一个月的“已完成”。哪些是新需求，哪些是本来可以省掉的返工？ |
+| 04 [如果只能保留一个工具](skills/vibe-awards/references/templates/one-tool.md) | 比较发布后的复用和维护成本。下个月的空闲时间最值得花在哪儿？ |
+| 05 [我的年度认知变化](skills/vibe-awards/references/templates/beliefs.md) | 找一个被事实推翻的判断。有没有可能只是项目变了？ |
+| 06 [给明年的自己三个建议](skills/vibe-awards/references/templates/advice.md) | 从我的经历选三件值得试的事，告诉我哪天该试，什么情况下该停。 |
+| 07 [我的 AI 使用说明书](skills/vibe-awards/references/templates/manual.md) | 给新搭档写一页协作说明。哪些偏好能跨项目用？只给草稿。 |
+| 08 [年度颁奖典礼](skills/vibe-awards/references/templates/awards.md) | 颁一个我一看就懂的奖，把值得再做一次的决定拍成短片。 |
+
+**拿真实记录试一次**　先让 Agent 检查覆盖范围，再读必要片段。聊天内容会进入当前 Agent 的模型上下文。只要统计或要求纯本地处理，可直接使用[内置典礼](#内置颁奖典礼)。
+
+> 用 vibe-awards 的「AI 说完成之后」，只看我今年 Codex 的聊天。选一个我后来又回去追问的案例，核对前后文，区分我的要求、助手的说法和实际结果。给我一个下次可以少追问的办法。正文自由发挥，日期、会话代号、轮次和不确定之处另列给我，不公开。
+
+**证据不足也有用。** 在虚构示例中，助手说检查通过，用户接着要求提交。只能看出工作交接，无法认定这次返工了，也不知道最终有没有提交。Skill 会提醒 Agent 找反例、说明记录缺口。拿不到真实材料时应缩小结论，不能用演示记录补空白。
+
 ## 从对话自由创作
 
-需要 Node.js 22.16+。上下文命令和新版 Skill 需要 **0.5+**。可直接执行 `npx vibe-awards@0.5.0 sample --demo --format markdown`，或从源码目录运行下面的命令。以下示例只使用四段虚构会话，无需模型或密钥。
+需要 Node.js 22.16+。上下文命令需要 CLI **0.5+**。可直接执行 `npx vibe-awards@0.6.0 sample --demo --format markdown`，或从源码目录运行下面的命令。以下示例只使用四段虚构会话，无需模型或密钥。
 
 ```sh
 npm ci
@@ -21,7 +44,14 @@ node bin/vibe-awards.js search "先别改代码" --demo
 node bin/vibe-awards.js context demo_9c10e84ca14bf15c --demo --around 2 --format markdown
 ```
 
-要让当前 Agent 创作，执行 `npm install -g vibe-awards@0.5.0`，再运行 `vibe-awards skill install codex`，重新加载客户端。其他客户端见 [Skill 安装位置](#agent-skill)。也可以直接在源码工程中让 Agent 读取 [SKILL.md](skills/vibe-awards/SKILL.md)。安装器会保留已有 Skill，更新 CLI 不会同步覆盖旧副本。
+**安装带有八个模板的 Skill**　以 Codex 为例，安装后重新加载客户端。其他客户端见 [Skill 安装位置](#agent-skill)。
+
+```sh
+npm install -g vibe-awards@0.6.0
+vibe-awards skill install codex
+```
+
+**从旧版本升级**　更新 CLI 不会替换已复制的 Skill。先备份旧的 `vibe-awards` 技能目录到技能搜索路径之外，保留自己的改动，移开原目录后再运行安装命令。也可在源码目录执行 `npm ci`，让 Agent 直接读取 [SKILL.md](skills/vibe-awards/SKILL.md) 并使用 `node bin/vibe-awards.js` 查询。
 
 可以把下面任意一句交给 Agent。
 
