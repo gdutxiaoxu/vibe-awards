@@ -1,6 +1,6 @@
 # Vibe Awards
 
-[中文说明](README.md) · [Live demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
+[npm](https://www.npmjs.com/package/vibe-awards) · [中文说明](README.md) · [Live demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
 A local year in review for Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity. Try a catchphrase quiz, collect your awards, and share an anonymous poster or a silent 15-second video.
 
@@ -8,13 +8,11 @@ A local year in review for Codex, Claude Code, WorkBuddy, Cursor and Google Anti
 
 ## Try it locally
 
-Use Node.js 22.16+ and npm. From a checkout, run:
+Use Node.js 22.16+ and npm. Run the demo with npx, then install globally to use the CLI and Skill from any directory.
 
 ```sh
-npm ci
-node bin/vibe-awards.js --demo --lang en --theme arcade
-npm pack
-npm install -g ./vibe-awards-0.3.0.tgz
+npx vibe-awards --demo --lang en --theme arcade
+npm install -g vibe-awards
 ```
 
 Open the printed path in a browser. The demo uses synthetic inputs. To read your own history:

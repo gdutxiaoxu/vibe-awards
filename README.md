@@ -1,6 +1,6 @@
 # Vibe Awards
 
-[在线体验](https://gdutxiaoxu.github.io/vibe-awards/) · [中文演示](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [English demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
+[npm](https://www.npmjs.com/package/vibe-awards) · [在线体验](https://gdutxiaoxu.github.io/vibe-awards/) · [中文演示](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [English demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
 Turn local AI coding sessions into an interactive, offline awards show. Guess your catchphrase, reveal your awards and make a share card or a 15-second film. Switch between Chinese and English and choose a gold, silver or pixel-art stage. [English guide](README.en.md)
 
@@ -10,22 +10,21 @@ Turn local AI coding sessions into an interactive, offline awards show. Guess yo
 
 ## 快速开始
 
-需要 Node.js 22.16+ 和 npm。从项目目录运行。演示模式不会读取个人会话。
+需要 Node.js 22.16+ 和 npm。第一条命令使用虚拟数据，第二条命令在本机读取支持的会话记录。
 
 ```sh
-npm ci
-npm run demo
-node bin/vibe-awards.js
+npx vibe-awards --demo
+npx vibe-awards
 ```
 
 打开命令行打印的 `index.html`。点击「开启典礼」猜口头禅，用「下一奖」查看其他奖项。可以直接选「先看分享卡」，切换奖项、横竖版和昵称。支持在浏览器中保存 PNG 和复制配文。
 
 ## 使用 npm 安装
 
-可以直接从 GitHub 安装指定版本，也可以在源码目录用 npm pack 生成本地安装包。
+经常使用 CLI 或安装 Skill 时，建议通过 npm 全局安装。也可以从 [GitHub Release](https://github.com/gdutxiaoxu/vibe-awards/releases/latest) 下载 .tgz 安装包。
 
 ```sh
-npm install -g github:gdutxiaoxu/vibe-awards#v0.3.0
+npm install -g vibe-awards
 vibe-awards --help
 vibe-awards --demo
 vibe-awards --year 2026 --source codex,claude,workbuddy,cursor,antigravity
