@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdir, writeFile, mkdtemp } from 'node:fs/promises'
+import { mkdir, writeFile, readFile, mkdtemp } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { zstdCompressSync } from 'node:zlib'
@@ -125,7 +125,11 @@ test('demo contains enough awards and does not load private sources', () => {
 test('Skill installs for each target without replacing a directory', async () => {
   const home = await fresh()
   for (const a of ['claude', 'codex', 'workbuddy', 'cursor', 'antigravity']) {
-    await installSkill(a, home)
+    const dir = await installSkill(a, home)
+    assert.match(await readFile(join(dir, 'SKILL.md'), 'utf8'), /name: vibe-awards/)
+    assert.match(await readFile(join(dir, 'agents', 'openai.yaml'), 'utf8'), /Vibe Awards/)
+    await writeFile(join(dir, 'SKILL.md'), 'local edit')
     await assert.rejects(installSkill(a, home), { code: 'EEXIST' })
+    assert.equal(await readFile(join(dir, 'SKILL.md'), 'utf8'), 'local edit')
   }
 })
