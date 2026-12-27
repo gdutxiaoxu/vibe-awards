@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" role="img" aria-labelledby="title">
+<title id="title">先别改代码 · 虚构对话海报</title>
+<rect width="1080" height="1440" fill="#131923"/>
+<g fill="none" stroke="#415769" stroke-width="2">
+<circle cx="540" cy="442" r="328"/><circle cx="540" cy="442" r="250"/><circle cx="540" cy="442" r="172"/>
+<path d="M540 82V802M180 442H900"/>
+</g>
+<path fill="none" stroke="#eeffa6" stroke-width="12" d="M0 656 Q120 560 250 610 T540 442 T800 342 T1100 180"/>
+<circle cx="540" cy="442" r="25" fill="#eeffa6" stroke="#131923" stroke-width="9"/>
+<g font-family="system-ui,sans-serif" fill="#eeffa6">
+<text x="75" y="87" font-size="28" letter-spacing="6">VIBE AWARDS  /  FICTION</text>
+<text x="75" y="1000" font-size="130" font-weight="700">先别改代码。</text>
+<text x="80" y="1110" font-size="58" fill="#f9f3e4">能不能先复现？</text>
+<text x="80" y="1340" font-size="30" fill="#bcd7dc">夜间模式下，闪白的一帧。    /    虚构示例</text>
+</g>
+</svg>

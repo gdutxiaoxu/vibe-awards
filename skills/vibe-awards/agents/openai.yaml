@@ -1,4 +1,4 @@
 interface:
   display_name: "Vibe Awards"
-  short_description: "Turn local AI coding chats into a private awards show"
-  default_prompt: "Use $vibe-awards to create my local AI coding awards and anonymous share cards."
+  short_description: "Explore coding chats and create original stories or awards"
+  default_prompt: "Use $vibe-awards to find a turning point in my coding chats and make an original private story."

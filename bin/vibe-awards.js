@@ -7,12 +7,14 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { analyze, demo } from '../src/awards.js'
-import { agents, locations } from '../src/readers.js'
+import { selection } from '../src/readers.js'
+import { contextHelp, contextCommands, runQuery } from '../src/context/cli.js'
 import { pageHTML, exportMedia } from '../src/render.js'
 import { installSkill } from '../src/skill.js'
 
 const help = [
   'Vibe Awards · Local AI coding year in review',
+  contextHelp,
   '  vibe-awards [--year YYYY] [--source codex,claude,workbuddy,cursor,antigravity]',
   '              [--input PATH] [--out NEW_DIR] [--png] [--video]',
   '  vibe-awards --demo [--out NEW_DIR] [--png] [--video]',
@@ -36,6 +38,7 @@ const help = [
   '  Creates index.html and awards.json. Offline unless --ai is set.',
 ].join('\n')
 async function run() {
+  if (contextCommands.includes(process.argv[2])) return runQuery(process.argv.slice(2))
   const bool = { type: 'boolean' },
     str = { type: 'string' }
   const { values: v, positionals: args } = parseArgs({
@@ -86,30 +89,7 @@ async function run() {
   if (v.narrate && process.platform !== 'darwin')
     throw new Error('--narrate needs macOS local speech. Use --story for a silent film.')
   const film = v.narrate || v.story ? 30 : v.video ? 15 : false
-  const year = Number(v.year ?? new Date().getFullYear())
-  if (!Number.isInteger(year) || year < 2000 || year > 9999) throw new Error('Expected --year YYYY')
-  if (v.demo && (v.source !== undefined || v.input !== undefined))
-    throw new Error('--demo cannot read local sources')
-  const selected =
-    v.source === undefined
-      ? agents
-      : [
-          ...new Set(
-            v.source.split(',').map((s) =>
-              s
-                .trim()
-                .toLowerCase()
-                .replace(/^claude[- ]?code$/, 'claude'),
-            ),
-          ),
-        ]
-  if (selected.some((id) => !agents.includes(id)))
-    throw new Error('Unknown source. Choose ' + agents.join(', '))
-  const paths = locations()
-  if (v.input !== undefined) {
-    if (selected.length !== 1 || !v.input) throw new Error('--input requires one --source and a path')
-    paths[selected[0]] = [resolve(v.input)]
-  }
+  const { year, selected, paths } = selection(v)
   const dir = resolve(v.out ?? 'vibe-awards-' + year + '-' + Date.now())
   const onSource = (agent, r) => {
     console.log(

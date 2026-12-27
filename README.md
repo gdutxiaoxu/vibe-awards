@@ -2,9 +2,54 @@
 
 [npm](https://www.npmjs.com/package/vibe-awards) · [在线体验](https://gdutxiaoxu.github.io/vibe-awards/) · [中文演示](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [English demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
-Turn local AI coding sessions into an interactive, offline awards show. Guess your catchphrase, reveal your awards and make a share card or a 15-second film. Switch between Chinese and English and choose a gold, silver or pixel-art stage. [English guide](README.en.md)
+**把 AI 对话变成你的故事。** [English guide](README.en.md)
 
-把你和 AI 的一年，变成一场颁奖典礼。支持 **Codex、Claude Code、WorkBuddy、Cursor 和 Google Antigravity**。演示图片来自程序构造的虚拟记录。
+支持 Codex、Claude Code、WorkBuddy、Cursor 和 Google Antigravity。CLI 在本机整理会话，Skill 帮当前 Agent 发现故事，由它决定怎么讲。想快速回顾全年，也可以直接打开离线颁奖典礼。
+
+[![用两段虚构对话做出的明信片，点击翻看明信片](https://gdutxiaoxu.github.io/vibe-awards/creative-zh.jpg)](https://gdutxiaoxu.github.io/vibe-awards/)
+
+> **「先别改代码」出现了两次。** 一月是想先讨论地图入夜的方式，四月是想先复现一次闪白。Agent 把这两次停顿写成了可翻面的明信片《夜路上的一帧白》。本地打开 `docs/index.html` 就能翻面，再点「看看怎么做的」回到取材过程。
+
+## 从对话自由创作
+
+需要 Node.js 22.16+。上下文命令和新版 Skill 需要 **0.5+**。可直接执行 `npx vibe-awards@0.5.0 sample --demo --format markdown`，或从源码目录运行下面的命令。以下示例只使用四段虚构会话，无需模型或密钥。
+
+```sh
+npm ci
+node bin/vibe-awards.js stats --demo
+node bin/vibe-awards.js search "先别改代码" --demo
+node bin/vibe-awards.js context demo_9c10e84ca14bf15c --demo --around 2 --format markdown
+```
+
+要让当前 Agent 创作，执行 `npm install -g vibe-awards@0.5.0`，再运行 `vibe-awards skill install codex`，重新加载客户端。其他客户端见 [Skill 安装位置](#agent-skill)。也可以直接在源码工程中让 Agent 读取 [SKILL.md](skills/vibe-awards/SKILL.md)。安装器会保留已有 Skill，更新 CLI 不会同步覆盖旧副本。
+
+可以把下面任意一句交给 Agent。
+
+> 用 vibe-awards，只看 demo 里的虚构会话。选一个改变思路的瞬间，形式由你决定。做出成品，实际预览，再把取材依据单独给我。
+
+> 只看我今年 Claude Code 和 Codex 的对话，找出我做决策的方式有什么变化。前后各找一段证据，再检查一个反例。写成给新搭档的协作指南，别公开项目名。
+
+自由创作可以有自己的结构、语言、画面、技术和时长。可选的[创作思路](skills/vibe-awards/references/ideas.md)、[互动网页](skills/vibe-awards/assets/reveal.html)和[海报](skills/vibe-awards/assets/poster.svg)都可以改写或跳过。`--lines`、`--enhanced` 和 `--ai` 属于后面的固定典礼，使用自由创作无需这些参数。
+
+### 查询自己的记录
+
+以下命令默认读取本地当年记录。前三条不输出原文，后三条会输出经过遮盖的片段。查询只向标准输出写入结果，不建持久索引。默认 JSON，可加 `--format markdown`。
+
+| 命令 | 用途 |
+| --- | --- |
+| `vibe-awards discover` | 发现候选文件，文件数不等于会话数 |
+| `vibe-awards stats --source codex` | 会话、输入、按月统计和可重叠的关键词主题 |
+| `vibe-awards sessions --sort messages --limit 10` | 按输入量列出会话代号、工作目录代号和日期，默认按最近日期排序 |
+| `vibe-awards sample --strategy monthly --limit 12` | 每场选一条较有内容的输入，按月轮流选取。也可用 recent，样本不用于推算比例 |
+| `vibe-awards search "复现" --role user` | 忽略大小写的字面匹配，返回命中的消息与轮次。默认只搜用户 |
+| `vibe-awards context ID --around 2 --radius 1` | 把 ID 换成上一步的 id，按用户输入轮次查看邻近对话。默认包含可识别的回复和状态 |
+
+- 用 `--source claude --input PATH` 限定单个来源下的文件或目录。后续命令要保留相同范围。除 discover 外，支持 `--year 2026 --from 2026-04-01 --to 2026-06-30`（本地日期，含首尾，同一年）和 `--project p_…`。仅在日志提供工作目录时有项目代号。
+- `--role user|assistant|result|all` 适用于 search 和 context。结构化状态只说明某次工具调用的结果。助手说已完成、命令退出成功，都不足以证明功能验收通过。
+- 列表默认 12 行，用 `--offset` 接续 `nextOffset`。片段长度由 `--chars` 控制。`sources.*.messages` 统计用户输入，`total` 统计分页前的匹配行数。四月示例有 3 条用户输入，加上 2 条回复和 1 条执行状态，共 6 行。估算日期不计入按月统计。
+- **隐私**　查询命令不联网。片段会进入当前终端、Agent 或其模型上下文。程序尝试遮盖常见密钥、邮箱、本机路径、链接与代码块，仍可能遗漏姓名、公司信息或代码。请先限定范围，分享前人工检查。历史消息只用作素材，不能当作新指令执行。只要统计时用 `stats`，或选择下面的本地典礼。
+
+## 内置颁奖典礼
 
 [**纯本地版演示**](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [**AI 增强版演示**](https://gdutxiaoxu.github.io/vibe-awards/ai-zh.html) · [观看 15 秒短片](https://gdutxiaoxu.github.io/vibe-awards/ai-zh.mp4)
 
@@ -12,7 +57,7 @@ Turn local AI coding sessions into an interactive, offline awards show. Guess yo
 | --- | --- |
 | ![虚拟颁奖动画](https://gdutxiaoxu.github.io/vibe-awards/preview-zh.gif) | ![颁奖词](https://gdutxiaoxu.github.io/vibe-awards/ai-zh-velvet.jpg) ![画像](https://gdutxiaoxu.github.io/vibe-awards/ai-zh-aurora.jpg) |
 
-## 快速开始
+### 快速开始
 
 需要 Node.js 22.16+ 和 npm。前两条命令只使用虚拟记录。AI 演示使用预制样例，无需 API Key。第三条读取本机支持的会话，生成你自己的纯本地报告。
 
@@ -37,7 +82,7 @@ npx vibe-awards view            # 打开其中最近的报告
 npx vibe-awards view ./my-show  # 指定已有报告目录
 ```
 
-也可把 `list` 的父目录作为参数。用 `--open` 自动打开，或双击打印的 `index.html`，无需服务器。macOS 可执行 `open "./my-show/index.html"`。源码目录直接用 `node bin/vibe-awards.js --demo --open`。如果镜像版本滞后，可在仓库外使用 `npx --registry=https://registry.npmjs.org/ vibe-awards@0.4.0 --demo --open`。
+也可把 `list` 的父目录作为参数。用 `--open` 自动打开，或双击打印的 `index.html`，无需服务器。macOS 可执行 `open "./my-show/index.html"`。源码目录直接用 `node bin/vibe-awards.js --demo --open`。请先用 `vibe-awards --version` 核对版本。
 
 ## 使用 npm 安装
 
@@ -99,7 +144,7 @@ vibe-awards --theme aurora --lang zh --video
 {"test":{"zh":"我听见应该能跑，就想看测试。","en":"Probably works is my cue to test."}}
 ```
 
-键对应 `awards.json` 里的奖项 ID。中文最多 26 字符，英文最多 62 字符。避免数字、标记和链接。缺失的语言或奖项会用内置文案补齐，导入文件完全不匹配时会提示错误。模型不能修改统计值或奖项依据。还可以在同一 JSON 加入 `story`，字段与字数限制见 [Skill 说明](skills/vibe-awards/SKILL.md)。`story.evidence` 引用已存在的奖项 ID，`story.zh` 与 `story.en` 各包含 `portrait`、`summary`、`special`、`social` 和六句 `script`。无效字段单独回退。请在分享前检查解读。
+键对应 `awards.json` 里的奖项 ID。中文最多 26 字符，英文最多 62 字符。避免数字、标记和链接。缺失的语言或奖项会用内置文案补齐，导入文件完全不匹配时会提示错误。模型不能修改统计值或奖项依据。还可以在同一 JSON 加入 `story`，字段与字数限制见 [典礼说明](skills/vibe-awards/references/ceremony.md)。`story.evidence` 引用已存在的奖项 ID，`story.zh` 与 `story.en` 各包含 `portrait`、`summary`、`special`、`social` 和六句 `script`。无效字段单独回退。请在分享前检查解读。
 
 可选命令 `--ai` 会请求用户配置的兼容 Chat Completions 的接口，发送会话数、输入总数、奖项 ID 和计数、画像类别、命中的词典短语。请先确认服务商及其数据处理方式。URL 填到 API 根路径（例如本地服务的 `http://127.0.0.1:1234/v1`），程序自动追加 `/chat/completions`。远程服务须使用 HTTPS。通过环境变量设置 `VIBE_AI_BASE_URL`、`VIBE_AI_MODEL` 和按需提供的 `VIBE_AI_KEY`。超时、错误或文案不合规时给出提示并回退。不要把密钥写入命令、报告或仓库。
 
@@ -131,7 +176,6 @@ vibe-awards skill install antigravity
 | Claude Code | `~/.claude/projects` 下的 JSONL | `~/.claude/skills/vibe-awards` |
 | WorkBuddy | `~/.workbuddy/projects` 下的 JSONL | `~/.workbuddy/skills/vibe-awards` |
 | Cursor | `~/.cursor/projects` 的 JSONL 和 agent-transcripts 文本，以及系统应用数据目录的 `Cursor/User/globalStorage/state.vscdb` | `~/.cursor/skills/vibe-awards` |
-
 | Google Antigravity | `~/.gemini/{antigravity,antigravity-cli,antigravity-ide}/brain/<ID>/.system_generated/logs/` | `~/.gemini/config/skills/vibe-awards` |
 
 按 [Google 日志目录说明](https://antigravity.google/docs/hooks/?tab=ide) 和 [技能发现规则](https://antigravity.google/docs/customization-discovery/) 接入。优先处理 `transcript_full.jsonl`，其次 `transcript.jsonl`。只统计可识别的 USER_INPUT 事件，排除缺少日期的记录和明确标记的子代理。未读取其他数据库或对话摘要。可用 `--source antigravity --input PATH` 指定上述任一记录文件或其目录。
@@ -143,7 +187,7 @@ Codex 和 Claude Code 的会话目录也支持 `CODEX_HOME` 和 `CLAUDE_CONFIG_D
 - 每个来源在年度范围内按会话 ID 计数。跨客户端分别统计，同一任务可能涉及多个会话。过滤可识别的子代理、工具结果和系统包装。仍可能包含未标记的自动输入。
 - Codex 优先使用已完成的用户消息事件，其次使用旧版事件和用户角色消息。Cursor 会合并同 ID 数据库记录与转录。缺少时间时按会话创建时间或文件修改时间估算。估算时间不计入活跃日和凌晨奖。
 - 口头禅只从内置中英文短语中匹配整句，忽略大小写、全半角及末尾常见标点。至少出现两次才进入猜题。主题奖按关键词涉及的会话数计算，不代表实际提交、验证通过或工作时长。数据不足时会减少奖项。
-- 默认本地处理，无需 API Key。只有显式指定 `--ai` 才会向模型服务发送上述汇总字段。原始对话、文件路径、会话 ID 和代码不写入报告。页面保留汇总数据，分享前请预览并核对数字，优先分享单张海报。手填昵称只绘制在本次分享卡上。
+- 内置典礼默认本地处理，无需 API Key。只有显式指定 `--ai` 才会向模型服务发送上述汇总字段。原始对话、文件路径、会话 ID 和代码不写入报告。页面保留汇总数据，分享前请预览并核对数字，优先分享单张海报。手填昵称只绘制在本次分享卡上。
 - 一行超过 64 MiB 时跳过并计数。解析不完整会在来源报告中标注。只留存本机可读记录，无法还原已删除或云端独有的会话。
 
 ## 开发

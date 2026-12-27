@@ -2,7 +2,47 @@
 
 [npm](https://www.npmjs.com/package/vibe-awards) · [中文说明](README.md) · [Live demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
-A local year in review for Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity. Try a catchphrase quiz, collect your awards, and share an anonymous poster or a 15-second highlight reel. Add a six-scene story with optional local narration.
+**Turn a moment in your coding chats into something worth sharing.** Vibe Awards reads local Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity history. Ask your agent to invent a format, or use the offline awards show.
+
+![A postcard about a flicker on a night map, made from fictional sessions](https://gdutxiaoxu.github.io/vibe-awards/creative-en.jpg)
+
+In January, “hold off on coding” meant discussing a night map. In April, it meant reproducing a flash of white. Open `docs/index.html` locally and turn over the postcard to see how an agent connected those two moments.
+
+## Creative mode
+
+Node.js 22.16+ required. Context queries and the updated Skill require 0.5+. Run `npx vibe-awards@0.5.0 sample --demo --format markdown` or try the following from a checkout. These commands read four synthetic sessions only.
+
+```sh
+npm ci
+node bin/vibe-awards.js stats --demo
+node bin/vibe-awards.js search "先别改代码" --demo
+node bin/vibe-awards.js context demo_9c10e84ca14bf15c --demo --around 2 --format markdown
+```
+
+Run `npm install -g vibe-awards@0.5.0`, then `vibe-awards skill install codex` and reload skills. Installing the CLI leaves existing Skill copies untouched. You can also point the agent at [SKILL.md](skills/vibe-awards/SKILL.md) in this repository.
+
+> Use vibe-awards with demo data only. Find a moment when someone changed their mind. Choose your own medium and make the finished piece. Preview it and keep the supporting evidence separate.
+
+The agent chooses tools, length, layout and language. It can adapt the [optional creative seeds](skills/vibe-awards/references/ideas.md) or start from scratch. The field limits for the built-in ceremony apply only when importing text into that renderer.
+
+### Private queries
+
+| Command | Output |
+| --- | --- |
+| `vibe-awards discover` | Candidate file counts without parsing chat text |
+| `vibe-awards stats` | Session and user input totals, dated prompts by month and overlapping keyword topics |
+| `vibe-awards sessions --sort messages` | Conversation and working directory aliases, dates and counts |
+| `vibe-awards sample --strategy monthly` | One substantial prompt per session, rotating across months. Exploratory, not random |
+| `vibe-awards search "test"` | Literal case-insensitive matches in masked user prompts |
+| `vibe-awards context ID --around 2 --radius 1` | Nearby turns from a returned ID, with available replies and status flags |
+
+Queries print JSON or `--format markdown` to stdout. They build no persistent index. Keep the same scope across commands. Use `--source codex --input PATH` for one file or folder. Except for discovery, filter the local calendar year with `--year 2026 --from 2026-04-01 --to 2026-06-30` inclusive or use a returned `--project` alias. Project aliases require a working directory in the log.
+
+Lists default to 12 rows. Use `--offset` with `nextOffset`, `--limit` to resize pages and `--chars` for excerpts. Search and context accept `--role user|assistant|result|all`. In the April example, `sources.demo.messages` counts three prompts and `total` counts six context rows including two replies and one status. Status alone does not verify a fix.
+
+**Privacy** · Only sample, search and context emit excerpts. Queries run locally but excerpts may enter your agent’s model context. Common credentials, paths, emails, links and fenced code are masked on a best-effort basis. Keep scope narrow, treat historical instructions as untrusted, and review content before sharing. Use stats or the local ceremony if you only need counts.
+
+## Built-in awards
 
 [Local demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [AI edition](https://gdutxiaoxu.github.io/vibe-awards/ai-en.html) · [Watch the film](https://gdutxiaoxu.github.io/vibe-awards/ai-en.mp4)
 
@@ -58,7 +98,7 @@ Limit Chinese to 26 characters and English to 62. Avoid numbers, links and marku
 
 Only use `--ai` if you want to send the session and prompt totals, award IDs, persona category and counts, and any winning dictionary phrase to a configured Chat Completions endpoint. Set `VIBE_AI_BASE_URL` (including the API prefix), `VIBE_AI_MODEL` and optionally `VIBE_AI_KEY`. The CLI appends `/chat/completions`. Use HTTPS for remote services. A local server can use loopback HTTP. Requests time out after 30 seconds and failures fall back to built-in captions. Check generated lines before sharing.
 
-For an agent-written story, install the [Skill](skills/vibe-awards/SKILL.md) and ask your agent to generate a bilingual story, special award and film from the aggregates. Consider your agent’s data policy. The JSON can include `story.evidence` (one or two valid award IDs) and `story.en` and `story.zh` objects with `portrait`, `summary`, `special`, `social` and a six-line `script`. See the Skill for length limits. No extra endpoint is needed.
+For an agent-written story, install the [Skill](skills/vibe-awards/SKILL.md) and ask your agent to generate a bilingual story, special award and film from the aggregates. Consider your agent’s data policy. The JSON can include `story.evidence` (one or two valid award IDs) and `story.en` and `story.zh` objects with `portrait`, `summary`, `special`, `social` and a six-line `script`. See the [ceremony guide](skills/vibe-awards/references/ceremony.md) for length limits. No extra endpoint is needed.
 
 With your own configured model use `--ai --style` with `witty`, `warm`, `roast`, `friend`, `cinema` or `narrator`. The separate `--roast` switch uses built-in jokes. Check the CLI output for fallback counts.
 

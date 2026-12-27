@@ -78,7 +78,7 @@ function normalize(s) {
     .replace(/[\s。！？.!?,，]+$/gu, '')
     .toLowerCase()
 }
-function dayKey(d) {
+export function dayKey(d) {
   return [
     d.getFullYear(),
     String(d.getMonth() + 1).padStart(2, '0'),
@@ -225,7 +225,8 @@ export function counter(year) {
       choices: options.length > 1 ? options : [],
     }
   }
-  return { accept, finish }
+  const topics = () => Object.fromEntries([...hits].map(([id, set]) => [id, set.size]))
+  return { accept, finish, topics }
 }
 export async function analyze({ year, selected = agents, paths = locations(), onSource = () => {} }) {
   const meter = counter(year),

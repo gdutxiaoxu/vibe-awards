@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Vibe Awards · Your AI coding year on stage</title>
+    <title>Vibe Awards · Stories from your coding chats</title>
     <meta
       name="description"
-      content="Guess your coding catchphrase, meet your persona and make a short film. Local by default. Optional AI stories."
+      content="Explore your coding chats locally. Make original stories with an agent, or run a private, offline awards show."
     />
-    <meta property="og:title" content="Vibe Awards · What’s your AI catchphrase?" />
-    <meta property="og:image" content="https://gdutxiaoxu.github.io/vibe-awards/ai-en-velvet.jpg" />
+    <meta property="og:title" content="Vibe Awards · Your chats. Your story." />
+    <meta property="og:image" content="https://gdutxiaoxu.github.io/vibe-awards/creative-en.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="site.css" />
     <script defer src="site.js"></script>
@@ -25,24 +25,86 @@
     <main>
       <section class="hero">
         <div class="intro">
-          <div class="kicker" data-zh="年度 AI 编程颁奖典礼">THE AI CODING AWARDS</div>
-          <h1 data-zh="这一年，你最常<br>对 AI <em>说哪句？</em>">
-            What’s your<br /><em>AI catchphrase?</em>
-          </h1>
+          <div class="kicker" data-zh="AI 编程故事集">STORIES FROM YOUR EDITOR</div>
+          <h1></h1>
           <div class="modes">
-            <button data-mode="demo" aria-pressed="true" data-zh="纯本地版">Local</button
-            ><button data-mode="ai" aria-pressed="false" data-zh="✦ AI 增强版">✦ AI edition</button>
+            <button data-mode="creative" aria-pressed="true" data-zh="自由创作">Creative</button>
+            <button data-mode="demo" aria-pressed="false" data-zh="纯本地典礼">Local awards</button>
+            <button data-mode="ai" aria-pressed="false" data-zh="AI 典礼">AI awards</button>
           </div>
           <p id="description" aria-live="polite"></p>
           <div class="actions">
-            <a class="primary" id="demo" href="demo-en.html" data-zh="体验模拟颁奖 →">Play the demo →</a
+            <a class="primary" id="demo" href="#process">See how it works ↓</a
             ><a href="#start" class="secondary" data-zh="在本机生成 ↘">Make yours ↘</a>
           </div>
-          <small data-zh="网页只用虚拟数据和预制文案，不访问聊天或模型。"
+          <small data-zh="现场示例均为虚构记录。网页不读取聊天，也不请求模型。"
             >Synthetic history and prewritten scripts. No chat access or API calls here.</small
           >
         </div>
-        <aside>
+        <div class="post-wrap">
+          <article class="postcard">
+            <div id="front">
+              <svg viewBox="0 0 800 440" aria-hidden="true">
+                <circle cx="626" cy="119" r="69" fill="#fdc96c" />
+                <g fill="#fff3c4">
+                  <circle cx="498" cy="57" r="2" />
+                  <circle cx="543" cy="104" r="2" />
+                  <circle cx="715" cy="80" r="1.5" />
+                  <circle cx="753" cy="44" r="2" />
+                  <circle cx="420" cy="164" r="2" />
+                </g>
+                <path fill="#43818a" d="M0 245L154 208 277 239 474 176 531 199 665 123 800 167V440H0Z" />
+                <path fill="#2b585f" d="M0 244L172 290 394 208 496 235 713 150 800 166V440H0Z" />
+                <path fill="#153642" d="M0 275L153 308 281 262 461 294 622 201 800 153V440H0Z" />
+                <path
+                  fill="#071c2c"
+                  stroke="#b8cca5"
+                  stroke-width="4"
+                  d="M603 269V245A31 31 0 0 1 665 245V269"
+                />
+                <path
+                  fill="#e87e51"
+                  d="M619 268C352 305 610 336 422 350S113 387 98 440H405C347 416 419 400 533 378S397 309 648 268Z"
+                />
+                <path
+                  d="M226 440C199 390 428 373 502 359S416 308 635 268"
+                  stroke="#fff2b3"
+                  stroke-width="3"
+                  stroke-dasharray="14 14"
+                  fill="none"
+                />
+                <path fill="#fff" d="M474 343L540 348 545 356 460 347Z" />
+              </svg>
+              <div class="posttitle">
+                <small>NIGHT POST &nbsp; / &nbsp; 04.10</small>
+                <h2 data-zh="夜路上的一帧白">A flash in the dark</h2>
+                <p data-zh="写给那个喊停的人。">To the one who said “wait”.</p>
+              </div>
+            </div>
+            <div id="back" hidden>
+              <small data-zh="04.10　/　虚构故事改写">04.10　/　FICTION</small>
+              <h3 data-zh="那晚，我们按下了暂停。">The night we paused.</h3>
+              <p data-zh="一月，你想让地图跟着系统入夜，开进隧道时就不用找开关。">
+                In January you wanted the map to follow the system theme. No reaching for a switch in a
+                tunnel.
+              </p>
+              <p
+                data-zh="四月，切到夜间模式，地图闪了一下。助手猜是底图重载。你问，先别改代码，能不能先复现？"
+              >
+                In April the map flashed white. Your assistant suspected a reload. You asked to see it
+                happen again before changing any code.
+              </p>
+              <p data-zh="这次，助手说看见了占位图短暂亮白。你要了一组前后对比。故事停在这里。">
+                This time the assistant pointed to a placeholder. You asked for a before and after.
+                That's where the record ends.
+              </p>
+            </div>
+            <div class="stamp">
+              <span>VIBE AWARDS　·　DEMO</span><button id="flip" aria-controls="front back"></button>
+            </div>
+          </article>
+        </div>
+        <aside hidden>
           <div class="rays"></div>
           <div class="screen">
             <video
@@ -65,8 +127,36 @@
         <span>Codex</span><span>Claude Code</span><span>WorkBuddy</span><span>Cursor</span
         ><span>Google Antigravity</span>
       </div>
+      <section id="process">
+        <div class="kicker">01 &nbsp; / &nbsp; THE MAKING OF</div>
+        <h2 data-zh="一张明信片，取材自两段对话。">Two chats. One postcard.</h2>
+        <p data-zh="试着从四段虚构对话里找到一个转折。命令只在你的终端运行，这里展示示例结果。">
+          Follow one turning point across four invented chats. These are sample results. Run the commands
+          in your terminal.
+        </p>
+        <div class="workbench">
+          <div class="steps">
+            <button data-step="0" data-zh="01　纵览会话">01　Survey the year</button>
+            <button data-step="1" data-zh="02　找到重复的句子">02　Find a refrain</button>
+            <button data-step="2" data-zh="03　读懂前后文">03　Read the exchange</button>
+            <button data-step="3" data-zh="04　交给 Agent 自由创作">04　Make it your own</button>
+          </div>
+          <article class="evidence" aria-live="polite">
+            <button class="copy example"><code></code><span>⧉</span></button>
+            <div class="rows"></div>
+            <p class="reason"></p>
+          </article>
+        </div>
+        <p
+          class="privacy"
+          data-zh="查询命令在本机运行。片段会进入你使用的 Agent 上下文，遮盖可能遗漏敏感信息。只想看统计？用 stats 或纯本地典礼。"
+        >
+          Queries run locally. Excerpts enter your agent’s context and masking can miss sensitive text.
+          For counts only, use stats or the local ceremony.
+        </p>
+      </section>
       <section class="showcase">
-        <div class="kicker">01 &nbsp; / &nbsp; THE GALLERY</div>
+        <div class="kicker">02 &nbsp; / &nbsp; THE GALLERY</div>
         <h2 data-zh="选一张，晒出你的年度奖项。">Pick a look for your awards.</h2>
         <div class="gallery">
           <a data-theme="velvet"
@@ -87,10 +177,13 @@
         </div>
       </section>
       <section id="start">
-        <div class="kicker">02 &nbsp; / &nbsp; GET STARTED</div>
+        <div class="kicker">03 &nbsp; / &nbsp; GET STARTED</div>
         <h2 data-zh="在你的电脑上，开启典礼。">Bring the show home.</h2>
-        <p data-zh="需要 Node.js 22.16+。先用虚拟数据试跑，再选择如何生成自己的报告。">
-          Requires Node.js 22.16+. Try a synthetic run, then choose how to make your own report.
+        <p
+          data-zh="需要 Node.js 22.16+。上下文命令需要 0.5+，可在源码目录 npm ci 后将 vibe-awards 换成 node bin/vibe-awards.js。"
+        >
+          Node.js 22.16+ required. For context queries use 0.5+ or run npm ci in the checkout and replace
+          vibe-awards with node bin/vibe-awards.js.
         </p>
         <button class="copy" id="copy"><code></code><span>⧉</span></button>
         <div class="methods">
@@ -103,18 +196,18 @@
           </article>
           <article>
             <h3>✦ Agent Skill</h3>
-            <p data-zh="全局安装后，以 Codex 为例。重新加载技能，让当前 Agent 基于汇总写年度故事。">
-              Install for Codex, reload skills, then ask your agent to write your story from aggregate
-              stats.
+            <p data-zh="通过 npm 安装 CLI 和 Skill。以 Codex 为例，重新加载技能后复制下方提示词。">
+              Install the CLI and Skill for Codex, reload skills and try the prompt below.
             </p>
             <button class="copy">
-              <code>npm install -g vibe-awards vibe-awards skill install codex</code><span>⧉</span>
+              <code>npm install -g vibe-awards@0.5.0 &amp;&amp; vibe-awards skill install codex</code
+              ><span>⧉</span>
             </button>
             <button class="copy prompt">
               <code
-                data-zh="用 vibe-awards 根据汇总数据写双语颁奖词、特别奖和年度故事，生成故事短片并打开报告。"
-                >Use vibe-awards to write bilingual captions, a special award and a story from the
-                totals. Render the story film in English and open my report.</code
+                data-zh="用 vibe-awards 从 demo 虚构对话里找一次改变思路的瞬间，自选形式创作，交付成品并单独说明依据。"
+                >Use vibe-awards with demo data only. Find a change of mind, choose a medium and make an
+                original work. Keep the evidence separate.</code
               ><span>⧉</span>
             </button>
           </article>

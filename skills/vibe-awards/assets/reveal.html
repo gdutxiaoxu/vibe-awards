@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闪白的一帧 · 虚构示例</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1520;color:#f9f3e4;font:16px/1.65 system-ui;display:grid;min-height:100svh;place-items:center}
+main{width:min(89vw,760px);margin:3em auto}
+header,footer{display:flex;gap:1em;justify-content:space-between;align-items:center}
+header{font:600 12px monospace;letter-spacing:.14em;color:#b4ded4}
+figure{height:clamp(160px,30vh,320px);margin:25px 0;background:repeating-radial-gradient(ellipse at 10% 116%,#304a53 0 2px,transparent 3px 24px),#142432;position:relative;border-radius:16px;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+path{stroke:#e9faab;stroke-width:5;stroke-linecap:round;fill:none}
+circle{fill:#e9faab;stroke:#0c1520;stroke-width:6}
+h1{font:600 clamp(32px,6vw,64px)/1.22 Georgia,'Songti SC',serif;margin:.45em 0}
+p{color:#c1d2d8;font-size:clamp(16px,2.4vw,22px)}
+button{font:inherit;padding:12px 22px;background:#e9faab;color:#0c1520;border:0;border-radius:40px;cursor:pointer}
+footer{padding-top:16px;border-top:1px solid #456;flex-wrap:wrap}
+</style>
+<main>
+<header><span>FIELD NOTES / 04</span><span>VIRTUAL DEMO</span></header>
+<figure><svg viewBox="0 0 680 260" aria-hidden="true"><path d="M-40 209 Q110 164 143 194 T320 138 T481 104 T730 36"/><circle cx="320" cy="138" r="14"/></svg></figure>
+<section aria-live="polite"><h1>闪白的一帧。</h1><p>夜间模式一开，地图就闪了一下。第一反应是重载了底图。</p></section>
+<footer><span>01 / 03</span><button>下一页 →</button></footer>
+</main>
+<script>
+const pages=[
+ ['闪白的一帧。','夜间模式一开，地图就闪了一下。第一反应是重载了底图。',320,138],
+ ['先别改代码。','开发者问能不能先复现。助手随后给出了另一个解释。',481,104],
+ ['灯光打在了占位图上。','助手说，占位图先画了一帧白色。开发者要看改动前后的对比。故事停在了这里。',610,66]
+]
+let index=0
+const next=document.querySelector('button')
+next.onclick=()=>{
+ index=(index+1)%pages.length
+ const [title,body,x,y]=pages[index]
+ document.querySelector('h1').textContent=title
+ document.querySelector('p').textContent=body
+ document.querySelector('footer span').textContent='0'+(index+1)+' / 03'
+ const point=document.querySelector('circle')
+ point.setAttribute('cx',x)
+ point.setAttribute('cy',y)
+ next.textContent=index===pages.length-1?'重读 ↺':'下一页 →'
+}
+</script>
+</html>

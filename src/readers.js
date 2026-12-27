@@ -1,6 +1,6 @@
 import { createReadStream } from 'node:fs'
 import { readdir, stat } from 'node:fs/promises'
-import { join, basename, dirname } from 'node:path'
+import { join, basename, dirname, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { createZstdDecompress } from 'node:zlib'
 import { pipeline } from 'node:stream/promises'
@@ -27,6 +27,34 @@ export function locations(home = homedir()) {
     ],
   }
 }
+export function selection({ source, input, demo, year: requested }) {
+  const year = Number(requested ?? new Date().getFullYear())
+  if (!Number.isInteger(year) || year < 2000 || year > 9999) throw new Error('Expected --year YYYY')
+  if (demo && (source !== undefined || input !== undefined))
+    throw new Error('--demo cannot read local sources')
+  const selected =
+    source === undefined
+      ? agents
+      : [
+          ...new Set(
+            source.split(',').map((s) =>
+              s
+                .trim()
+                .toLowerCase()
+                .replace(/^claude[- ]?code$/, 'claude'),
+            ),
+          ),
+        ]
+  if (selected.some((id) => !agents.includes(id)))
+    throw new Error('Unknown source. Choose ' + agents.join(', '))
+  const paths = locations()
+  if (input !== undefined) {
+    if (selected.length !== 1 || !input) throw new Error('--input requires one --source and a path')
+    paths[selected[0]] = [resolve(input)]
+  }
+  return { year, selected, paths }
+}
+
 async function* walk(path, report, depth = 0) {
   let info
   try {
@@ -116,7 +144,7 @@ function millis(value) {
   if (typeof value === 'string' && /^\d{10,13}$/.test(value)) return millis(Number(value))
   return Date.parse(value)
 }
-async function transcript(file, agent, report) {
+async function transcript(file, agent, report, { dialogue, match }) {
   let id = basename(file).replace(/\.(jsonl|txt)(\.zst)?$/, '')
   if (agent === 'antigravity') {
     const folder = dirname(file)
@@ -127,17 +155,46 @@ async function transcript(file, agent, report) {
     id = basename(root)
   }
   const groups = [[], [], []]
-  let buffer = null
+  const replies = [],
+    legacy = [],
+    completed = []
+  let buffer = null,
+    bufferRole,
+    position = 0,
+    project
+  function reply(body, time, key, group = replies) {
+    if (!dialogue) return
+    const value = Array.isArray(body)
+      ? body
+          .filter(
+            (x) => ['text', 'output_text', 'outputText'].includes(x?.type) && typeof x.text === 'string',
+          )
+          .map((x) => x.text)
+          .join(' ')
+      : body
+    if (typeof value !== 'string' || !value.trim() || /^\s*\[(?:Tool|Thinking)\b/i.test(value)) return
+    group.push({ role: 'assistant', text: value.trim(), time: millis(time), key, position })
+  }
+  function result(status, time, key) {
+    if (dialogue) replies.push({ role: 'result', text: status, time: millis(time), key, position })
+  }
+  function flush() {
+    if (!buffer) return
+    if (bufferRole === 'user') add(buffer.join('\n'))
+    else reply(buffer.join('\n').split(/\n\s*\[(?:Tool|Thinking)\b/i)[0])
+  }
   function add(body, time, key, rank = 0) {
     const value = clean(body)
-    if (value) groups[rank].push({ text: value, time: millis(time), key })
+    if (value) groups[rank].push({ text: value, time: millis(time), key, position })
   }
   for await (const line of lines(file, report)) {
-    if (file.endsWith('.txt')) {
+    position++
+    if (agent === 'cursor' && file.endsWith('.txt')) {
       const val = line.toString().trimEnd()
       if (/^(user|assistant):\s*$/i.test(val)) {
-        if (buffer) add(buffer.join('\n'))
-        buffer = /^user:/i.test(val) ? [] : null
+        flush()
+        bufferRole = val.split(':')[0].toLowerCase()
+        buffer = bufferRole === 'user' || dialogue ? [] : null
       } else if (buffer) buffer.push(val)
       continue
     }
@@ -145,6 +202,8 @@ async function transcript(file, agent, report) {
     if (
       agent === 'codex' &&
       !/session_meta|user_message|UserMessage|"role"\s*:\s*"user"/.test(head) &&
+      (!dialogue ||
+        !/agent_message|AgentMessage|exec_command_end|"role"\s*:\s*"assistant"/.test(head)) &&
       line.length > 768
     )
       continue
@@ -168,13 +227,47 @@ async function transcript(file, agent, report) {
         )
           return
         id = p.id || p.session_id || id
+        if (match && !match(id)) return
+        project = p.cwd
       }
       if (a.type === 'event_msg' && p?.type === 'item_completed' && p.item?.type === 'UserMessage')
         add(p.item.content, t, p.item.id)
       if (a.type === 'event_msg' && p?.type === 'user_message') add(p.message, t, p.id, 1)
       if (a.type === 'response_item' && p?.type === 'message' && p.role === 'user')
         add(p.content, t, p.id, 2)
+      if (dialogue && p && (!p.channel || p.channel === 'final')) {
+        if (
+          a.type === 'response_item' &&
+          p.type === 'message' &&
+          p.role === 'assistant' &&
+          (!p.phase || p.phase === 'final_answer')
+        )
+          reply(p.content, t, p.id)
+        if (
+          a.type === 'event_msg' &&
+          p.type === 'item_completed' &&
+          p.item?.type === 'AgentMessage' &&
+          (!p.item.phase || p.item.phase === 'final_answer')
+        )
+          reply(p.item.content, t, p.item.id, completed)
+        if (
+          a.type === 'event_msg' &&
+          p.type === 'agent_message' &&
+          (!p.phase || p.phase === 'final_answer')
+        )
+          reply(p.message, t, p.id, legacy)
+        if (a.type === 'event_msg' && p.type === 'exec_command_end' && Number.isInteger(p.exit_code))
+          result('exit ' + p.exit_code, t, p.call_id)
+      }
     } else if (agent === 'antigravity') {
+      if (
+        !a.is_subagent &&
+        !a.parent_conversation_id &&
+        a.type === 'PLANNER_RESPONSE' &&
+        a.source === 'MODEL'
+      ) {
+        reply(a.content, a.created_at ?? t, a.step_index ?? a.id)
+      }
       if (
         a.type !== 'USER_INPUT' ||
         (a.source && a.source !== 'USER_EXPLICIT') ||
@@ -188,25 +281,47 @@ async function transcript(file, agent, report) {
           : a.content
       add(body, a.created_at ?? t, a.step_index == null ? a.id : 'step:' + a.step_index)
     } else if (agent === 'cursor') {
+      if (a.isSynthetic || a.isSubagent) continue
+      if (a.role === 'assistant') reply(a.message?.content ?? a.content, t, a.id)
       if (a.role === 'user') add(a.message?.content ?? a.content, t, a.id)
     } else {
       if (a.isSidechain || a.isMeta || a.isCompactSummary || a.isAutoGenerated) continue
+      if (a.type === 'assistant' && a.message?.role === 'assistant')
+        reply(a.message.content, t, a.uuid || a.id)
+      if (agent === 'workbuddy' && a.type === 'message' && a.role === 'assistant')
+        reply(a.content, t, a.uuid || a.id)
+      if (dialogue && a.type === 'user' && Array.isArray(a.message?.content))
+        for (const part of a.message.content)
+          if (part?.type === 'tool_result' && typeof part.is_error === 'boolean')
+            result(part.is_error ? 'tool error' : 'tool ok', t, part.tool_use_id)
       if (
         (a.type === 'user' && a.message?.role === 'user') ||
         (agent === 'workbuddy' && a.type === 'message' && a.role === 'user')
       ) {
         id = a.sessionId || id
+        project ??= a.cwd
         add(a.message?.content ?? a.content, t, a.uuid || a.id)
       }
     }
   }
-  if (buffer) add(buffer.join('\n'))
+  flush()
   const messages = groups.find((g) => g.length)
-  if (messages) return { id, messages }
+  if (!messages) return
+  if (dialogue) {
+    const extra = replies.some((m) => m.role === 'assistant')
+      ? []
+      : completed.length
+        ? completed
+        : legacy
+    for (const m of extra) messages.push(m)
+    for (const m of replies) messages.push(m)
+    messages.sort((a, b) => a.position - b.position)
+  }
+  return { id, messages, project }
 }
 
 // Cursor stores one JSON blob per bubble. Prefer a dated bubble over its undated transcript.
-async function cursorDatabase(file) {
+async function cursorDatabase(file, { dialogue, match }) {
   const { DatabaseSync } = await import('node:sqlite')
   const db = new DatabaseSync(file, { readOnly: true })
   try {
@@ -231,15 +346,72 @@ async function cursorDatabase(file) {
         session.start = millis(a.createdAt)
         if (a.parentComposerId || a.isSubagent) children.add(id)
         for (const child of a.subagentComposerIds || []) children.add(child)
-      } else if (a.type === 1 && !a.isAgenticBackgroundComposer && !a.isSynthetic) {
+      } else if (
+        (a.type === 1 || (dialogue && a.type === 2)) &&
+        !a.isAgenticBackgroundComposer &&
+        !a.isSynthetic &&
+        (!match || match(id))
+      ) {
         const body = clean(a.text)
-        if (body) session.messages.push({ text: body, time: millis(a.createdAt), key: bubble })
+        if (body)
+          session.messages.push({
+            text: body,
+            time: millis(a.createdAt),
+            key: bubble,
+            role: a.type === 2 ? 'assistant' : 'user',
+          })
       }
     }
-    return [...sessions.values()].filter((s) => !children.has(s.id) && s.messages.length)
+    const kept = [...sessions.values()].filter(
+      (s) => !children.has(s.id) && s.messages.some((m) => m.role === 'user'),
+    )
+    for (const s of kept) {
+      // The SQLite iterator is keyed by bubble ID, which doesn't imply chronology.
+      // Use the same ordering with and without assistant messages.
+      if (s.messages.some((m) => Number.isFinite(m.time))) {
+        const when = (m) =>
+          Number.isFinite(m.time) ? m.time : Number.isFinite(s.start) ? s.start : Infinity
+        s.messages.sort((a, b) => when(a) - when(b))
+      }
+    }
+    return kept
   } finally {
     db.close()
   }
+}
+
+// Database dates take precedence. Keep replies attached to their own turn, even
+// when the text transcript has an extra prompt at the end or repeats a prompt.
+function mergeCursor(database, transcript) {
+  const turns = (messages) => {
+    const rows = []
+    for (const message of messages) {
+      if (!message.role || message.role === 'user') rows.push([message])
+      else rows.at(-1)?.push(message)
+    }
+    return rows
+  }
+  const db = turns(database),
+    log = turns(transcript)
+  const buckets = new Map()
+  for (const turn of db) {
+    const text = turn[0].text
+    if (!buckets.has(text)) buckets.set(text, [])
+    buckets.get(text).push(turn)
+  }
+  const ordered = log.map((turn) => {
+    const row = buckets.get(turn[0].text)?.shift()
+    if (!row) return turn
+    if (turn.length > row.length) {
+      row.length = 1
+      for (const message of turn.slice(1)) row.push(message)
+    }
+    return row
+  })
+  // If timestamps are unavailable, use transcript order for an exact match.
+  if (db.length === log.length && buckets.size && [...buckets.values()].every((queue) => !queue.length))
+    return ordered.flat()
+  return (db.length >= log.length ? db : ordered).flat()
 }
 
 // Both logs describe the same conversation. Prefer the full copy, then fall back
@@ -253,7 +425,16 @@ async function* antigravityFiles(files) {
   yield* ordinary
 }
 
-export async function readSource(agent, paths, accept) {
+export async function discover(agent, paths) {
+  const report = { files: 0, errors: 0 }
+  for (const path of paths)
+    for await (const file of walk(path, report)) {
+      if (agent !== 'antigravity' || /^transcript(_full)?\.jsonl$/.test(basename(file))) report.files++
+    }
+  return report
+}
+
+export async function readSource(agent, paths, accept, options = {}) {
   const report = {
     files: 0,
     errors: 0,
@@ -268,6 +449,7 @@ export async function readSource(agent, paths, accept) {
     cursorSessions = new Map()
   function deliver(session, mtime) {
     const { id, messages, start } = session
+    if (options.match && !options.match(id)) return
     if (seen.has(id)) {
       report.duplicates++
       return
@@ -276,18 +458,23 @@ export async function readSource(agent, paths, accept) {
     const keys = new Set()
     let included = false
     for (const m of messages) {
-      if (m.key && keys.has(m.key)) {
+      const role = m.role ?? 'user'
+      const key = m.key == null ? null : role + ':' + m.key
+      if (key && keys.has(key)) {
         report.duplicates++
         continue
       }
-      if (m.key) keys.add(m.key)
+      if (key) keys.add(key)
       const estimated = !Number.isFinite(m.time)
       const time = estimated ? (Number.isFinite(start) ? start : mtime) : m.time
       if (!Number.isFinite(time)) {
         report.malformed++
         continue
       }
-      if (accept({ agent, id, text: m.text, time, estimated })) {
+      if (
+        accept({ agent, id, text: m.text, time, estimated, role, project: session.project }) &&
+        role === 'user'
+      ) {
         report.messages++
         if (estimated) report.estimated++
         included = true
@@ -301,36 +488,32 @@ export async function readSource(agent, paths, accept) {
       report.files++
       try {
         if (agent === 'cursor' && /\.(vscdb|sqlite|db)$/.test(file)) {
-          for (const s of await cursorDatabase(file)) {
+          for (const s of await cursorDatabase(file, options)) {
             const transcript = cursorSessions.get(s.id)
             if (transcript) {
               report.duplicates++
-              // Some databases contain only a prefix of the corresponding transcript.
-              const counts = new Map()
-              for (const m of s.messages) counts.set(m.text, (counts.get(m.text) || 0) + 1)
-              for (const m of transcript.messages) {
-                const n = counts.get(m.text) || 0
-                if (n > 0) counts.set(m.text, n - 1)
-                else if (s.messages.length < transcript.messages.length) s.messages.push(m)
-              }
+              s.messages = mergeCursor(s.messages, transcript.messages)
               s.mtime = transcript.mtime
             }
             cursorSessions.set(s.id, s)
           }
           continue
         }
-        const s = await transcript(file, agent, report)
+        const s = await transcript(file, agent, report, options)
         if (!s) continue
         if (agent === 'cursor') {
           s.mtime = (await stat(file)).mtimeMs
           const old = cursorSessions.get(s.id)
-          if (!old || old.messages.length < s.messages.length) cursorSessions.set(s.id, s)
+          const prompts = (row) => row.messages.filter((m) => !m.role || m.role === 'user').length
+          if (!old || prompts(old) < prompts(s)) cursorSessions.set(s.id, s)
         } else deliver(s)
       } catch {
         report.errors++
       }
     }
   }
-  for (const s of cursorSessions.values()) deliver(s, s.mtime)
+  for (const s of cursorSessions.values()) {
+    deliver(s, s.mtime)
+  }
   return report
 }

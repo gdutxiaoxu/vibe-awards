@@ -436,3 +436,215 @@ footer {
     padding: 8px 14px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+.modes button {
+  padding: 8px 14px;
+}
+.post-wrap {
+  padding: 10px;
+  transform: rotate(2deg);
+  min-width: 0;
+}
+.postcard {
+  background: #fff8e4;
+  color: #1a2c38;
+  padding: 12px;
+  box-shadow: 0 26px 52px #0009;
+  max-width: 470px;
+  margin: auto;
+}
+#front,
+#back {
+  position: relative;
+  min-height: 428px;
+  overflow: hidden;
+}
+#front {
+  background: #102238;
+  color: #fff5d5;
+}
+#front svg {
+  position: absolute;
+  bottom: 0;
+  right: -5%;
+  width: 136%;
+  height: auto;
+}
+.posttitle {
+  position: relative;
+  padding: 8%;
+}
+.postcard small,
+.stamp {
+  font: 600 12px/1.4 monospace;
+  letter-spacing: 0.09em;
+  color: inherit;
+  margin: 0;
+}
+.postcard h2 {
+  font-size: clamp(28px, 3.3vw, 42px);
+  margin: 14px 0 0;
+}
+.postcard p {
+  color: inherit;
+  margin: 8px 0;
+  font-size: 16px;
+}
+#back {
+  border: 1px solid #ab9874;
+  padding: 7%;
+  display: grid;
+  align-content: center;
+}
+#back h3 {
+  color: #172e38;
+  margin-top: 10px;
+}
+#back p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 3% 0;
+  gap: 8px;
+}
+#flip {
+  border: 1px solid;
+  padding: 10px 14px;
+  font: inherit;
+}
+#flip:hover,
+#flip:focus-visible {
+  background: #132a38;
+  color: #fff5d5;
+}
+#process {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+  gap: 24px;
+  margin: 28px 0;
+}
+.steps {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.steps button {
+  text-align: left;
+  font-size: 16px;
+  padding: 16px;
+  color: #d8c4b8;
+  border-radius: 10px;
+}
+.steps [aria-pressed='true'] {
+  background: #ffdb9c1c;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.evidence {
+  background: #22151199;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+.example {
+  width: 100%;
+}
+.rows {
+  margin: 18px 0;
+  display: grid;
+  gap: 12px;
+}
+.rows div {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.rows b {
+  font: 600 14px monospace;
+  color: var(--gold);
+  min-width: 54px;
+}
+.reason,
+.privacy {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+@media (max-width: 920px) {
+  .modes button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 760px) {
+  .workbench {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .steps button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .evidence {
+    padding: 14px;
+  }
+  .post-wrap {
+    max-width: 100%;
+    padding: 5px;
+  }
+  #process {
+    padding: 42px 0;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    min-width: 0;
+  }
+}
+@media (max-width: 450px) {
+  #front,
+  #back {
+    min-height: 378px;
+  }
+  .postcard {
+    padding: 9px;
+  }
+  .stamp {
+    font-size: 10px;
+  }
+  .modes button {
+    font-size: 12px;
+    padding: 8px 7px;
+  }
+  .postcard h2 {
+    font-size: 26px;
+  }
+  .postcard p {
+    font-size: 14px;
+  }
+  .modes {
+    max-width: 100%;
+  }
+  #flip {
+    padding: 11px 7px;
+  }
+  .rows div {
+    font-size: 14px;
+    gap: 8px;
+  }
+}

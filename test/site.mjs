@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { pathToFileURL } from 'node:url'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, mkdtemp } from 'node:fs/promises'
 import { resolve } from 'node:path'
 const base = new URL(process.argv[2] || pathToFileURL(resolve('docs') + '/').href)
 const browser = await chromium.launch(
@@ -9,9 +9,13 @@ const browser = await chromium.launch(
 )
 const errors = []
 await mkdir('.local', { recursive: true })
+const screenshots = await mkdtemp('.local/site5-')
+console.log(screenshots)
 try {
   for (const [width, locale] of [
+    [320, 'en-US'],
     [360, 'zh-CN'],
+    [800, 'zh-CN'],
     [1280, 'en-US'],
   ]) {
     const page = await browser.newPage({
@@ -23,13 +27,23 @@ try {
     page.on('pageerror', (e) => errors.push(e.message))
     const click = (sel) => page.locator(sel).click()
     await page.goto(new URL('index.html', base).href, { timeout: 20000 })
-    await page.waitForFunction(
-      () =>
-        document.querySelector('video').readyState >= 1 &&
-        Array.from(document.images).every((img) => img.naturalWidth > 0),
-    )
-    await page.screenshot({ path: '.local/site4-' + width + '.png', fullPage: true })
+    await page.waitForFunction(() => Array.from(document.images).every((img) => img.naturalWidth > 0))
+    await page.screenshot({ path: screenshots + '/' + width + '.png', fullPage: true })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    assert.equal(await page.locator('[data-mode="creative"]').getAttribute('aria-pressed'), 'true')
+    assert.equal(await page.locator('#demo').getAttribute('href'), '#process')
+    await click('#flip')
+    assert.ok(await page.locator('#back').isVisible())
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    await click('#flip')
+    await click('#demo')
+    for (const [i, value] of ['stats', 'search', 'context', 'vibe-awards'].entries()) {
+      await click('[data-step="' + i + '"]')
+      assert.ok((await page.locator('.example code').textContent()).includes(value))
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    }
+    await click('[data-mode="demo"]')
+    await page.waitForFunction(() => document.querySelector('video').readyState >= 1)
     assert.equal(await page.locator('video').evaluate((v) => v.duration), 15)
     assert.match(await page.locator('#copy code').textContent(), /--demo.*--open/)
     await click('#lang')
@@ -51,6 +65,7 @@ try {
     await click('.catalog button:first-child')
     assert.ok(await page.locator('.won').isVisible())
     await page.goto(new URL('index.html', base).href)
+    await click('[data-mode="demo"]')
     await click('#demo')
     await click('.open .library')
     assert.match(await page.locator('.edition').textContent(), /纯本地|Local/)
