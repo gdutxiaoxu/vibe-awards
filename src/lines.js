@@ -1,20 +1,14 @@
 import { readFile } from 'node:fs/promises'
+import { validText, cleanStory } from './story.js'
+import { sample } from './sample.js'
+export const styles = ['witty', 'warm', 'roast', 'friend', 'cinema', 'narrator']
 
 export function cleanLines(raw, report) {
   const result = {}
   for (const { id } of [...report.awards, ...(report.spotlights ?? [])]) {
     for (const lang of ['zh', 'en']) {
-      const s = raw?.[id]?.[lang]
-      if (typeof s !== 'string') continue
-      const line = s.trim()
-      if (!line || [...line].length > (lang === 'zh' ? 26 : 62)) continue
-      if (/[\p{C}<>@#\d]|https?:|www\.|[\\/]/u.test(line)) continue
-      if (
-        lang === 'en'
-          ? !/[a-z]/i.test(line) || /\p{Script=Han}/u.test(line)
-          : !/\p{Script=Han}/u.test(line)
-      )
-        continue
+      const line = validText(raw?.[id]?.[lang], lang, lang === 'zh' ? 26 : 62)
+      if (!line) continue
       result[id] ??= {}
       result[id][lang] = line
     }
@@ -22,7 +16,7 @@ export function cleanLines(raw, report) {
   return result
 }
 
-async function requestLines(report, env) {
+async function requestLines(report, env, style = 'witty') {
   const base = env.VIBE_AI_BASE_URL,
     model = env.VIBE_AI_MODEL
   if (!base || !model) throw new Error()
@@ -48,7 +42,10 @@ async function requestLines(report, env) {
     })),
   }
   const instructions =
-    'Write witty first-person award captions for a coding year in review. Use the contrast between awards to bring out this developer’s habits. Phrase is a fixed dictionary match. Topic values count chats mentioning the topic, never completed tasks. Night counts dates, messages counts prompts, moment is the busiest day by prompt count and persona is a playful top chat topic. Do not invent facts, names, percentages or accomplishments. No numbers, markup, links or hashtags. Each line should stand alone. Return only a JSON object keyed by the given award IDs, with zh (simplified Chinese, up to 26 characters) and en (natural English, up to 62 characters) for each. Example shape {"test":{"zh":"我把应该能跑当成了测试邀请。","en":"Should work is my cue to test."}}'
+    'Write witty first-person award captions for a coding year in review. Use the contrast between awards to bring out this developer’s habits. Phrase is a fixed dictionary match. Topic values count chats mentioning the topic, never completed tasks. Night counts dates, messages counts prompts, moment is the busiest day by prompt count and persona is a playful top chat topic. Do not invent facts, names, percentages or accomplishments. No numbers, markup, links or hashtags. Each line should stand alone. Return only a JSON object keyed by the given award IDs, with zh (simplified Chinese, up to 26 characters) and en (natural English, up to 62 characters) for each. Example shape {"test":{"zh":"我把应该能跑当成了测试邀请。","en":"Should work is my cue to test."}}' +
+    ' Use the following voice: ' +
+    style +
+    ' (narrator means the AI telling the story, roast must be kind). Also include a story key with evidence (array of one or two supplied award IDs supporting the creative special prize) and zh and en objects. In each object write portrait (playful developer persona interpretation, max 52 Chinese or 140 English characters), summary (year story, 100 or 250), special (invent a short honorary prize title, 14 or 38), social (a post inviting a friend, 60 or 150), script (six short spoken lines, each max 22 Chinese or 56 English characters, in this order: opening, persona, recurring habit, suspense, catchphrase or leading award, closing). No invented achievements. Keep the numerical facts out of text. Use no markup.'
   const response = await fetch(url, {
     method: 'POST',
     headers,
@@ -69,9 +66,10 @@ async function requestLines(report, env) {
 }
 
 export async function personalize(report, opts, env = process.env, warn = console.warn) {
-  if (!opts.ai && !opts.lines) return {}
+  if (!opts.ai && !opts.lines && !opts.enhanced) return {}
   let raw
-  if (opts.lines) {
+  if (opts.enhanced) raw = sample(opts.lang)
+  else if (opts.lines) {
     try {
       raw = JSON.parse(await readFile(opts.lines, 'utf8'))
     } catch {
@@ -79,7 +77,7 @@ export async function personalize(report, opts, env = process.env, warn = consol
     }
   } else {
     try {
-      raw = await requestLines(report, env)
+      raw = await requestLines(report, env, opts.style)
     } catch {
       warn('AI captions unavailable. Check VIBE_AI_BASE_URL and VIBE_AI_MODEL. Using built-in captions.')
       return {}
@@ -87,8 +85,16 @@ export async function personalize(report, opts, env = process.env, warn = consol
   }
   const lines = cleanLines(raw, report)
   const count = Object.values(lines).reduce((n, v) => n + Object.keys(v).length, 0)
-  if (opts.lines && !count) throw new Error('No valid captions in --lines for these awards.')
+  const story = cleanStory(raw?.story, report)
+  if (!count && !story && !opts.lines) {
+    warn('No valid AI content. Using built-in captions.')
+    return {}
+  }
+  if (opts.lines && !count && !story) throw new Error('No valid captions in --lines for these awards.')
   if (count < 2 * (report.awards.length + (report.spotlights?.length ?? 0)))
     warn('Using ' + count + ' custom captions. Missing or invalid translations use built-in captions.')
-  return { lines, origin: opts.lines ? 'custom' : 'ai' }
+  const origin = opts.enhanced ? 'sample' : opts.lines ? 'custom' : 'ai'
+  if (story && ['zh', 'en'].some((lang) => Object.keys(story[lang] ?? {}).length < 5))
+    warn('Missing or invalid story fields use local defaults.')
+  return { lines, origin, story }
 }

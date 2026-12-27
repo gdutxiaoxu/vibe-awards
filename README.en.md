@@ -2,23 +2,30 @@
 
 [npm](https://www.npmjs.com/package/vibe-awards) · [中文说明](README.md) · [Live demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
 
-A local year in review for Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity. Try a catchphrase quiz, collect your awards, and share an anonymous poster or a silent 15-second video.
+A local year in review for Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity. Try a catchphrase quiz, collect your awards, and share an anonymous poster or a 15-second highlight reel. Add a six-scene story with optional local narration.
 
-![English arcade demo using synthetic data](https://gdutxiaoxu.github.io/vibe-awards/arcade.png)
+[Local demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [AI edition](https://gdutxiaoxu.github.io/vibe-awards/ai-en.html) · [Watch the film](https://gdutxiaoxu.github.io/vibe-awards/ai-en.mp4)
+
+| Preview | Share cards |
+| --- | --- |
+| ![Film](https://gdutxiaoxu.github.io/vibe-awards/preview-en.gif) | ![Catchphrase](https://gdutxiaoxu.github.io/vibe-awards/ai-en-velvet.jpg) ![Persona](https://gdutxiaoxu.github.io/vibe-awards/ai-en-aurora.jpg) |
+
+The demos use synthetic data. The AI preview includes prewritten examples and makes no model requests. Open **Story & awards** for a persona interpretation, jury prize with supporting counts, social post, script and any exported media.
 
 ## Try it locally
 
 Use Node.js 22.16+ and npm. Run the demo with npx, then install globally to use the CLI and Skill from any directory.
 
 ```sh
-npx vibe-awards --demo --lang en --theme arcade
+npx vibe-awards --demo --lang en --theme arcade --open
+npx vibe-awards --demo --enhanced --lang en --open
 npm install -g vibe-awards
 ```
 
 Open the printed path in a browser. The demo uses synthetic inputs. To read your own history:
 
 ```sh
-vibe-awards --lang en
+vibe-awards --lang en --open
 vibe-awards --source codex,claude,workbuddy,cursor,antigravity --year 2026 --lang en --theme aurora --video
 vibe-awards --source antigravity --input ~/.gemini/antigravity-cli/brain --lang en --png
 ```
@@ -29,6 +36,9 @@ By default, the CLI scans local logs for the current calendar year. Pass one sou
 - `awards.json` includes counts, coverage warnings and captions for both languages.
 - `--png` uses local Chrome to render the first award as a 1200 × 630 landscape card and a 1080 × 1440 poster. Set `VIBE_CHROME` to override the browser executable.
 - `--video` also creates a 1080 × 1920 H.264 film at 24 fps. Install FFmpeg with libx264. CLI media uses the language and theme selected at generation time.
+
+- `--story` exports a 30-second silent film with six scenes, `script.txt` and posters. Keep media next to the HTML to play or download it from the report. On macOS use `--narrate` for local speech with Samantha or Tingting. Requires ffprobe and leaves six audio stems in `voice/`.
+- `--open` opens the report automatically. `vibe-awards list [parent-dir]` lists one level of reports by HTML modification time. `vibe-awards view` opens the newest under the current directory. Use `view ./my-show` to open a specific report and `doctor` to check optional tools and data locations.
 
 ## Challenge a friend
 
@@ -47,6 +57,15 @@ To install the bundled Skill, run `vibe-awards skill install antigravity`. Other
 Limit Chinese to 26 characters and English to 62. Avoid numbers, links and markup. Missing translations fall back to built-in lines. The CLI rejects files without any usable captions.
 
 Only use `--ai` if you want to send the session and prompt totals, award IDs, persona category and counts, and any winning dictionary phrase to a configured Chat Completions endpoint. Set `VIBE_AI_BASE_URL` (including the API prefix), `VIBE_AI_MODEL` and optionally `VIBE_AI_KEY`. The CLI appends `/chat/completions`. Use HTTPS for remote services. A local server can use loopback HTTP. Requests time out after 30 seconds and failures fall back to built-in captions. Check generated lines before sharing.
+
+For an agent-written story, install the [Skill](skills/vibe-awards/SKILL.md) and ask your agent to generate a bilingual story, special award and film from the aggregates. Consider your agent’s data policy. The JSON can include `story.evidence` (one or two valid award IDs) and `story.en` and `story.zh` objects with `portrait`, `summary`, `special`, `social` and a six-line `script`. See the Skill for length limits. No extra endpoint is needed.
+
+With your own configured model use `--ai --style` with `witty`, `warm`, `roast`, `friend`, `cinema` or `narrator`. The separate `--roast` switch uses built-in jokes. Check the CLI output for fallback counts.
+
+```sh
+vibe-awards --lines captions.json --lang en --story --open
+vibe-awards --ai --style narrator --lang en --story --open
+```
 
 ## How the counts work
 

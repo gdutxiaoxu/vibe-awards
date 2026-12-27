@@ -48,6 +48,59 @@ function makePoster() {
     question(a) + ' #VibeAwards',
   ].join('\n')
 }
+function review() {
+  const story = data.stories[ui.lang]
+  const list = awards()
+  const persona = list.find((a) => a.id === 'persona') ?? list[0]
+  q('.edition').textContent = edition()
+  q('.character').textContent = persona.title
+  q('.portrait-text').textContent = story.portrait
+  q('.prize').textContent = '✦ ' + story.special
+  q('.evidence').textContent = story.evidence
+    .map((id) => list.find((a) => a.id === id))
+    .filter(Boolean)
+    .map((a) => a.label + ' · ' + fmt(a.value) + unit(a))
+    .join('  /  ')
+  q('.recap').textContent = story.summary
+  q('.social').textContent = (data.demo ? '[DEMO] ' : '') + story.social + ' #VibeAwards'
+  q('[data-action="post"]').textContent = t('复制动态文案', 'Copy social post')
+  q('.script-toggle').textContent =
+    t('六幕视频脚本', 'Six-scene script') + (q('.script').hidden ? ' ＋' : ' −')
+  q('.script').replaceChildren(
+    ...story.script.map((line, i) => {
+      const item = document.createElement('li')
+      item.textContent = '0:' + String(i * 5).padStart(2, '0') + '  ·  ' + line
+      return item
+    }),
+  )
+  const v = q('.review video')
+  if (data.film && !v.hasAttribute('src')) {
+    v.poster = 'portrait.png'
+    v.src = 'awards.mp4'
+    v.hidden = false
+  }
+  const links = []
+  if (data.posters) links.push(['x.png', t('横版', 'Landscape')], ['portrait.png', t('海报', 'Poster')])
+  if (data.film) links.push(['awards.mp4', data.film + 's MP4'])
+  if (data.film === 30) links.push(['script.txt', t('脚本', 'Script')])
+  q('.downloads').replaceChildren(
+    ...links.map(([file, label]) => {
+      const a = document.createElement('a')
+      a.download = file
+      a.href = file
+      a.textContent = '↓ ' + label
+      return a
+    }),
+  )
+  q('.catalog').replaceChildren(
+    ...list.map((a, i) => {
+      const b = document.createElement('button')
+      b.dataset.award = i
+      b.textContent = a.label + ' · ' + fmt(a.value) + unit(a) + '  →'
+      return b
+    }),
+  )
+}
 function render() {
   clearTimeout(wait)
   clearTimeout(copyId)
@@ -56,6 +109,7 @@ function render() {
   const s = ui.scene,
     a = award()
   stage.dataset.scene = String(s)
+  if (s !== 4) q('.review video').pause()
   zoom.hidden = true
   q('.invite-box').hidden = true
   copy.hidden = true
@@ -79,6 +133,7 @@ function render() {
           : t('你猜的是「' + ui.guess + '」', 'You picked “' + ui.guess + '”')
         : a.basis
   }
+  if (s === 4) review()
   if (s === 3) {
     picker.value = ui.index
     all('[data-ratio]').forEach((e, i) =>
@@ -106,6 +161,7 @@ function go(s) {
     q('.quiz h2').textContent,
     a.label + '，' + a.title + '，' + a.value + unit(a),
     t('预览分享卡', 'Preview share cards'),
+    t('年度故事', 'Year in review'),
   ][s]
   if (s === 2 && !reduce()) {
     const start = performance.now(),
@@ -151,6 +207,30 @@ root.addEventListener('click', async (e) => {
     ui.roast = !ui.roast
     localize()
     render()
+    return
+  }
+  if (b.classList.contains('script-toggle')) {
+    q('.script').hidden = !q('.script').hidden
+    b.setAttribute('aria-expanded', String(!q('.script').hidden))
+    review()
+    return
+  }
+  if (d.action === 'post') {
+    try {
+      await navigator.clipboard.writeText(q('.social').textContent)
+      b.textContent = t('已复制', 'Copied')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(q('.social'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+      b.textContent = t('已选中，请手动复制', 'Selected, copy manually')
+    }
+    return
+  }
+  if (d.award !== undefined) {
+    ui.index = Number(d.award)
+    go(2)
     return
   }
   if (d.action === 'invite') {

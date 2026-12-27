@@ -12,7 +12,26 @@ const invitation = () =>
     data.sessions === 1 ? ' chat. Tonight is yours.' : ' chats. Tonight is yours.',
   )
 const subtitle = () => t('你的 AI 编程颁奖典礼', 'Your AI Coding Awards')
+function edition() {
+  const a = awards().find((x) => x.lineSource)
+  const story = data.stories[ui.lang]
+  const source = story.fields.length ? story.source : a?.lineSource
+  return (
+    {
+      ai: t('AI 增强', 'AI edition'),
+      custom: t('定制内容', 'Custom edition'),
+      sample: t('AI 增强示例', 'AI sample'),
+    }[source] ?? t('纯本地版', 'Local edition')
+  )
+}
 function localize() {
+  q('.year').textContent = data.year + ' · ' + (data.demo ? 'DEMO · ' : '') + edition()
+  for (const el of all('.library'))
+    el.textContent = data.film
+      ? t('年度故事与影片 →', 'Story & film →')
+      : t('年度故事与奖项 →', 'Story & awards →')
+  q('.review [data-go="0"]').textContent = t('再次开启典礼', 'Replay the ceremony')
+
   q('.tone').setAttribute('aria-pressed', String(ui.roast))
   root.lang = document.documentElement.lang = t('zh-CN', 'en')
   const labels = {
@@ -85,6 +104,13 @@ function localize() {
   const n = awards().filter((a) => a.lineSource).length
   q('.sources').textContent = [
     ...lines,
+    edition() +
+      ' · ' +
+      data.stories[ui.lang].fields.length +
+      t(
+        ' 项定制故事内容，其余使用内置文案。特别奖为娱乐解读。',
+        ' custom story fields. Defaults fill gaps. Special awards are for fun.',
+      ),
     t(
       '按本地自然年统计。Cursor 缺少消息时间时，用会话创建时间或文件修改时间估算。不同客户端留存范围不同。',
       'Local calendar year. Cursor dates may use conversation start or file modification times. App history coverage varies.',

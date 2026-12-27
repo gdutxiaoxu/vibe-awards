@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN" ><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>Vibe Awards · 2026</title><style>#vibe26 {
+<!doctype html><html lang="zh-CN" ><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: file: 'self'; media-src file: 'self'; base-uri 'none'; form-action 'none'"><title>Vibe Awards · 2026</title><style>#vibe26 {
   container-type: inline-size;
   --gold: #f7d792;
   --ink: #1f1106;
@@ -804,6 +804,97 @@ html[data-look='arcade'] {
     width: 31px;
   }
 }
+#vibe26 .quick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#vibe26 .library {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#vibe26 .open .year,
+#vibe26 .edition {
+  letter-spacing: 0.11em;
+  font-size: clamp(11px, 3cqw, 15px);
+}
+#vibe26 .review {
+  max-width: 670px;
+  padding: 25px 18px;
+  margin: auto;
+  gap: 16px;
+  color: var(--light);
+  overflow-wrap: anywhere;
+}
+#vibe26 .review h2 {
+  font: 600 clamp(28px, 8cqw, 48px)/1.25 var(--ch);
+}
+#vibe26 .review p {
+  font: 17px/1.7 var(--ch);
+  margin: 0;
+  text-wrap: pretty;
+}
+#vibe26 .review article {
+  width: 100%;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding: 19px 10px;
+}
+#vibe26 .review h3 {
+  font: 600 24px var(--ch);
+  color: var(--accent);
+  margin: 0;
+}
+#vibe26 .evidence {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 10px auto;
+}
+#vibe26 .catalog {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 6px;
+}
+#vibe26 .catalog button {
+  padding: 9px 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--shade) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+#vibe26 .catalog button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#vibe26 .review video {
+  width: min(100%, 290px);
+  aspect-ratio: 9/16;
+  background: #000;
+  border-radius: 14px;
+}
+#vibe26 .downloads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#vibe26 .downloads a {
+  color: var(--accent);
+}
+
+#vibe26 .script {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  line-height: 2;
+}
+#vibe26 .script-toggle {
+  color: var(--accent);
+}
 </style></head><body><div id="vibe26" lang="zh-CN" aria-label="Vibe Awards 年度颁奖典礼">
   <div class="theater" data-scene="0">
     <canvas class="lights" aria-hidden="true"></canvas>
@@ -839,7 +930,10 @@ html[data-look='arcade'] {
       </div>
       <div class="invitation"></div>
       <button class="lead" data-go="1"><b>开启典礼</b> <span>→</span></button>
-      <button class="minor" data-go="3">先看分享卡</button>
+      <div class="quick">
+        <button class="minor" data-go="3">先看分享卡</button
+        ><button class="library" data-go="4"></button>
+      </div>
     </div>
     <div class="scene quiz" hidden>
       <div class="tag">年度口头禅</div>
@@ -859,6 +953,7 @@ html[data-look='arcade'] {
       <div class="punch"></div>
       <div class="verdict"></div>
       <button class="lead" data-go="3"><b>生成分享卡</b> <span>→</span></button>
+      <button class="library" data-go="4"></button>
       <div class="pager">
         <button class="minor" data-step="-1">← 上一奖</button><span></span
         ><button class="minor" data-step="1">下一奖 →</button>
@@ -901,6 +996,24 @@ html[data-look='arcade'] {
       </div>
       <div class="copybox" hidden><textarea aria-label="分享配文" rows="3" readonly></textarea></div>
     </div>
+    <div class="scene review" hidden>
+      <div class="tag edition"></div>
+      <h2 class="character"></h2>
+      <p class="portrait-text"></p>
+      <article>
+        <h3 class="prize"></h3>
+        <div class="evidence"></div>
+        <p class="recap"></p>
+      </article>
+      <div class="social"></div>
+      <button class="invite" data-action="post"></button>
+      <button class="script-toggle" aria-expanded="false"></button>
+      <ol class="script" hidden></ol>
+      <video controls playsinline preload="none" hidden></video>
+      <div class="downloads"></div>
+      <div class="catalog"></div>
+      <button class="minor" data-go="0"></button>
+    </div>
     <details>
       <summary>数据来源与统计口径</summary>
       <div class="sources"></div>
@@ -912,7 +1025,7 @@ html[data-look='arcade'] {
     <div class="speak" aria-live="polite"></div>
   </div>
 </div>
-<script>(()=>{const data={"year":2026,"sources":{},"sessions":1240,"messages":1832,"dated":1832,"awards":[{"id":"phrase","label":"年度口头禅","title":"帮忙提交一下","value":486,"unit":"次","line":"我的 Git 快捷键是六个汉字。","basis":"内置短语中整句出现最多，忽略句末标点、英文大小写。","roast":"我快把这句话说成系统提示词了。"},{"id":"persona","role":"git","tied":false,"label":"开发者画像","title":"合并指挥官","line":"我的谢幕词是一条提交指令。","value":486,"unit":"场","basis":"涉及「版本管理」的会话数最多。仅用于娱乐。","roast":"我的开发者画像，连 AI 都想申请调岗。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"这一天，回车键没有休息。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。","roast":"回车键想起这天，至今还会抖。"},{"id":"git","label":"版本管理奖","title":"提交仪式","value":486,"unit":"场","line":"代码写完了，我还有最后一句话。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我负责说提交，AI 负责面对冲突。"},{"id":"test","label":"赛博质检员","title":"再验一遍","value":414,"unit":"场","line":"我对「应该好了」保留意见。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我连「测试通过」都想再测试一遍。"},{"id":"design","label":"方案先行奖","title":"先聊方案","value":234,"unit":"场","line":"写代码之前，我先开了个会。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"方案的方案，也该写份方案了。"},{"id":"visual","label":"最佳视觉导演","title":"有图为证","value":178,"unit":"场","line":"能用一张图说清的，就别写一页。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我说再截一张，硬盘说冷静一点。"},{"id":"night","label":"午夜场特别奖","title":"凌晨还在线","value":40,"unit":"夜","line":"有些灵感，坚持要上夜班。","basis":"当地时间 00:00 至 04:59 有输入的天数，排除估算时间。","roast":"我没熬夜，我在给明天做晨会。"},{"id":"days","label":"年度出勤奖","title":"常驻片场","value":327,"unit":"天","line":"和 AI 碰头的日子，攒成了一年。","basis":"本地日期有输入的天数，排除估算时间。","roast":"我和 AI 比我和健身房熟。"},{"id":"messages","label":"最佳编剧","title":"人机对白","value":1832,"unit":"条","line":"剧本是我写的，下一句交给 AI。","basis":"识别出的用户文本输入，排除助手回复和工具结果。","roast":"如果按回车算步数，我早就达标了。"}],"spotlights":[{"id":"persona","role":"git","tied":false,"label":"开发者画像","title":"合并指挥官","line":"我的谢幕词是一条提交指令。","value":486,"unit":"场","basis":"涉及「版本管理」的会话数最多。仅用于娱乐。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"这一天，回车键没有休息。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。"}],"choices":["帮忙提交一下","好的，按照上面的方案开始修改","好的，开始修改","给出方案"],"demo":true,"challenge":{"kind":"phrase","ids":[0,1,2,3],"answer":0},"roast":false,"lang":"zh","theme":"aurora","alternate":[{"id":"phrase","label":"Catchphrase of the Year","title":"帮忙提交一下","value":486,"unit":"times","line":"My Git shortcut is six Chinese characters.","basis":"Most frequent exact match in a fixed phrase list, ignoring case and trailing punctuation.","roast":"At this point it belongs in the system prompt."},{"id":"persona","role":"git","tied":false,"label":"Developer Persona","title":"The Conductor","line":"My curtain call is a commit message.","value":486,"unit":"chats","basis":"Top topic: version control by distinct chat count. Just for fun.","roast":"My AI just asked for a team transfer."},{"id":"moment","date":"2026-01-01","label":"Moment of the Year","title":"January 1","value":9,"unit":"prompts","line":"My Enter key earned a vacation.","basis":"Most prompts in one local day. Earliest tie wins. Estimated dates excluded.","roast":"My Enter key still flinches at this date."},{"id":"git","label":"Version Control","title":"Commit Ritual","value":486,"unit":"chats","line":"My favorite closing line starts with git.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I say commit. AI gets the conflict."},{"id":"test","label":"Quality Control","title":"Run It Again","value":414,"unit":"chats","line":"“Should work” is my cue to test.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I want a test for the test that passed."},{"id":"design","label":"Best Blueprint","title":"Plan First","value":234,"unit":"chats","line":"Even my side quests have a roadmap.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"My plan needs a plan for its planning phase."},{"id":"visual","label":"Best Director","title":"Show Me","value":178,"unit":"chats","line":"A screenshot is worth a thousand prompts.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I ask for a screenshot. My disk begs for mercy."},{"id":"night","label":"After Hours","title":"Night Shift","value":40,"unit":"nights","line":"Some ideas refuse to keep office hours.","basis":"Dates with an input from midnight to 4:59 a.m. local time, excluding estimates.","roast":"I call it tomorrow’s stand-up."},{"id":"days","label":"Frequent Flyer","title":"On Set","value":327,"unit":"days","line":"My AI and I kept meeting like this.","basis":"Local dates with a user input, excluding estimates.","roast":"My AI sees me more often than my gym."},{"id":"messages","label":"Best Screenplay","title":"My Lines","value":1832,"unit":"prompts","line":"I wrote the prompts. AI got the next line.","basis":"Text inputs excluding assistant responses and tool results.","roast":"If keystrokes counted as steps, I’d be an athlete."}]};
+<script>(()=>{const data={"year":2026,"sources":{},"sessions":1240,"messages":1832,"dated":1832,"awards":[{"id":"phrase","label":"年度口头禅","title":"帮忙提交一下","value":486,"unit":"次","line":"我的 Git 快捷键是六个汉字。","basis":"内置短语中整句出现最多，忽略句末标点、英文大小写。","roast":"我快把这句话说成系统提示词了。"},{"id":"persona","role":"git","tied":false,"label":"开发者画像","title":"合并指挥官","line":"我的谢幕词是一条提交指令。","value":486,"unit":"场","basis":"涉及「版本管理」的会话数最多。仅用于娱乐。","roast":"我的开发者画像，连 AI 都想申请调岗。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"这一天，回车键没有休息。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。","roast":"回车键想起这天，至今还会抖。"},{"id":"git","label":"版本管理奖","title":"提交仪式","value":486,"unit":"场","line":"代码写完了，我还有最后一句话。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我负责说提交，AI 负责面对冲突。"},{"id":"test","label":"赛博质检员","title":"再验一遍","value":414,"unit":"场","line":"我对「应该好了」保留意见。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我连「测试通过」都想再测试一遍。"},{"id":"design","label":"方案先行奖","title":"先聊方案","value":234,"unit":"场","line":"写代码之前，我先开了个会。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"方案的方案，也该写份方案了。"},{"id":"visual","label":"最佳视觉导演","title":"有图为证","value":178,"unit":"场","line":"能用一张图说清的，就别写一页。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","roast":"我说再截一张，硬盘说冷静一点。"},{"id":"night","label":"午夜场特别奖","title":"凌晨还在线","value":40,"unit":"夜","line":"有些灵感，坚持要上夜班。","basis":"当地时间 00:00 至 04:59 有输入的天数，排除估算时间。","roast":"我没熬夜，我在给明天做晨会。"},{"id":"days","label":"年度出勤奖","title":"常驻片场","value":327,"unit":"天","line":"和 AI 碰头的日子，攒成了一年。","basis":"本地日期有输入的天数，排除估算时间。","roast":"我和 AI 比我和健身房熟。"},{"id":"messages","label":"最佳编剧","title":"人机对白","value":1832,"unit":"条","line":"剧本是我写的，下一句交给 AI。","basis":"识别出的用户文本输入，排除助手回复和工具结果。","roast":"如果按回车算步数，我早就达标了。"}],"spotlights":[{"id":"persona","role":"git","tied":false,"label":"开发者画像","title":"合并指挥官","line":"我的谢幕词是一条提交指令。","value":486,"unit":"场","basis":"涉及「版本管理」的会话数最多。仅用于娱乐。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"这一天，回车键没有休息。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。"}],"choices":["帮忙提交一下","好的，按照上面的方案开始修改","好的，开始修改","给出方案"],"demo":true,"challenge":{"kind":"phrase","ids":[0,1,2,3],"answer":0},"film":false,"stories":{"zh":{"portrait":"我的谢幕词是一条提交指令。","summary":"我对「应该好了」保留意见。 我的 Git 快捷键是六个汉字。","social":"我的 Git 快捷键是六个汉字。","special":"评审团特别奖","evidence":["persona"],"fields":[],"source":"built-in","focus":"test","script":["这一年，我和 AI 有个约定。","我的谢幕词是一条提交指令。","我对「应该好了」保留意见。","再回头看看，最像我的是哪一句？","我的 Git 快捷键是六个汉字。","下一幕，等我按下回车。"]},"en":{"portrait":"My curtain call is a commit message.","summary":"“Should work” is my cue to test. My Git shortcut is six Chinese characters.","social":"My Git shortcut is six Chinese characters.","special":"Jury Prize","evidence":["persona"],"fields":[],"source":"built-in","focus":"test","script":["My AI and I made a pact.","My curtain call is a commit message.","“Should work” is my cue to test.","Which line sounds the most like me?","My Git shortcut is six Chinese characters.","The next act starts when I hit Enter."]}},"roast":false,"lang":"zh","theme":"velvet","alternate":[{"id":"phrase","label":"Catchphrase of the Year","title":"帮忙提交一下","value":486,"unit":"times","line":"My Git shortcut is six Chinese characters.","basis":"Most frequent exact match in a fixed phrase list, ignoring case and trailing punctuation.","roast":"At this point it belongs in the system prompt."},{"id":"persona","role":"git","tied":false,"label":"Developer Persona","title":"The Conductor","line":"My curtain call is a commit message.","value":486,"unit":"chats","basis":"Top topic: version control by distinct chat count. Just for fun.","roast":"My AI just asked for a team transfer."},{"id":"moment","date":"2026-01-01","label":"Moment of the Year","title":"January 1","value":9,"unit":"prompts","line":"My Enter key earned a vacation.","basis":"Most prompts in one local day. Earliest tie wins. Estimated dates excluded.","roast":"My Enter key still flinches at this date."},{"id":"git","label":"Version Control","title":"Commit Ritual","value":486,"unit":"chats","line":"My favorite closing line starts with git.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I say commit. AI gets the conflict."},{"id":"test","label":"Quality Control","title":"Run It Again","value":414,"unit":"chats","line":"“Should work” is my cue to test.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I want a test for the test that passed."},{"id":"design","label":"Best Blueprint","title":"Plan First","value":234,"unit":"chats","line":"Even my side quests have a roadmap.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"My plan needs a plan for its planning phase."},{"id":"visual","label":"Best Director","title":"Show Me","value":178,"unit":"chats","line":"A screenshot is worth a thousand prompts.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","roast":"I ask for a screenshot. My disk begs for mercy."},{"id":"night","label":"After Hours","title":"Night Shift","value":40,"unit":"nights","line":"Some ideas refuse to keep office hours.","basis":"Dates with an input from midnight to 4:59 a.m. local time, excluding estimates.","roast":"I call it tomorrow’s stand-up."},{"id":"days","label":"Frequent Flyer","title":"On Set","value":327,"unit":"days","line":"My AI and I kept meeting like this.","basis":"Local dates with a user input, excluding estimates.","roast":"My AI sees me more often than my gym."},{"id":"messages","label":"Best Screenplay","title":"My Lines","value":1832,"unit":"prompts","line":"I wrote the prompts. AI got the next line.","basis":"Text inputs excluding assistant responses and tool results.","roast":"If keystrokes counted as steps, I’d be an athlete."}]};
 const root = document.getElementById('vibe26'),
   q = (s) => root.querySelector(s),
   all = (s) => [...root.querySelectorAll(s)]
@@ -1487,7 +1600,26 @@ const invitation = () =>
     data.sessions === 1 ? ' chat. Tonight is yours.' : ' chats. Tonight is yours.',
   )
 const subtitle = () => t('你的 AI 编程颁奖典礼', 'Your AI Coding Awards')
+function edition() {
+  const a = awards().find((x) => x.lineSource)
+  const story = data.stories[ui.lang]
+  const source = story.fields.length ? story.source : a?.lineSource
+  return (
+    {
+      ai: t('AI 增强', 'AI edition'),
+      custom: t('定制内容', 'Custom edition'),
+      sample: t('AI 增强示例', 'AI sample'),
+    }[source] ?? t('纯本地版', 'Local edition')
+  )
+}
 function localize() {
+  q('.year').textContent = data.year + ' · ' + (data.demo ? 'DEMO · ' : '') + edition()
+  for (const el of all('.library'))
+    el.textContent = data.film
+      ? t('年度故事与影片 →', 'Story & film →')
+      : t('年度故事与奖项 →', 'Story & awards →')
+  q('.review [data-go="0"]').textContent = t('再次开启典礼', 'Replay the ceremony')
+
   q('.tone').setAttribute('aria-pressed', String(ui.roast))
   root.lang = document.documentElement.lang = t('zh-CN', 'en')
   const labels = {
@@ -1560,6 +1692,13 @@ function localize() {
   const n = awards().filter((a) => a.lineSource).length
   q('.sources').textContent = [
     ...lines,
+    edition() +
+      ' · ' +
+      data.stories[ui.lang].fields.length +
+      t(
+        ' 项定制故事内容，其余使用内置文案。特别奖为娱乐解读。',
+        ' custom story fields. Defaults fill gaps. Special awards are for fun.',
+      ),
     t(
       '按本地自然年统计。Cursor 缺少消息时间时，用会话创建时间或文件修改时间估算。不同客户端留存范围不同。',
       'Local calendar year. Cursor dates may use conversation start or file modification times. App history coverage varies.',
@@ -1690,14 +1829,32 @@ function movieFrame(seconds) {
   const { c, cv, line, foil } = movie
   const fade = (x) => Math.max(0, Math.min(1, x))
   const ease = (x) => 1 - (1 - fade(x)) ** 3
-  const chapter = seconds < 3 ? 0 : seconds < 7 ? 1 : seconds < 11 ? 2 : 3
-  const local = seconds - [0, 3, 7, 11][chapter]
-  const a = awards()[chapter === 2 ? 1 : 0] || awards()[0]
+  const story = data.film === 30
+  const beat = Math.min(5, Math.floor(seconds / 5))
+  const chapter = story
+    ? [0, 1, 2, 3, 1, 3][beat]
+    : seconds < 3
+      ? 0
+      : seconds < 7
+        ? 1
+        : seconds < 11
+          ? 2
+          : 3
+  const local = story ? seconds % 5 : seconds - [0, 3, 7, 11][chapter]
+  const script = data.stories[ui.lang].script
+  const list = awards()
+  const focus =
+    beat === 1
+      ? list.find((x) => x.id === 'persona')
+      : beat === 2
+        ? list.find((x) => x.id === data.stories[ui.lang].focus)
+        : list[0]
+  const a = story ? focus || list[0] : list[chapter === 2 ? 1 : 0] || list[0]
   const entrance = ease(local / 0.84)
   const y = 752 + Math.sin(seconds * 2) * 12
   backdrop(c, 1080, 1920, 540, y, 445, true)
   c.save()
-  c.globalAlpha = fade(local * 3 + 0.14) * fade(((chapter === 0 ? 3 : 4) - local) * 5)
+  c.globalAlpha = fade(local * 3 + 0.14) * fade(((story ? 5 : chapter === 0 ? 3 : 4) - local) * 5)
   line(
     'VIBE  AWARDS   ✦   ' + data.year + (data.demo ? '   DEMO' : ''),
     540,
@@ -1713,10 +1870,13 @@ function movieFrame(seconds) {
   c.restore()
   if (chapter === 0) {
     line(subtitle(), 540, 1360, 'bold 83px ' + serif, foil(1360, 83))
-    line(invitation(), 540, 1510, '500 55px ' + serif, cream)
+    if (story) {
+      movie.caption(script[beat], 540, 1530, 60, cream)
+      line(invitation(), 540, 1700, '500 46px ' + serif, gold)
+    } else line(invitation(), 540, 1510, '500 55px ' + serif, cream)
   } else if (chapter === 3) {
-    movie.caption(a.line, 540, 1350, 72, gold)
-    line(question(a), 540, 1510, '500 65px ' + serif, cream)
+    movie.caption(story ? script[beat] : a.line, 540, 1350, 72, gold)
+    line(story && beat === 3 ? '✦  ·  ·  ·  ✦' : question(a), 540, 1510, '500 65px ' + serif, cream)
     line('#VibeAwards', 540, 1710, 'italic 55px ' + latin, gold)
   } else {
     line('—   ' + a.label + '   —', 540, 1250, '500 52px ' + serif, gold)
@@ -1728,7 +1888,7 @@ function movieFrame(seconds) {
       'bold 146px ' + serif,
       foil(1620, 146),
     )
-    movie.caption(a.line, 540, 1760, 55, cream)
+    movie.caption(story ? script[beat] : a.line, 540, 1760, 55, cream)
   }
   c.restore()
   const rand = seedRandom(52)
@@ -1796,6 +1956,59 @@ function makePoster() {
     question(a) + ' #VibeAwards',
   ].join('\n')
 }
+function review() {
+  const story = data.stories[ui.lang]
+  const list = awards()
+  const persona = list.find((a) => a.id === 'persona') ?? list[0]
+  q('.edition').textContent = edition()
+  q('.character').textContent = persona.title
+  q('.portrait-text').textContent = story.portrait
+  q('.prize').textContent = '✦ ' + story.special
+  q('.evidence').textContent = story.evidence
+    .map((id) => list.find((a) => a.id === id))
+    .filter(Boolean)
+    .map((a) => a.label + ' · ' + fmt(a.value) + unit(a))
+    .join('  /  ')
+  q('.recap').textContent = story.summary
+  q('.social').textContent = (data.demo ? '[DEMO] ' : '') + story.social + ' #VibeAwards'
+  q('[data-action="post"]').textContent = t('复制动态文案', 'Copy social post')
+  q('.script-toggle').textContent =
+    t('六幕视频脚本', 'Six-scene script') + (q('.script').hidden ? ' ＋' : ' −')
+  q('.script').replaceChildren(
+    ...story.script.map((line, i) => {
+      const item = document.createElement('li')
+      item.textContent = '0:' + String(i * 5).padStart(2, '0') + '  ·  ' + line
+      return item
+    }),
+  )
+  const v = q('.review video')
+  if (data.film && !v.hasAttribute('src')) {
+    v.poster = 'portrait.png'
+    v.src = 'awards.mp4'
+    v.hidden = false
+  }
+  const links = []
+  if (data.posters) links.push(['x.png', t('横版', 'Landscape')], ['portrait.png', t('海报', 'Poster')])
+  if (data.film) links.push(['awards.mp4', data.film + 's MP4'])
+  if (data.film === 30) links.push(['script.txt', t('脚本', 'Script')])
+  q('.downloads').replaceChildren(
+    ...links.map(([file, label]) => {
+      const a = document.createElement('a')
+      a.download = file
+      a.href = file
+      a.textContent = '↓ ' + label
+      return a
+    }),
+  )
+  q('.catalog').replaceChildren(
+    ...list.map((a, i) => {
+      const b = document.createElement('button')
+      b.dataset.award = i
+      b.textContent = a.label + ' · ' + fmt(a.value) + unit(a) + '  →'
+      return b
+    }),
+  )
+}
 function render() {
   clearTimeout(wait)
   clearTimeout(copyId)
@@ -1804,6 +2017,7 @@ function render() {
   const s = ui.scene,
     a = award()
   stage.dataset.scene = String(s)
+  if (s !== 4) q('.review video').pause()
   zoom.hidden = true
   q('.invite-box').hidden = true
   copy.hidden = true
@@ -1827,6 +2041,7 @@ function render() {
           : t('你猜的是「' + ui.guess + '」', 'You picked “' + ui.guess + '”')
         : a.basis
   }
+  if (s === 4) review()
   if (s === 3) {
     picker.value = ui.index
     all('[data-ratio]').forEach((e, i) =>
@@ -1854,6 +2069,7 @@ function go(s) {
     q('.quiz h2').textContent,
     a.label + '，' + a.title + '，' + a.value + unit(a),
     t('预览分享卡', 'Preview share cards'),
+    t('年度故事', 'Year in review'),
   ][s]
   if (s === 2 && !reduce()) {
     const start = performance.now(),
@@ -1899,6 +2115,30 @@ root.addEventListener('click', async (e) => {
     ui.roast = !ui.roast
     localize()
     render()
+    return
+  }
+  if (b.classList.contains('script-toggle')) {
+    q('.script').hidden = !q('.script').hidden
+    b.setAttribute('aria-expanded', String(!q('.script').hidden))
+    review()
+    return
+  }
+  if (d.action === 'post') {
+    try {
+      await navigator.clipboard.writeText(q('.social').textContent)
+      b.textContent = t('已复制', 'Copied')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(q('.social'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+      b.textContent = t('已选中，请手动复制', 'Selected, copy manually')
+    }
+    return
+  }
+  if (d.award !== undefined) {
+    ui.index = Number(d.award)
+    go(2)
     return
   }
   if (d.action === 'invite') {

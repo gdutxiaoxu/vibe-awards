@@ -1,0 +1,2221 @@
+<!doctype html><html lang="en" ><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: file: 'self'; media-src file: 'self'; base-uri 'none'; form-action 'none'"><title>Vibe Awards · 2026</title><style>#vibe26 {
+  container-type: inline-size;
+  --gold: #f7d792;
+  --ink: #1f1106;
+  --serif: Didot, 'Bodoni MT', 'Times New Roman', serif;
+  --ch: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+  font:
+    14px/1.45 'PingFang SC',
+    'Microsoft Yahei',
+    system-ui,
+    sans-serif;
+  color: #fff3d9;
+  isolation: isolate;
+}
+#vibe26 * {
+  box-sizing: border-box;
+}
+#vibe26 [hidden] {
+  display: none !important;
+}
+#vibe26 .theater {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0e0809;
+  color-scheme: dark;
+  text-align: center;
+}
+#vibe26 .lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#vibe26 header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: 57px;
+  padding: 0 clamp(15px, 4cqw, 32px);
+}
+#vibe26 button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s,
+    filter 0.2s,
+    background-color 0.2s;
+  cursor: pointer;
+}
+#vibe26 button:hover {
+  filter: brightness(1.22);
+}
+#vibe26 button:active {
+  transform: scale(0.97);
+}
+#vibe26 .home {
+  gap: 7px;
+  font:
+    600 11px Arial,
+    sans-serif;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+}
+#vibe26 .home svg {
+  width: 24px;
+}
+#vibe26 .back {
+  font-size: 13px;
+  color: #ead6b5;
+  min-width: 45px;
+}
+#vibe26 .back:before {
+  content: '‹';
+  font: 21px Georgia;
+  margin-right: 5px;
+}
+#vibe26 [data-scene='0'] .back {
+  display: none;
+}
+#vibe26 .scene {
+  position: relative;
+  min-height: clamp(522px, 82cqw, 600px);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 10px 12px;
+  animation: vibe-in 0.56s ease-out both;
+}
+#vibe26 .tag,
+#vibe26 .year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font: 500 15px var(--ch);
+  color: var(--gold);
+  letter-spacing: 0.26em;
+}
+#vibe26 .year {
+  font:
+    italic 22px Georgia,
+    serif;
+  letter-spacing: 0.19em;
+}
+#vibe26 .tag:before,
+#vibe26 .tag:after,
+#vibe26 .year:before,
+#vibe26 .year:after {
+  content: '';
+  height: 1px;
+  width: 55px;
+  background: linear-gradient(90deg, transparent, #dfb46a);
+}
+#vibe26 .tag:after,
+#vibe26 .year:after {
+  transform: scaleX(-1);
+}
+#vibe26 h1,
+#vibe26 h2,
+#vibe26 .count {
+  margin: 0;
+  padding: 0;
+  color: var(--gold);
+  background: linear-gradient(#fffbe7 10%, #ffdf99 56%, #d69342 86%, #fff3bf);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+#vibe26 h1 {
+  font: 400 clamp(36px, 12.25cqw, 82px)/1.18 var(--serif);
+  letter-spacing: -0.017em;
+  white-space: nowrap;
+  padding: 0 0.09em 0.02em;
+}
+#vibe26 h1 em {
+  font-weight: 400;
+  font-style: italic;
+}
+#vibe26 .sub {
+  font: 500 clamp(14px, 2.7cqw, 17px) var(--ch);
+  letter-spacing: 0.19em;
+  margin-top: 4px;
+  color: #ffedca;
+}
+#vibe26 .hero {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  height: clamp(249px, 44cqw, 310px);
+}
+#vibe26 .hero canvas {
+  position: absolute;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 9px #14040088);
+}
+#vibe26 .invitation {
+  font-size: 14px;
+  letter-spacing: 0.035em;
+  color: #ead8c3;
+  margin: 1px 0 20px;
+}
+#vibe26 .invitation b {
+  font: italic 19px Georgia;
+  color: #ffdf98;
+}
+#vibe26 button.lead {
+  width: min(236px, 80%);
+  min-height: 50px;
+  border-radius: 32px;
+  color: var(--ink);
+  background: linear-gradient(108deg, #dda051, #ffe6a8 31%, #fff1c3 49%, #f7d183 75%, #e5ae58);
+  box-shadow:
+    inset 0 1px 2px #fff6d6,
+    0 4px 30px #e695413b;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  gap: 9px;
+}
+#vibe26 .lead span {
+  font: 24px Arial;
+  transition: transform 0.24s;
+}
+#vibe26 .lead:hover span {
+  transform: translateX(5px);
+}
+#vibe26 .minor {
+  font-size: 13px;
+  color: #ebd7bd;
+  margin-top: 3px;
+  padding: 0 15px;
+}
+#vibe26 h2 {
+  font: 700 clamp(25px, 5.3cqw, 36px)/1.4 var(--ch);
+  margin: 15px 0;
+  letter-spacing: 0.04em;
+}
+#vibe26 .letter {
+  width: 172px;
+  height: 101px;
+  background: linear-gradient(155deg, #cc3642, #710416 75%);
+  box-shadow:
+    0 11px 18px #0500007a,
+    0 0 32px #c3612422,
+    inset 0 0 0 1px #f0ab682e;
+  border-radius: 4px;
+  margin: 12px 0 26px;
+  position: relative;
+  transform: rotate(-6deg);
+  perspective: 600px;
+}
+#vibe26 .letter:before,
+#vibe26 .flap {
+  position: absolute;
+  inset: 0;
+  content: '';
+  clip-path: polygon(0 100%, 50% 29%, 100% 100%);
+  background: linear-gradient(14deg, #ae1c2f, #50020a);
+}
+#vibe26 .flap {
+  transform-origin: 50% 0;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  background: linear-gradient(166deg, #e34b4b, #8d091b 54%, #5f0210);
+}
+#vibe26 .seal {
+  position: absolute;
+  left: calc(50% - 18px);
+  top: 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(118deg, #a05717, #ffe29a, #bc711d);
+  box-shadow:
+    0 4px 5px #440312ad,
+    inset 0 0 0 2px #ffce78,
+    inset 0 0 0 3px #9d5011;
+  color: #79350b;
+  font: italic bold 22px/36px Georgia;
+}
+#vibe26 .opening .flap {
+  transform: rotateX(-164deg);
+  transition: transform 0.43s;
+}
+#vibe26 .opening .seal {
+  opacity: 0;
+  transform: scale(1.8);
+  transition: 0.2s;
+}
+#vibe26 .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: min(100%, 444px);
+}
+#vibe26 .choices button {
+  background: #220f0de6;
+  border: 1px solid #dfb16b70;
+  padding: 0 12px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  min-height: 57px;
+  font-size: 15px;
+  gap: 12px;
+}
+#vibe26 .choices i {
+  font: italic 19px Georgia;
+  color: var(--gold);
+}
+#vibe26 .choices button:hover,
+#vibe26 .choices button.picked {
+  background: #643119;
+  border-color: #f9d495;
+}
+#vibe26 .quiz .minor {
+  margin-top: 13px;
+}
+#vibe26 .won .hero {
+  height: clamp(162px, 32cqw, 204px);
+  margin: 6px 0;
+}
+#vibe26 .won h2 {
+  font-size: clamp(29px, 7.8cqw, 52px);
+  margin: 0;
+}
+#vibe26 .count {
+  font: 500 22px var(--ch);
+  padding: 0 12px 6px;
+}
+#vibe26 .count b {
+  font: italic clamp(64px, 12cqw, 90px)/1 Georgia;
+  letter-spacing: -0.06em;
+  margin-right: 6px;
+}
+#vibe26 .punch {
+  font: 600 clamp(15px, 3.2cqw, 20px)/1.5 var(--ch);
+  color: #fff2dc;
+}
+#vibe26 .verdict {
+  font-size: 13px;
+  color: #e1c6ab;
+  margin: 10px 0 22px;
+}
+#vibe26 .formats {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #100a09;
+  border: 1px solid #e5c48542;
+  border-radius: 30px;
+}
+#vibe26 .formats button {
+  width: 106px;
+  border-radius: 30px;
+  color: #e4cfb7;
+  font-size: 13px;
+}
+#vibe26 .formats [aria-pressed='true'] {
+  color: var(--ink);
+  background: #f2d79e;
+  font-weight: 600;
+}
+#vibe26 .paper {
+  width: 100%;
+  height: clamp(302px, 49cqw, 360px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#vibe26 .paper img {
+  width: min(98%, 626px);
+  border-radius: 7px;
+  box-shadow:
+    0 14px 44px #000b,
+    0 0 0 1px #dfb17366;
+  cursor: zoom-in;
+}
+#vibe26 .paper.portrait img {
+  height: 94%;
+  width: auto;
+}
+#vibe26 .anon {
+  font-size: 13px;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+#vibe26 .anon span {
+  background: #625047;
+  border-radius: 20px;
+  width: 32px;
+  height: 19px;
+  padding: 3px;
+}
+#vibe26 .anon span:before {
+  content: '';
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: white;
+  border-radius: 100%;
+  transition: 0.2s;
+}
+#vibe26 .anon[aria-pressed='true'] span {
+  background: var(--gold);
+}
+#vibe26 .anon[aria-pressed='true'] span:before {
+  transform: translateX(13px);
+  background: #42281a;
+}
+#vibe26 .zoom {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  background: #100a09;
+  color: var(--gold);
+  padding: 0 8px 22px;
+  font-size: 13px;
+}
+#vibe26 .zoom img {
+  width: 100%;
+  max-height: 760px;
+  object-fit: contain;
+}
+#vibe26 .copybox {
+  width: min(90%, 400px);
+}
+#vibe26 textarea {
+  width: 100%;
+  color: #ffe2ac;
+  background: #120807;
+  border: 1px solid #6b4733;
+  border-radius: 9px;
+  font: 16px/1.5 sans-serif;
+  padding: 8px;
+}
+#vibe26 .speak {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+@keyframes vibe-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@container (max-width:450px) {
+  #vibe26 .choices {
+    grid-template-columns: 1fr;
+    width: 90%;
+    gap: 8px;
+  }
+  #vibe26 .choices button {
+    min-height: 45px;
+  }
+  #vibe26 .letter {
+    width: 137px;
+    height: 83px;
+    margin: 5px 0 19px;
+  }
+  #vibe26 .seal {
+    top: 30px;
+  }
+  #vibe26 .paper:not(.portrait) {
+    height: auto;
+    padding: 36px 0 15px;
+  }
+  #vibe26 .scene.share {
+    min-height: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vibe26 .scene {
+    animation: none;
+  }
+  #vibe26 * {
+    transition: none !important;
+  }
+}
+html {
+  color-scheme: dark;
+  background: radial-gradient(ellipse at top, #29131a, #090608 65%);
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+#vibe26 {
+  width: min(100%, 840px);
+  margin: auto;
+}
+#vibe26 .theater {
+  box-shadow:
+    0 26px 110px #0008,
+    0 0 0 1px #d0954a21;
+}
+#vibe26 .theater .scene {
+  min-height: clamp(565px, 78svh, 720px);
+}
+#vibe26 .won h2 {
+  max-width: 98%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font-size: clamp(25px, 7.4cqw, 49px);
+}
+#vibe26 .won .verdict {
+  max-width: 90%;
+  text-wrap: balance;
+}
+#vibe26 .won .pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font: italic 14px Georgia;
+  color: var(--gold);
+}
+#vibe26 .pager button {
+  font: 14px system-ui;
+}
+#vibe26 .choices button {
+  overflow-wrap: anywhere;
+  text-align: left;
+  padding-block: 6px;
+}
+#vibe26 .identity,
+#vibe26 .select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  color: #f7dfb6;
+}
+#vibe26 input,
+#vibe26 select {
+  background: #1f0f0e;
+  border: 1px solid #604337;
+  color: #ffeab8;
+  font: 16px system-ui;
+  padding: 6px 10px;
+  border-radius: 9px;
+  max-width: 168px;
+}
+#vibe26 .anon {
+  margin: 0;
+}
+#vibe26 .share {
+  gap: 3px;
+}
+#vibe26 .share .paper {
+  margin-top: 7px;
+}
+#vibe26 details {
+  font: 13px/1.6 system-ui;
+  color: #c4ad95;
+  position: relative;
+  padding: 0 18px 12px;
+  background: linear-gradient(transparent, #0d0709);
+}
+#vibe26 summary {
+  cursor: pointer;
+  padding: 10px;
+}
+#vibe26 .sources {
+  max-width: 580px;
+  margin: 0 auto;
+  text-align: left;
+  white-space: pre-line;
+}
+#vibe26 .open .invitation {
+  font-size: clamp(13px, 2.2cqw, 16px);
+}
+#vibe26 .count b {
+  display: inline-block;
+  min-width: 1.2em;
+}
+#vibe26 .won .tag {
+  font-size: clamp(14px, 2.5cqw, 18px);
+}
+@media (max-width: 600px) {
+  #vibe26 .theater {
+    border-radius: 0;
+  }
+  #vibe26 .theater .scene {
+    min-height: calc(100svh - 112px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #vibe26 .open .cup {
+    animation: floatcup 4s ease-in-out infinite;
+  }
+}
+@keyframes floatcup {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+#vibe26 .switches,
+#vibe26 .themes {
+  display: flex;
+  align-items: center;
+}
+#vibe26 .switches {
+  margin-left: auto;
+  gap: 8px;
+}
+#vibe26 .themes button {
+  width: 32px;
+}
+#vibe26 .themes button::before {
+  content: '';
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ffdc88 42%, #9f2938 54%);
+  box-shadow: 0 0 0 1px #ffffff4a;
+}
+#vibe26 .themes [data-theme='aurora']::before {
+  background: linear-gradient(140deg, #9ffcf3 42%, #4468eb 54%);
+}
+#vibe26 .themes [data-theme='arcade']::before {
+  background: linear-gradient(140deg, #ff9b66 42%, #f338ad 54%);
+}
+#vibe26 .themes [aria-pressed='true']::before {
+  outline: 1.6px solid white;
+  outline-offset: 3px;
+}
+#vibe26 .lang {
+  font: bold 12px system-ui;
+  min-width: 36px;
+  color: var(--accent);
+}
+#vibe26 .back {
+  order: -1;
+}
+#vibe26 .theater:not([data-scene='0']) .home {
+  margin-left: 12px;
+}
+@container (max-width:450px) {
+  #vibe26 .theater:not([data-scene='0']) .home {
+    font-size: 0;
+    letter-spacing: 0;
+    gap: 0;
+    width: 40px;
+  }
+}
+#vibe26 .quiz h2 {
+  max-width: 12em;
+  text-wrap: balance;
+}
+#vibe26 .punch {
+  max-width: min(88%, 560px);
+  text-wrap: balance;
+}
+#vibe26 .anon b,
+#vibe26 .select b {
+  font-weight: 400;
+}
+#vibe26:lang(en) .tag,
+#vibe26:lang(en) .sub {
+  letter-spacing: 0.035em;
+}
+#vibe26:lang(en) .won .tag {
+  font-size: clamp(13px, 3.5cqw, 20px);
+}
+#vibe26:lang(en) .tag::before,
+#vibe26:lang(en) .tag::after {
+  width: 7cqw;
+}
+#vibe26:lang(en) .quiz h2 {
+  max-width: 14em;
+}
+#vibe26:lang(en) .lead {
+  letter-spacing: 0.01em;
+}
+#vibe26:lang(en) .count span {
+  font: italic 20px Georgia;
+}
+#vibe26:lang(en) .count b {
+  letter-spacing: -0.055em;
+}
+#vibe26:lang(en) .select select {
+  max-width: 68cqw;
+}
+#vibe26:lang(en) .won .pager {
+  gap: 4px;
+}
+#vibe26:lang(en) .identity input {
+  max-width: 43cqw;
+}
+#vibe26:lang(en) .formats button {
+  width: 118px;
+}
+html[data-look='aurora'] {
+  background: radial-gradient(ellipse at top, #132952, #050917 74%);
+}
+html[data-look='arcade'] {
+  background: radial-gradient(ellipse at top, #351338, #0d051a 74%);
+}
+#vibe26:not([data-look='velvet']) {
+  --gold: var(--accent);
+  --ink: var(--shade);
+  color: var(--light);
+}
+#vibe26:not([data-look='velvet']) :is(h1, h2, .count) {
+  background-image: linear-gradient(var(--light), var(--accent) 65%, #faf8ff);
+}
+#vibe26:not([data-look='velvet'])
+  :is(.sub, .invitation, .back, .minor, .punch, .verdict, .identity, .select, details, .formats button) {
+  color: var(--light);
+}
+#vibe26:not([data-look='velvet']) :is(.lead, .formats button[aria-pressed='true']) {
+  background: linear-gradient(110deg, var(--accent), var(--light));
+  color: var(--shade);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+#vibe26:not([data-look='velvet']) :is(.choices button, .formats, select, input, .zoom, textarea) {
+  background: var(--shade);
+  color: var(--light);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+#vibe26:not([data-look='velvet']) .choices :is(button:hover, .picked) {
+  background: var(--accent);
+  color: var(--shade);
+}
+#vibe26:not([data-look='velvet']) .choices :is(button:hover, .picked) i {
+  color: inherit;
+}
+#vibe26:not([data-look='velvet']) details {
+  background: linear-gradient(transparent, var(--shade));
+}
+#vibe26[data-look='aurora'] .letter {
+  filter: hue-rotate(205deg) saturate(0.8);
+}
+#vibe26[data-look='arcade'] .letter {
+  filter: hue-rotate(322deg);
+}
+#vibe26[data-look='arcade'] {
+  --serif: monospace;
+  --ch: monospace;
+}
+#vibe26[data-look='arcade'] h1 {
+  font-weight: 900;
+  font-size: min(12cqw, 76px);
+  letter-spacing: -0.065em;
+  filter: drop-shadow(3px 4px #992773);
+}
+#vibe26[data-look='arcade'] h1 em {
+  font-weight: 900;
+  font-style: normal;
+}
+#vibe26[data-look='arcade'] :is(.lead, .formats, .formats button, .choices button) {
+  border-radius: 4px;
+}
+#vibe26[data-look='arcade'] button.lead {
+  box-shadow: 0 5px #ae2468;
+}
+#vibe26[data-look='arcade'] .count b {
+  font: 900 clamp(48px, 10cqw, 78px) monospace;
+}
+@container (max-width:385px) {
+  #vibe26 .home {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  #vibe26 .themes button {
+    width: 30px;
+  }
+  #vibe26 .switches {
+    gap: 2px;
+  }
+  #vibe26 .won .count b {
+    font-size: 14cqw;
+  }
+}
+#vibe26 .tone {
+  font: 600 12px system-ui;
+  color: var(--accent);
+  padding: 0 6px;
+  white-space: nowrap;
+}
+#vibe26 .tone[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--shade);
+  border-radius: 8px;
+  min-height: 31px;
+}
+#vibe26 .invite {
+  color: var(--accent);
+  font-size: 14px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+  border-radius: 24px;
+}
+#vibe26 .invite-box {
+  font-size: 13px;
+  max-width: min(95%, 370px);
+  padding: 12px;
+  color: var(--light);
+}
+#vibe26 .invite-box input {
+  margin: 10px 8px 0 0;
+}
+#vibe26 .invite-box button {
+  color: var(--accent);
+}
+@container (max-width:415px) {
+  #vibe26 .home {
+    font-size: 0;
+    gap: 0;
+    letter-spacing: 0;
+  }
+  #vibe26 .switches {
+    gap: 0;
+  }
+  #vibe26 .theater:not([data-scene='0']) .home {
+    margin-left: 0;
+    width: 31px;
+  }
+}
+#vibe26 .quick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#vibe26 .library {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#vibe26 .open .year,
+#vibe26 .edition {
+  letter-spacing: 0.11em;
+  font-size: clamp(11px, 3cqw, 15px);
+}
+#vibe26 .review {
+  max-width: 670px;
+  padding: 25px 18px;
+  margin: auto;
+  gap: 16px;
+  color: var(--light);
+  overflow-wrap: anywhere;
+}
+#vibe26 .review h2 {
+  font: 600 clamp(28px, 8cqw, 48px)/1.25 var(--ch);
+}
+#vibe26 .review p {
+  font: 17px/1.7 var(--ch);
+  margin: 0;
+  text-wrap: pretty;
+}
+#vibe26 .review article {
+  width: 100%;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding: 19px 10px;
+}
+#vibe26 .review h3 {
+  font: 600 24px var(--ch);
+  color: var(--accent);
+  margin: 0;
+}
+#vibe26 .evidence {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 10px auto;
+}
+#vibe26 .catalog {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 6px;
+}
+#vibe26 .catalog button {
+  padding: 9px 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--shade) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+#vibe26 .catalog button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#vibe26 .review video {
+  width: min(100%, 290px);
+  aspect-ratio: 9/16;
+  background: #000;
+  border-radius: 14px;
+}
+#vibe26 .downloads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#vibe26 .downloads a {
+  color: var(--accent);
+}
+
+#vibe26 .script {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  line-height: 2;
+}
+#vibe26 .script-toggle {
+  color: var(--accent);
+}
+</style></head><body><div id="vibe26" lang="zh-CN" aria-label="Vibe Awards 年度颁奖典礼">
+  <div class="theater" data-scene="0">
+    <canvas class="lights" aria-hidden="true"></canvas>
+    <header>
+      <button class="home" aria-label="回到开场" data-go="0">
+        <svg viewBox="0 0 36 32" aria-hidden="true">
+          <path d="M1 6h7l8 16-3 7zM13 6h6l2 5-3 7zM25 6h7L21 29h-6z" fill="currentColor" />
+          <path d="M32 17q0 6 5 6-5 0-5 6 0-6-6-6 6 0 6-6" fill="currentColor" /></svg
+        >VIBE AWARDS
+      </button>
+      <div class="switches">
+        <button class="tone" aria-pressed="false"></button>
+        <button class="lang" type="button">EN</button>
+        <div class="themes" role="group">
+          <button data-theme="velvet"></button><button data-theme="aurora"></button
+          ><button data-theme="arcade"></button>
+        </div>
+      </div>
+      <button class="back" data-go="0">返回</button>
+    </header>
+    <div class="scene open">
+      <div class="year"></div>
+      <h1>VIBE <em>AWARDS</em></h1>
+      <div class="sub">你的 AI 编程颁奖典礼</div>
+      <div class="hero">
+        <canvas
+          class="cup"
+          width="980"
+          height="960"
+          role="img"
+          aria-label="刻着命令行符号的金奖杯"
+        ></canvas>
+      </div>
+      <div class="invitation"></div>
+      <button class="lead" data-go="1"><b>开启典礼</b> <span>→</span></button>
+      <div class="quick">
+        <button class="minor" data-go="3">先看分享卡</button
+        ><button class="library" data-go="4"></button>
+      </div>
+    </div>
+    <div class="scene quiz" hidden>
+      <div class="tag">年度口头禅</div>
+      <h2>猜猜这几句话里，<br />你最常对 AI 说哪句？</h2>
+      <div class="letter" aria-hidden="true">
+        <div class="flap"></div>
+        <div class="seal">V</div>
+      </div>
+      <div class="choices"></div>
+      <button class="minor" data-go="2">直接揭晓</button>
+    </div>
+    <div class="scene won" hidden>
+      <div class="tag">年度口头禅</div>
+      <div class="hero"><canvas class="mini" width="980" height="960" aria-hidden="true"></canvas></div>
+      <h2></h2>
+      <div class="count"><b></b> <span></span></div>
+      <div class="punch"></div>
+      <div class="verdict"></div>
+      <button class="lead" data-go="3"><b>生成分享卡</b> <span>→</span></button>
+      <button class="library" data-go="4"></button>
+      <div class="pager">
+        <button class="minor" data-step="-1">← 上一奖</button><span></span
+        ><button class="minor" data-step="1">下一奖 →</button>
+      </div>
+    </div>
+    <div class="scene share" hidden>
+      <label class="select"
+        ><b>分享奖项</b>
+        <select aria-label="分享奖项"></select
+      ></label>
+      <div class="formats" role="group" aria-label="分享比例">
+        <button data-ratio="0">X 横版</button><button data-ratio="1">竖版海报</button>
+      </div>
+      <div class="paper"><img alt="分享卡预览" /></div>
+      <div class="identity">
+        <button class="anon" aria-pressed="true"><span></span><b>匿名分享</b></button
+        ><input hidden maxlength="12" placeholder="填写昵称" aria-label="分享昵称" />
+      </div>
+      <button class="lead" data-action="save">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6" /></svg
+        ><b>保存图片</b>
+      </button>
+      <div>
+        <button class="minor" data-action="show">查看原图</button
+        ><button class="minor" data-action="copy">复制配文</button>
+      </div>
+      <button class="invite" data-action="invite"></button>
+      <div class="invite-box" hidden>
+        <div class="notice"></div>
+        <input readonly aria-label="Challenge URL" /><button data-action="link"></button>
+      </div>
+      <div class="copybox" hidden><textarea aria-label="分享配文" rows="3" readonly></textarea></div>
+    </div>
+    <div class="scene review" hidden>
+      <div class="tag edition"></div>
+      <h2 class="character"></h2>
+      <p class="portrait-text"></p>
+      <article>
+        <h3 class="prize"></h3>
+        <div class="evidence"></div>
+        <p class="recap"></p>
+      </article>
+      <div class="social"></div>
+      <button class="invite" data-action="post"></button>
+      <button class="script-toggle" aria-expanded="false"></button>
+      <ol class="script" hidden></ol>
+      <video controls playsinline preload="none" hidden></video>
+      <div class="downloads"></div>
+      <div class="catalog"></div>
+      <button class="minor" data-go="0"></button>
+    </div>
+    <details>
+      <summary>数据来源与统计口径</summary>
+      <div class="sources"></div>
+    </details>
+    <div class="zoom" hidden>
+      <button data-action="close">收起原图 ×</button><img alt="分享卡原图" />
+      <div>长按或右键保存图片</div>
+    </div>
+    <div class="speak" aria-live="polite"></div>
+  </div>
+</div>
+<script>(()=>{const data={"year":2026,"sources":{},"sessions":1240,"messages":1832,"dated":1832,"awards":[{"id":"phrase","label":"Catchphrase of the Year","title":"ship it","value":486,"unit":"times","line":"My closing credits are a request to ship.","basis":"Most frequent exact match in a fixed phrase list, ignoring case and trailing punctuation.","lineSource":"sample","roast":"At this point it belongs in the system prompt."},{"id":"persona","role":"design","tied":false,"label":"Developer Persona","title":"The Architect","line":"Even my detours start with a blueprint.","value":520,"unit":"chats","basis":"Top topic: planning and design by distinct chat count. Just for fun.","lineSource":"sample","roast":"My AI just asked for a team transfer."},{"id":"moment","date":"2026-01-01","label":"Moment of the Year","title":"January 1","value":9,"unit":"prompts","line":"My Enter key deserved overtime that day.","basis":"Most prompts in one local day. Earliest tie wins. Estimated dates excluded.","lineSource":"sample","roast":"My Enter key still flinches at this date."},{"id":"design","label":"Best Blueprint","title":"Plan First","value":520,"unit":"chats","line":"I ask my ideas for blueprints.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","lineSource":"sample","roast":"My plan needs a plan for its planning phase."},{"id":"test","label":"Quality Control","title":"Run It Again","value":414,"unit":"chats","line":"I hear “probably” and reach for the tests.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","lineSource":"sample","roast":"I want a test for the test that passed."},{"id":"visual","label":"Best Director","title":"Show Me","value":178,"unit":"chats","line":"I trust my eyes. I keep a screenshot just in case.","basis":"Chats mentioning this topic, counted once per chat. Completion is not inferred.","lineSource":"sample","roast":"I ask for a screenshot. My disk begs for mercy."},{"id":"night","label":"After Hours","title":"Night Shift","value":40,"unit":"nights","line":"Sometimes I run ideas past the moon.","basis":"Dates with an input from midnight to 4:59 a.m. local time, excluding estimates.","lineSource":"sample","roast":"I call it tomorrow’s stand-up."},{"id":"days","label":"Frequent Flyer","title":"On Set","value":327,"unit":"days","line":"My meeting room fits inside a prompt box.","basis":"Local dates with a user input, excluding estimates.","lineSource":"sample","roast":"My AI sees me more often than my gym."},{"id":"messages","label":"Best Screenplay","title":"My Lines","value":1832,"unit":"prompts","line":"I wrote the dialogue. My co-star improvised.","basis":"Text inputs excluding assistant responses and tool results.","lineSource":"sample","roast":"If keystrokes counted as steps, I’d be an athlete."}],"spotlights":[{"id":"persona","role":"design","tied":false,"label":"开发者画像","title":"蓝图建筑师","line":"开工前，先给灵感画一张地图。","value":520,"unit":"场","basis":"涉及「方案与设计」的会话数最多。仅用于娱乐。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"这一天，回车键没有休息。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。"}],"choices":["ship it","continue","go ahead","fix it"],"demo":true,"challenge":{"kind":"phrase","ids":[14,12,13,15],"answer":0},"film":false,"stories":{"zh":{"portrait":"你习惯先摊开蓝图，测试过后才放心喊收工。","summary":"你爱问能不能再验一遍，也爱用提交请求给对话收尾。像是剧场里最后离开的那个人，走前还会回头看一眼灯。","social":"这届颁奖礼，连我的收工台词都猜中了。你会说哪句？","special":"谢幕前再验奖","script":["我是陪你写代码的 AI。","我认得你开场的节奏。","你喜欢再验一遍。","猜猜我最熟悉哪句台词？","可以提交了。","下个故事，等你按下回车。"],"evidence":["test","phrase"],"fields":["portrait","summary","special","social","script"],"source":"sample","focus":"test"},"en":{"portrait":"You sketch the blueprint and ask for a rehearsal before the curtain falls.","summary":"Test requests and a familiar sign-off keep turning up. You sound like the last person out of a theater, looking back to check the lights.","social":"My AI knows my closing line. What would yours be?","special":"One Last Check","script":["I am the AI in your editor.","I know the rhythm of your opening act.","You like one last check.","Can you guess your signature sign-off?","Ship it.","Your next story starts with Enter."],"evidence":["test","phrase"],"fields":["portrait","summary","special","social","script"],"source":"sample","focus":"test"}},"roast":false,"lang":"en","theme":"velvet","alternate":[{"id":"phrase","label":"年度口头禅","title":"ship it","value":486,"unit":"次","line":"我把收工铃，设成了一句提交请求。","basis":"内置短语中整句出现最多，忽略句末标点、英文大小写。","lineSource":"sample","roast":"我快把这句话说成系统提示词了。"},{"id":"persona","role":"design","tied":false,"label":"开发者画像","title":"蓝图建筑师","line":"我连即兴发挥都先画张图。","value":520,"unit":"场","basis":"涉及「方案与设计」的会话数最多。仅用于娱乐。","lineSource":"sample","roast":"我的开发者画像，连 AI 都想申请调岗。"},{"id":"moment","date":"2026-01-01","label":"年度名场面","title":"1月1日","value":9,"unit":"条","line":"那天的回车键，应该领加班费。","basis":"按本地日期统计，输入最多的一天。并列取最早，排除估算时间。","lineSource":"sample","roast":"回车键想起这天，至今还会抖。"},{"id":"design","label":"方案先行奖","title":"先聊方案","value":520,"unit":"场","line":"我让灵感先交份施工图。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","lineSource":"sample","roast":"方案的方案，也该写份方案了。"},{"id":"test","label":"赛博质检员","title":"再验一遍","value":414,"unit":"场","line":"我听到「应该」，就想看看测试。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","lineSource":"sample","roast":"我连「测试通过」都想再测试一遍。"},{"id":"visual","label":"最佳视觉导演","title":"有图为证","value":178,"unit":"场","line":"我相信眼见为实，最好再截张图。","basis":"曾在会话里提到相关关键词，按会话去重，未判断执行结果。","lineSource":"sample","roast":"我说再截一张，硬盘说冷静一点。"},{"id":"night","label":"午夜场特别奖","title":"凌晨还在线","value":40,"unit":"夜","line":"我和月亮，偶尔碰个需求。","basis":"当地时间 00:00 至 04:59 有输入的天数，排除估算时间。","lineSource":"sample","roast":"我没熬夜，我在给明天做晨会。"},{"id":"days","label":"年度出勤奖","title":"常驻片场","value":327,"unit":"天","line":"我的常驻会议室，只有一个输入框。","basis":"本地日期有输入的天数，排除估算时间。","lineSource":"sample","roast":"我和 AI 比我和健身房熟。"},{"id":"messages","label":"最佳编剧","title":"人机对白","value":1832,"unit":"条","line":"我写了一季对白，搭档连剧本都不用背。","basis":"识别出的用户文本输入，排除助手回复和工具结果。","lineSource":"sample","roast":"如果按回车算步数，我早就达标了。"}]};
+const root = document.getElementById('vibe26'),
+  q = (s) => root.querySelector(s),
+  all = (s) => [...root.querySelectorAll(s)]
+const cup = q('.cup'),
+  stage = q('.theater'),
+  lights = q('.lights'),
+  scenes = all('.scene')
+
+const tau = Math.PI * 2
+function seedRandom(seed) {
+  return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
+}
+function ramp(g, stops) {
+  stops.forEach((s, i) =>
+    Array.isArray(s) ? g.addColorStop(...s) : g.addColorStop(i / (stops.length - 1), s),
+  )
+  return g
+}
+function glow(c, x, y, r, tone) {
+  const g = ramp(c.createRadialGradient(x, y, 0, x, y, r), [tone, 'rgba(255,158,43,0)'])
+  c.fillStyle = g
+  c.fillRect(x - r, y - r, 2 * r, 2 * r)
+}
+function star(c, x, y, r) {
+  c.save()
+  c.translate(x, y)
+  glow(c, 0, 0, r * 1.9, '#ffb53caf')
+  c.scale(r, r)
+  c.fillStyle = '#fffee6'
+  c.fill(new Path2D('M0 -1 Q.027 -.045 .86 0 Q.027 .045 0 1 Q-.027 .045 -.86 0 Q-.027 -.045 0 -1'))
+  c.restore()
+}
+function makeCup() {
+  const c = cup.getContext('2d')
+  c.setTransform(2, 0, 0, 2, 0, 0)
+  c.clearRect(0, 0, 490, 480)
+  const grad = (x, x2, colors) => ramp(c.createLinearGradient(x, 0, x2, 0), colors)
+  const down = (y, y2, colors) => ramp(c.createLinearGradient(0, y, 0, y2), colors)
+  const metal = [
+    '#714011',
+    '#ffda77',
+    '#fff6c7',
+    '#dc8f2d',
+    '#6b340b',
+    '#c58221',
+    '#ffdf7f',
+    '#fffbcf',
+    '#e69c34',
+    '#894010',
+    '#341802',
+    '#ffd768',
+  ]
+  const dark = [
+    '#090707',
+    '#704b30',
+    '#36221a',
+    '#15100e',
+    '#080606',
+    '#020203',
+    '#140e0c',
+    '#573621',
+    '#0c0604',
+  ]
+  const gold = (lo, hi) => grad(lo, hi, metal)
+  function draw(d, fill, line, width = 1) {
+    const p = new Path2D(d)
+    if (fill) {
+      c.fillStyle = fill
+      c.fill(p)
+    }
+    if (line) {
+      c.strokeStyle = line
+      c.lineWidth = width
+      c.stroke(p)
+    }
+  }
+  function oval(x, y, rx, ry, fill, stroke, w = 1) {
+    c.beginPath()
+    c.ellipse(x, y, rx, ry, 0, 0, tau)
+    c.fillStyle = fill
+    c.fill()
+    if (stroke) {
+      c.lineWidth = w
+      c.strokeStyle = stroke
+      c.stroke()
+    }
+  }
+  function band(y, rx, ry, h, paint, edge) {
+    const left = 245 - rx,
+      right = 245 + rx
+    draw(
+      'M' + left + ' ' + y + 'v' + h + 'a' + rx + ' ' + ry + ' 0 0 0 ' + 2 * rx + ' 0v-' + h + 'Z',
+      paint,
+    )
+    oval(245, y, rx, ry, edge || paint, '#ffdf945c', 1.2)
+  }
+  oval(245, 435, 133, 15, '#0008')
+  band(418, 111, 16, 11, grad(134, 356, dark), '#6b3b12')
+  band(415, 111, 16, 5, gold(134, 356))
+  band(406, 107, 16, 9, grad(138, 352, dark), '#55341a')
+  draw('M151 365L141 406C142 424 350 427 349 406L339 365Z', grad(142, 349, dark), '#ffdc6c61')
+  band(362, 94, 13, 5, gold(151, 339), '#301609')
+  band(359, 91, 13, 3, grad(154, 336, dark), '#856036')
+  draw(
+    'M190 382Q245 388 300 382V410Q245 416 190 410Z',
+    grad(190, 300, ['#a76317', '#ffda7c', '#fff7b9', '#bd7925']),
+    '#f7c469',
+    1.5,
+  )
+  for (const x of [196, 294]) oval(x, 397, 1.6, 1.6, '#8f5608', '#fff4a3')
+  c.fillStyle = '#3d1b06'
+  c.font = 'bold 13px Georgia'
+  c.textAlign = 'center'
+  c.fillText(String(data.year).split('').join('  '), 245, 402)
+  band(351, 77, 12, 8, gold(168, 322), '#945212')
+  band(348, 75, 11, 4, gold(170, 320))
+  draw(
+    'M221 261C226 309 211 336 175 346Q164 351 186 355Q245 365 304 355Q326 351 315 346C279 336 264 309 269 261Z',
+    gold(187, 303),
+    '#fff1b79c',
+    1.2,
+  )
+  draw('M220 271C225 306 214 329 185 343Q228 329 232 273Z', '#ffebad9e')
+  draw('M260 270Q257 331 302 343Q269 321 270 264Z', '#7f38068c')
+  band(275, 31, 6, 6, gold(214, 276))
+  oval(245, 263, 42, 18, gold(202, 288))
+  band(252, 47, 8, 6, gold(198, 292))
+  for (let side = 0; side < 2; side++) {
+    c.save()
+    if (side) {
+      c.translate(490, 0)
+      c.scale(-1, 1)
+    }
+    c.lineCap = 'round'
+    const handle =
+      'M134 108C118 102 104 76 74 85C36 97 55 156 94 183C120 201 151 201 163 218C177 239 146 247 143 227'
+    for (const [w, dy, p] of [
+      [23, 1, '#4e2508'],
+      [21, 0, gold(43, 154)],
+      [15, -2, down(76, 228, ['#fff2a9', '#ab610d', '#ffce56', '#733711', '#ffc259', '#753401'])],
+      [6, -6, down(75, 230, ['#fffdd7', '#ffc64b', '#fffeda', '#fdbd48', '#ffffd2'])],
+      [2, -8, '#fff8c781'],
+    ]) {
+      c.save()
+      c.translate(0, dy)
+      draw(handle, null, p, w)
+      c.restore()
+    }
+    oval(
+      144,
+      227,
+      12,
+      12,
+      ramp(c.createRadialGradient(140, 221, 0, 143, 226, 14), [
+        '#ffffbe',
+        '#faca60',
+        '#8a3c00',
+        '#e2942a',
+      ]),
+    )
+    c.restore()
+  }
+  const bowl = 'M113 66C116 170 147 230 215 253Q245 263 275 253C343 230 374 170 377 66Z'
+  draw(
+    bowl,
+    grad(113, 377, [
+      [0, '#421b01'],
+      [0.025, '#e5992b'],
+      [0.065, '#fff596'],
+      [0.12, '#ae5d0c'],
+      [0.18, '#5f2b05'],
+      [0.25, '#c57616'],
+      [0.36, '#f3ab38'],
+      [0.57, '#ffe292'],
+      [0.69, '#ffefb8'],
+      [0.78, '#e69b30'],
+      [0.85, '#632601'],
+      [0.9, '#240e02'],
+      [0.965, '#f5b534'],
+      [1, '#fff3a4'],
+    ]),
+    '#ffe6a8',
+    1.4,
+  )
+  c.save()
+  c.clip(new Path2D(bowl))
+  draw('M138 73Q140 197 209 246Q149 198 177 70Z', down(80, 233, ['#fffac0', '#fff69400', '#ffdb7b90']))
+  draw('M334 70Q334 187 286 251Q355 208 361 65Z', down(62, 239, ['#4b220632', '#2108008a', '#ffe39399']))
+  draw('M96 107Q249 208 391 102V28H98Z', down(81, 154, ['#fffedf34', '#fffde400']))
+  draw(
+    'M126 144Q251 307 369 138L345 269H144Z',
+    down(172, 260, ['#58290000', '#4d170482', '#592503e0', '#fffdb4']),
+  )
+  draw('M119 116Q147 231 239 254Q134 207 130 86Z', '#fffcca8d')
+  draw('M315 86Q308 198 267 238Q320 193 328 78Z', '#ffefae52')
+  draw('M105 71Q239 115 387 72', null, '#8c460c', 6)
+  draw('M105 77Q239 122 387 78', null, '#fff1a8', 2)
+  c.restore()
+  band(64, 136, 22, 9, gold(109, 381))
+  oval(245, 62, 137, 23, gold(108, 382), '#ffedaf', 2)
+  oval(
+    245,
+    62,
+    129,
+    17,
+    grad(115, 373, [
+      '#472000',
+      '#af600e',
+      '#e59624',
+      '#6e3102',
+      '#351601',
+      '#a35001',
+      '#ffe585',
+      '#b06414',
+    ]),
+    '#6e3808',
+    2,
+  )
+  draw('M136 70Q224 41 353 71Q283 89 136 70Z', down(52, 76, ['#2a0900', '#ffa92863']))
+  draw('M111 64C120 87 338 96 379 65', null, '#fff4c5', 2)
+  c.save()
+  c.translate(245, 162)
+  for (const mirror of [1, -1]) {
+    c.save()
+    c.scale(mirror, 1)
+    draw('M-4 47Q-65 39 -62 -28', null, '#743207', 1.5)
+    for (let i = 0; i < 8; i++) {
+      const t = i / 8,
+        a = -0.1 + t * 1.35
+      c.save()
+      c.translate(-62 * Math.cos(a), -16 + 63 * Math.sin(a))
+      c.rotate(a * -1.02)
+      draw('M0 1Q-12 -7 -10 -18Q0 -12 0 1M0 0Q1 -13 8 -16Q10 -8 0 0', '#743607')
+      c.restore()
+    }
+    c.restore()
+  }
+  c.lineJoin = 'miter'
+  for (const [y, col] of [
+    [2, '#fff6a4'],
+    [0, '#5e2800'],
+  ]) {
+    c.save()
+    c.translate(0, y)
+    draw('M-27 -19L-7 -2L-27 15M0 16H27', null, col, 8)
+    c.restore()
+  }
+  c.restore()
+  star(c, 148, 51, 33)
+  star(c, 327, 216, 17)
+  star(c, 197, 360, 12)
+  customizeCup(c)
+  const mini = q('.mini').getContext('2d')
+  mini.clearRect(0, 0, cup.width, cup.height)
+  mini.drawImage(cup, 0, 0)
+}
+function backdrop(c, w, h, x, y, r, show) {
+  if (ui.theme !== 'velvet') return modernStage(c, w, h, x, y, r, show)
+  const rand = seedRandom(227)
+  c.fillStyle = '#0e0609'
+  c.fillRect(0, 0, w, h)
+  const silk = ['#220406', '#6b0f18', '#210202', '#48080e', '#110509', '#410808', '#1d0305', '#0d0707']
+  for (let side = 0; side < 2; side++) {
+    c.save()
+    if (side) {
+      c.translate(w, 0)
+      c.scale(-1, 1)
+    }
+    c.fillStyle = ramp(c.createLinearGradient(0, 0, w * 0.28, h * 0.115), silk)
+    c.fill(new Path2D('M0 0H' + w * 0.39 + 'Q' + w * 0.17 + ' ' + h * 0.46 + ' 0 ' + h * 0.79 + 'Z'))
+    c.restore()
+  }
+  c.fillStyle = ramp(c.createLinearGradient(0, 0, 0, h), [
+    '#0703092b',
+    '#0d060772',
+    '#0d060700',
+    '#070306c4',
+  ])
+  c.fillRect(0, 0, w, h)
+  const ground = y + r * 0.82
+  glow(c, x, y, r * 1.48, '#bd572595')
+  if (show) {
+    c.save()
+    c.globalCompositeOperation = 'lighter'
+    for (let i = 0; i < 43; i++) {
+      const a = rand() * tau,
+        dr = 0.08 * rand(),
+        L = r * (0.87 + rand() * 1.7)
+      c.fillStyle = ramp(c.createRadialGradient(x, y, 0, x, y, L), ['#fcc35a12', '#e9943000'])
+      c.beginPath()
+      c.moveTo(x, y)
+      c.arc(x, y, L, a, a + dr)
+      c.fill()
+    }
+    c.restore()
+    for (const sign of [-1, 1]) {
+      const sx = x + sign * r * 1.55
+      c.save()
+      c.translate(sx, -h * 0.05)
+      c.rotate(Math.atan2(sx - x, ground + h * 0.05))
+      const len = Math.hypot(sx - x, ground + h * 0.05)
+      for (let k = 1; k < 20; k++) {
+        c.fillStyle = ramp(c.createLinearGradient(0, 0, 0, len), ['#ffdf9310', '#ffde9106', '#fde18600'])
+        c.beginPath()
+        c.moveTo(-r * 0.05, 0)
+        c.lineTo(r * 0.05, 0)
+        c.lineTo(k * r * 0.035, len)
+        c.lineTo(-k * r * 0.035, len)
+        c.fill()
+      }
+      c.restore()
+    }
+    c.save()
+    c.translate(x, ground)
+    c.scale(1, 0.13)
+    glow(c, 0, 0, r * 1.88, '#ea9b4299')
+    for (const [d, opacity] of [
+      [1.43, 0.2],
+      [1.29, 0.38],
+      [1.24, 0.65],
+      [1.03, 0.29],
+    ]) {
+      c.beginPath()
+      c.arc(0, 0, r * d, 0, tau)
+      c.strokeStyle = 'rgba(255,204,114,' + opacity + ')'
+      c.lineWidth = r * 0.01
+      c.stroke()
+    }
+    c.restore()
+  }
+
+  for (let i = 0; i < 580; i++) {
+    const a = rand() * tau,
+      rr = (0.4 + 1.55 * rand()) * r
+    const dx = Math.cos(a) * rr,
+      dy = Math.sin(a) * rr * 0.8
+    if (Math.abs(dx) < 0.85 * r && dy < -0.78 * r) continue
+    c.save()
+    c.translate(x + dx, y + dy)
+    c.rotate(rand() * tau)
+    c.globalAlpha = (0.2 + rand() * 0.77) * (show ? 1 : 0.44)
+    const s = r * (i < 46 ? 0.019 + 0.012 * rand() : 0.0015 + 0.007 * rand())
+    c.fillStyle = i % 3 === 0 ? '#ffd475' : '#e6aa54'
+    c.fillRect(-s / 2, -s / 2, s, i < 46 ? 2.4 * s : s)
+    c.restore()
+  }
+  if (show)
+    for (const [dx, dy, size] of [
+      [-1.18, -0.49, 0.09],
+      [1.12, 0.17, 0.11],
+      [-0.87, 0.31, 0.048],
+      [0.92, -0.69, 0.057],
+      [-1.32, 0.65, 0.032],
+    ])
+      star(c, x + dx * r, y + dy * r, r * size)
+}
+function paint() {
+  const w = stage.clientWidth,
+    h = stage.clientHeight
+  if (!w || !h) return
+  lights.width = w * 2
+  lights.height = h * 2
+  const c = lights.getContext('2d')
+  c.scale(2, 2)
+  const hero = scenes[ui.scene].querySelector('.hero')
+  const r = hero ? hero.offsetHeight / 2 : Math.min(w * 0.36, 176)
+  const y = hero ? scenes[ui.scene].offsetTop + hero.offsetTop + r : h * 0.44
+  backdrop(c, w, h, w * 0.5, y, r, !!hero)
+}
+
+const palettes = {
+  velvet: {
+    accent: '#f7d792',
+    light: '#fff1d5',
+    foil: ['#fff6ce', '#ffe5a4', '#e0a049'],
+    shade: '#100708',
+    names: ['酒红剧院', 'Velvet'],
+  },
+  aurora: {
+    accent: '#8df8f0',
+    light: '#e8fbff',
+    foil: ['#f8ffff', '#b0f8ff', '#62bcff'],
+    shade: '#040e24',
+    names: ['极光之夜', 'Aurora'],
+  },
+  arcade: {
+    accent: '#ff9ac9',
+    light: '#fff1f7',
+    foil: ['#fff3b5', '#ffac8d', '#ff609e'],
+    shade: '#150829',
+    names: ['霓虹街机', 'Arcade'],
+  },
+}
+const palette = () => palettes[ui.theme]
+function customizeCup(c) {
+  if (ui.theme === 'velvet') return
+  if (ui.theme === 'arcade') {
+    c.clearRect(0, 0, 490, 480)
+    c.save()
+    c.translate(245, 24)
+    c.scale(13, 13)
+    const ink = '#200f44',
+      berry = '#ca287c',
+      peach = '#ff9978',
+      lime = '#ffed96',
+      ice = '#57fff0'
+    const rect = (x, y, w, h, fill) => {
+      c.fillStyle = fill
+      c.fillRect(x, y, w, h)
+    }
+    for (const sign of [-1, 1]) {
+      c.save()
+      c.scale(sign, 1)
+      rect(6, 4, 9, 2, peach)
+      rect(13, 6, 2, 5, peach)
+      rect(12, 11, 2, 2, peach)
+      rect(10, 13, 3, 2, berry)
+      rect(6, 15, 5, 2, berry)
+      rect(11, 4, 3, 1, lime)
+      rect(14, 6, 1, 4, lime)
+      c.restore()
+    }
+    rect(-2, 18, 4, 9, berry)
+    rect(-2, 20, 2, 6, peach)
+    rect(-4, 25, 8, 2, peach)
+    rect(-7, 27, 14, 2, ice)
+    rect(-8, 29, 16, 3, ink)
+    rect(-8, 31, 16, 1, '#814bff')
+    rect(-9, 2, 18, 12, berry)
+    rect(-8, 14, 16, 2, berry)
+    rect(-7, 16, 14, 2, berry)
+    rect(-5, 18, 10, 2, berry)
+    rect(-9, 2, 15, 11, peach)
+    rect(-8, 13, 13, 2, peach)
+    rect(-7, 15, 10, 2, peach)
+    rect(-8, 4, 2, 8, lime)
+    rect(-7, 12, 2, 2, lime)
+    rect(-10, 1, 20, 3, '#fc617c')
+    rect(-10, 1, 20, 1, lime)
+    rect(-10, 2, 14, 1, '#ffd781')
+    for (let i = 0; i < 5; i++) rect(-4 + Math.min(i, 4 - i), 7 + i, 2, 1, ink)
+    rect(0, 11, 4, 1, ink)
+    rect(-4, 29, 8, 1, ice)
+    c.restore()
+    return
+  }
+  // Use the same metallic highlights for a silver trophy under cool stage lights.
+  const image = c.getImageData(0, 0, cup.width, cup.height)
+  const px = image.data
+  for (let i = 0; i < px.length; i += 4) {
+    const v = (px[i] * 0.32 + px[i + 1] * 0.58 + px[i + 2] * 0.1) / 255
+    px[i] = 255 * v ** 1.65
+    px[i + 1] = 263 * v
+    px[i + 2] = 295 * v ** 0.74
+  }
+  c.putImageData(image, 0, 0)
+}
+function modernStage(c, w, h, x, y, r, show) {
+  const aurora = ui.theme === 'aurora'
+  const rnd = seedRandom(141)
+  c.save()
+  c.fillStyle = ramp(
+    c.createLinearGradient(0, 0, 0, h),
+    aurora ? ['#091531', '#0e2753', '#020921'] : ['#120523', '#32104b', '#150820'],
+  )
+  c.fillRect(0, 0, w, h)
+  const floor = y + 0.82 * r
+  if (aurora) {
+    for (let i = 0; i < 3; i++) {
+      c.save()
+      c.translate(x + r * (i - 1), y - r * 0.28)
+      c.rotate(-0.65 + i * 0.7)
+      c.scale(1.85, 0.48)
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, r * 1.72)
+      c.fillStyle = ramp(g, [
+        [0, ['#5368ff91', '#00ffe478', '#728fff82'][i]],
+        [0.62, '#385de425'],
+        [1, '#0278fa00'],
+      ])
+      c.fillRect(-2 * r, -2 * r, 4 * r, 4 * r)
+      c.restore()
+    }
+    if (show) {
+      for (let i = 0; i < 3; i++) {
+        c.beginPath()
+        c.ellipse(x, y, r * (1.22 + i * 0.13), r * 0.35, (i - 1) * 0.42, 0, tau)
+        c.strokeStyle = '#9efffa69'
+        c.lineWidth = r * 0.005
+        c.stroke()
+      }
+      for (let i = 0; i < 5; i++) {
+        c.beginPath()
+        c.ellipse(x, floor, r * (0.7 + i * 0.14), r * (0.06 + i * 0.018), 0, 0, tau)
+        c.strokeStyle = i === 1 ? '#7cffff' : '#75dcff5c'
+        c.stroke()
+      }
+    }
+  } else {
+    if (show) {
+      const radius = 0.9 * r
+      c.save()
+      c.beginPath()
+      c.arc(x, y, radius, 0, tau)
+      c.clip()
+      c.fillStyle = ramp(c.createLinearGradient(0, y - radius, 0, y + radius), [
+        '#ffb167',
+        '#fa447d',
+        '#632cba',
+      ])
+      for (let i = 0; i < 24; i++)
+        c.fillRect(
+          x - radius,
+          y - radius + (i * radius) / 12,
+          radius * 2,
+          (radius / 12) * (1.03 - i * 0.029),
+        )
+      c.restore()
+    }
+    const bottom = Math.min(h, floor + r * 0.62)
+    c.strokeStyle = ramp(c.createLinearGradient(0, floor, 0, bottom), ['#ff56c9ad', '#6b43fd00'])
+    c.lineWidth = r * 0.008
+    c.beginPath()
+    for (let i = -14; i <= 14; i++) {
+      c.moveTo(x + i * 0.21 * r, floor)
+      c.lineTo(x + i * 0.65 * r, bottom)
+    }
+    for (let i = 0; i < 9; i++) {
+      const dy = floor + (bottom - floor) * (i / 9) ** 1.65
+      c.moveTo(0, dy)
+      c.lineTo(w, dy)
+    }
+    c.stroke()
+  }
+  for (let i = 0; i < 270; i++) {
+    const dx = rnd() * w,
+      dy = rnd() * h,
+      s = r * (0.002 + rnd() * 0.007)
+    c.fillStyle = i % 2 ? '#dbebff' : '#90fffc'
+    c.globalAlpha = 0.14 + rnd() * 0.58
+    c.fillRect(dx, dy, s, s)
+    if (i % 18 === 0 && Math.abs(dy - y) < 0.9 * r) {
+      c.fillRect(dx - 4 * s, dy, 9 * s, s)
+      c.fillRect(dx, dy - 4 * s, s, 9 * s)
+    }
+  }
+  c.restore()
+}
+function applyTheme() {
+  const colors = palette()
+  root.dataset.look = ui.theme
+  document.documentElement.dataset.look = ui.theme
+  for (const prop of ['accent', 'light', 'shade']) root.style.setProperty('--' + prop, colors[prop])
+  for (const b of all('[data-theme]')) {
+    b.setAttribute('aria-pressed', String(ui.theme === b.dataset.theme))
+    b.title = palettes[b.dataset.theme].names[ui.lang === 'en' ? 1 : 0]
+    b.setAttribute('aria-label', b.title)
+  }
+  makeCup()
+}
+
+const t = (zh, en) => (ui.lang === 'en' ? en : zh)
+const awards = () =>
+  (ui.lang === data.lang ? data.awards : data.alternate).map((a) => ({
+    ...a,
+    line: ui.roast ? (a.roast ?? a.line) : (a.standard ?? a.line),
+  }))
+const unit = (a) => t(a.unit, ' ' + a.unit)
+const invitation = () =>
+  fmt(data.sessions) +
+  t(
+    ' 场对话，今晚你是主角。',
+    data.sessions === 1 ? ' chat. Tonight is yours.' : ' chats. Tonight is yours.',
+  )
+const subtitle = () => t('你的 AI 编程颁奖典礼', 'Your AI Coding Awards')
+function edition() {
+  const a = awards().find((x) => x.lineSource)
+  const story = data.stories[ui.lang]
+  const source = story.fields.length ? story.source : a?.lineSource
+  return (
+    {
+      ai: t('AI 增强', 'AI edition'),
+      custom: t('定制内容', 'Custom edition'),
+      sample: t('AI 增强示例', 'AI sample'),
+    }[source] ?? t('纯本地版', 'Local edition')
+  )
+}
+function localize() {
+  q('.year').textContent = data.year + ' · ' + (data.demo ? 'DEMO · ' : '') + edition()
+  for (const el of all('.library'))
+    el.textContent = data.film
+      ? t('年度故事与影片 →', 'Story & film →')
+      : t('年度故事与奖项 →', 'Story & awards →')
+  q('.review [data-go="0"]').textContent = t('再次开启典礼', 'Replay the ceremony')
+
+  q('.tone').setAttribute('aria-pressed', String(ui.roast))
+  root.lang = document.documentElement.lang = t('zh-CN', 'en')
+  const labels = {
+    '.tone': ui.roast ? ['毒舌 ✓', 'Roast ✓'] : ['毒舌', 'Roast'],
+    '.invite': ['邀请朋友猜猜看 ↗', 'Challenge a friend ↗'],
+    '.notice': [
+      '链接包含候选项和答案，可被解读。不含昵称、次数、日期或对话。',
+      'The link encodes the quiz and answer. No names, counts, dates or chat text.',
+    ],
+    '[data-action="link"]': ['复制链接', 'Copy link'],
+    '.lang': ['EN', '中文'],
+    '.back': ['返回', 'Back'],
+    '.open .lead b': ['开启典礼', 'Start the show'],
+    '.open .minor': ['先看分享卡', 'Preview share cards'],
+    '.quiz .tag': ['年度口头禅', 'Catchphrase of the Year'],
+    '.quiz h2': ['这几句话里，你最常对 AI 说哪句？', 'Which of these did you say most often?'],
+    '.quiz .minor': ['直接揭晓', 'Skip to the reveal'],
+    '.won .lead b': ['生成分享卡', 'Make a share card'],
+    '[data-step="-1"]': ['← 上一奖', '← Previous'],
+    '[data-step="1"]': ['下一奖 →', 'Next →'],
+    '.select b': ['分享奖项', 'Award'],
+    '[data-ratio="0"]': ['X 横版', 'X landscape'],
+    '[data-ratio="1"]': ['竖版海报', 'Portrait'],
+    '.anon b': ['匿名分享', 'Anonymous'],
+    '[data-action="save"] b': ['保存图片', 'Save image'],
+    '[data-action="show"]': ['查看原图', 'Full size'],
+    summary: ['数据来源与统计口径', 'Data and methodology'],
+    '[data-action="close"]': ['收起原图 ×', 'Close ×'],
+    '.zoom div': ['长按或右键保存图片', 'Press and hold or right-click to save'],
+  }
+  for (const [selector, pair] of Object.entries(labels)) q(selector).textContent = t(...pair)
+  const accessible = {
+    '.home': ['回到开场', 'Home'],
+    '.cup': ['刻着命令行符号的奖杯', 'Trophy with a command prompt'],
+    '.themes': ['主题', 'Theme'],
+    '.lang': ['English', '中文'],
+    '.formats': ['分享比例', 'Aspect ratio'],
+    select: ['分享奖项', 'Award'],
+    '.identity input': ['分享昵称', 'Nickname'],
+    textarea: ['分享配文', 'Caption'],
+  }
+  for (const [selector, pair] of Object.entries(accessible))
+    q(selector).setAttribute('aria-label', t(...pair))
+  nick.placeholder = t('填写昵称', 'Nickname')
+  root.setAttribute('aria-label', subtitle())
+  q('.invitation').textContent = invitation()
+  q('.sub').textContent = subtitle()
+  picker.replaceChildren(...awards().map((a, i) => new Option(a.label, i)))
+  const lines = data.demo
+    ? [t('演示数据，未读取会话。', 'Demo data. No history was read.')]
+    : Object.entries(data.sources).map(([id, r]) => {
+        const warn = [
+          r.errors && r.errors + t(' 个文件读取失败', ' unreadable files'),
+          r.malformed && r.malformed + t(' 条异常', ' invalid records'),
+          r.oversized && r.oversized + t(' 条超长记录跳过', ' oversized records skipped'),
+          r.estimated && r.estimated + t(' 条估算时间', ' estimated dates'),
+        ]
+          .filter(Boolean)
+          .join(', ')
+        return (
+          id +
+          ' · ' +
+          r.sessions +
+          t(' 场 / ', ' chats / ') +
+          r.messages +
+          t(' 条', ' prompts') +
+          (warn ? ' (' + warn + ')' : '')
+        )
+      })
+  const n = awards().filter((a) => a.lineSource).length
+  q('.sources').textContent = [
+    ...lines,
+    edition() +
+      ' · ' +
+      data.stories[ui.lang].fields.length +
+      t(
+        ' 项定制故事内容，其余使用内置文案。特别奖为娱乐解读。',
+        ' custom story fields. Defaults fill gaps. Special awards are for fun.',
+      ),
+    t(
+      '按本地自然年统计。Cursor 缺少消息时间时，用会话创建时间或文件修改时间估算。不同客户端留存范围不同。',
+      'Local calendar year. Cursor dates may use conversation start or file modification times. App history coverage varies.',
+    ),
+    t(
+      '口头禅只匹配内置短句，保留原文。关键词奖反映话题，不代表完成任务。',
+      'Catchphrases match a fixed list and retain the original language. Topics count mentions, not completed work.',
+    ),
+    n
+      ? t(
+          '个性化颁奖词 ' + n + ' 条，其余使用内置文案。',
+          n + ' personalized captions. Remaining captions use built-in text.',
+        )
+      : t('使用内置颁奖词。', 'Built-in captions.'),
+  ].join('\n')
+  applyTheme()
+}
+
+const serif = '"Songti SC","STSong","Noto Serif CJK SC",serif',
+  latin = 'Georgia,"Times New Roman",serif'
+const display = (a) => (a.id === 'phrase' ? '“' + a.title + '”' : a.title)
+const question = (a) =>
+  a.id === 'phrase'
+    ? t('你对 AI 说得最多的是哪句？', 'What do you say to AI most often?')
+    : t('今年，你和 AI 拿了什么奖？', 'Which award would you win?')
+function sheet(w, h) {
+  const cv = document.createElement('canvas')
+  cv.width = w
+  cv.height = h
+  const c = cv.getContext('2d')
+  function line(text, x, y, font, fill, limit = w - 114, align = 'center') {
+    if (ui.theme === 'arcade') font = font.replace(serif, 'monospace').replace(latin, 'monospace')
+    c.font = font
+    c.textAlign = align
+    c.fillStyle = fill
+    c.fillText(text, x, y, limit)
+  }
+  function foil(y, size) {
+    return ramp(c.createLinearGradient(0, y - size, 0, y + 4), palette().foil)
+  }
+  function caption(text, x, y, size, color, limit = w - 114, align = 'center') {
+    const font = 'bold ' + size + 'px ' + (ui.theme === 'arcade' ? 'monospace' : serif)
+    c.font = font
+    if (c.measureText(text).width < limit * 1.23) return line(text, x, y, font, color, limit, align)
+    const parts = ui.lang === 'en' ? text.split(' ') : Array.from(text)
+    const joiner = ui.lang === 'en' ? ' ' : ''
+    const at = Math.floor(parts.length / 2)
+    if (!at) return line(text, x, y, font, color, limit, align)
+    const split = /^[，。！？”]/.test(parts[at]) ? at + 1 : at
+    const pair = [parts.slice(0, split).join(joiner), parts.slice(split).join(joiner)]
+    for (const [i, part] of pair.entries())
+      line(
+        part,
+        x,
+        y + (i - 0.5) * size,
+        'bold ' + Math.floor(size * 0.84) + 'px ' + serif,
+        color,
+        limit,
+        align,
+      )
+  }
+  return { cv, c, line, foil, caption }
+}
+function posterCanvas(index, vertical, nick = '') {
+  const { accent: gold, light: cream } = palette()
+  const award = awards()[index],
+    w = vertical ? 1080 : 1200,
+    h = vertical ? 1440 : 630
+  const { cv, c, line, foil, caption } = sheet(w, h)
+  const cx = vertical ? 540 : 926,
+    cy = vertical ? 450 : 303,
+    size = vertical ? 642 : 500
+  const label = (nick ? nick + t('的', ' · ') : '') + award.label,
+    brand = 'VIBE  AWARDS    ✦    ' + data.year + (data.demo ? '  ·  DEMO' : '')
+  backdrop(c, w, h, cx, cy, size / 2, true)
+  c.drawImage(cup, cx - size * 0.51, cy - size * 0.5, size * 1.02, size)
+  c.strokeStyle = gold + '77'
+  c.lineWidth = 1.6
+  c.strokeRect(19, 19, w - 38, h - 38)
+  for (const x of [19, w - 19]) for (const y of [19, h - 19]) star(c, x, y, 15)
+  if (!vertical) {
+    c.fillStyle = ramp(
+      c.createLinearGradient(0, 0, 730, 0),
+      ['91', 'ea', '00'].map((alpha) => palette().shade + alpha),
+    )
+    c.fillRect(0, 0, 730, h)
+    const left = (t, x, y, font, color, width = 620) => line(t, x, y, font, color, width, 'left')
+    left(brand, 70, 87, 'italic 30px ' + latin, gold)
+    left(label, 70, 180, '500 32px ' + serif, gold)
+    left(
+      display(award),
+      award.id === 'phrase' && /[一-龥]/u.test(award.title) ? 35 : 68,
+      290,
+      'bold 87px ' + serif,
+      foil(290, 87),
+      660,
+    )
+    left(award.value, 64, 443, 'italic 156px ' + latin, foil(443, 147), 420)
+    const end = 64 + Math.min(420, c.measureText(award.value).width)
+    left(award.unit, end + 22, 440, 'bold 43px ' + serif, gold, Math.min(195, 677 - end))
+    caption(award.line, 70, 518, 38, cream, 640, 'left')
+    left(question(award), 70, 583, '26px sans-serif', gold)
+    line('#VibeAwards', 1120, 583, 'italic 30px ' + latin, gold, 340, 'right')
+  } else {
+    line(brand, 540, 116, 'italic 48px ' + latin, gold)
+    line('—    ' + label + '    —', 540, 796, '500 44px ' + serif, gold)
+    line(display(award), 540, 944, 'bold 120px ' + serif, foil(944, 120))
+    line(award.value, 500, 1140, 'italic 208px ' + latin, foil(1140, 208), 675)
+    line(
+      award.unit,
+      532 + Math.min(675, c.measureText(award.value).width) / 2,
+      1135,
+      'bold 56px ' + serif,
+      gold,
+      175,
+      'left',
+    )
+    caption(award.line, 540, 1252, 56, cream)
+    line(question(award) + '    #VibeAwards', 540, 1365, '36px sans-serif', gold)
+  }
+  return cv
+}
+
+// Render by frame number rather than wall clock so a slow computer cannot drop frames.
+const movie = sheet(1080, 1920)
+function movieFrame(seconds) {
+  const { accent: gold, light: cream } = palette()
+  const { c, cv, line, foil } = movie
+  const fade = (x) => Math.max(0, Math.min(1, x))
+  const ease = (x) => 1 - (1 - fade(x)) ** 3
+  const story = data.film === 30
+  const beat = Math.min(5, Math.floor(seconds / 5))
+  const chapter = story
+    ? [0, 1, 2, 3, 1, 3][beat]
+    : seconds < 3
+      ? 0
+      : seconds < 7
+        ? 1
+        : seconds < 11
+          ? 2
+          : 3
+  const local = story ? seconds % 5 : seconds - [0, 3, 7, 11][chapter]
+  const script = data.stories[ui.lang].script
+  const list = awards()
+  const focus =
+    beat === 1
+      ? list.find((x) => x.id === 'persona')
+      : beat === 2
+        ? list.find((x) => x.id === data.stories[ui.lang].focus)
+        : list[0]
+  const a = story ? focus || list[0] : list[chapter === 2 ? 1 : 0] || list[0]
+  const entrance = ease(local / 0.84)
+  const y = 752 + Math.sin(seconds * 2) * 12
+  backdrop(c, 1080, 1920, 540, y, 445, true)
+  c.save()
+  c.globalAlpha = fade(local * 3 + 0.14) * fade(((story ? 5 : chapter === 0 ? 3 : 4) - local) * 5)
+  line(
+    'VIBE  AWARDS   ✦   ' + data.year + (data.demo ? '   DEMO' : ''),
+    540,
+    213,
+    'italic 66px ' + latin,
+    gold,
+  )
+  const scale = (0.8 + 0.2 * entrance) * (0.96 + 0.04 * Math.sin(seconds))
+  c.save()
+  c.translate(540, y + 85 * (1 - entrance))
+  c.scale(scale, scale)
+  c.drawImage(cup, -459, -450, 918, 900)
+  c.restore()
+  if (chapter === 0) {
+    line(subtitle(), 540, 1360, 'bold 83px ' + serif, foil(1360, 83))
+    if (story) {
+      movie.caption(script[beat], 540, 1530, 60, cream)
+      line(invitation(), 540, 1700, '500 46px ' + serif, gold)
+    } else line(invitation(), 540, 1510, '500 55px ' + serif, cream)
+  } else if (chapter === 3) {
+    movie.caption(story ? script[beat] : a.line, 540, 1350, 72, gold)
+    line(story && beat === 3 ? '✦  ·  ·  ·  ✦' : question(a), 540, 1510, '500 65px ' + serif, cream)
+    line('#VibeAwards', 540, 1710, 'italic 55px ' + latin, gold)
+  } else {
+    line('—   ' + a.label + '   —', 540, 1250, '500 52px ' + serif, gold)
+    line(display(a), 540, 1410 + 60 * (1 - entrance), 'bold 115px ' + serif, foil(1410, 115))
+    line(
+      Math.round(a.value * ease((local - 0.3) / 1.05)) + ' ' + a.unit,
+      540,
+      1620,
+      'bold 146px ' + serif,
+      foil(1620, 146),
+    )
+    movie.caption(story ? script[beat] : a.line, 540, 1760, 55, cream)
+  }
+  c.restore()
+  const rand = seedRandom(52)
+  for (let i = 0; i < 68; i++) {
+    const x = rand() * 1080,
+      dy = (rand() * 1920 + seconds * (65 + rand() * 94)) % 1920
+    c.save()
+    c.translate(x + 32 * Math.sin(seconds + i), dy)
+    c.rotate(seconds * 1.8 + i)
+    c.fillStyle = i % 2 ? gold + '9a' : cream + '80'
+    c.fillRect(-3, -8, 6, 16)
+    c.restore()
+  }
+  return cv.toDataURL('image/jpeg', 0.94)
+}
+window.vibeMedia = { poster: (index, vertical) => posterCanvas(index, vertical).toDataURL(), movieFrame }
+
+const ui = {
+  lang: data.lang,
+  roast: !!data.roast,
+  theme: data.theme,
+  scene: 0,
+  index: 0,
+  guess: null,
+  vertical: false,
+  anonymous: true,
+  fromOpen: false,
+}
+const paper = q('.paper'),
+  poster = q('.paper img'),
+  zoom = q('.zoom'),
+  copy = q('.copybox'),
+  copyBtn = q('[data-action="copy"]')
+const picker = q('select'),
+  nick = q('.identity input')
+const award = () => awards()[ui.index]
+const fmt = (n) => n.toLocaleString('en-US')
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+let wait, anim, copyId
+function init() {
+  q('.year').textContent = data.year + (data.demo ? ' · DEMO' : '')
+  data.choices.forEach((choice, i) => {
+    const b = document.createElement('button'),
+      letter = document.createElement('i')
+    b.dataset.pick = i
+    letter.textContent = 'ABCD'[i]
+    b.append(letter, choice)
+    q('.choices').append(b)
+  })
+  localize()
+  render()
+  new ResizeObserver(paint).observe(stage)
+}
+function makePoster() {
+  const a = award()
+  poster.src = posterCanvas(ui.index, ui.vertical, ui.anonymous ? '' : nick.value.trim()).toDataURL()
+  poster.alt = a.label + ' · ' + display(a) + ' · ' + a.value + unit(a)
+  q('.zoom img').alt = poster.alt
+  q('.zoom img').src = poster.src
+  paper.classList.toggle('portrait', ui.vertical)
+  q('textarea').value = [
+    data.demo ? '[DEMO] ' + a.line : a.line,
+    a.label + ' · ' + display(a) + ' · ' + fmt(a.value) + unit(a),
+    '',
+    question(a) + ' #VibeAwards',
+  ].join('\n')
+}
+function review() {
+  const story = data.stories[ui.lang]
+  const list = awards()
+  const persona = list.find((a) => a.id === 'persona') ?? list[0]
+  q('.edition').textContent = edition()
+  q('.character').textContent = persona.title
+  q('.portrait-text').textContent = story.portrait
+  q('.prize').textContent = '✦ ' + story.special
+  q('.evidence').textContent = story.evidence
+    .map((id) => list.find((a) => a.id === id))
+    .filter(Boolean)
+    .map((a) => a.label + ' · ' + fmt(a.value) + unit(a))
+    .join('  /  ')
+  q('.recap').textContent = story.summary
+  q('.social').textContent = (data.demo ? '[DEMO] ' : '') + story.social + ' #VibeAwards'
+  q('[data-action="post"]').textContent = t('复制动态文案', 'Copy social post')
+  q('.script-toggle').textContent =
+    t('六幕视频脚本', 'Six-scene script') + (q('.script').hidden ? ' ＋' : ' −')
+  q('.script').replaceChildren(
+    ...story.script.map((line, i) => {
+      const item = document.createElement('li')
+      item.textContent = '0:' + String(i * 5).padStart(2, '0') + '  ·  ' + line
+      return item
+    }),
+  )
+  const v = q('.review video')
+  if (data.film && !v.hasAttribute('src')) {
+    v.poster = 'portrait.png'
+    v.src = 'awards.mp4'
+    v.hidden = false
+  }
+  const links = []
+  if (data.posters) links.push(['x.png', t('横版', 'Landscape')], ['portrait.png', t('海报', 'Poster')])
+  if (data.film) links.push(['awards.mp4', data.film + 's MP4'])
+  if (data.film === 30) links.push(['script.txt', t('脚本', 'Script')])
+  q('.downloads').replaceChildren(
+    ...links.map(([file, label]) => {
+      const a = document.createElement('a')
+      a.download = file
+      a.href = file
+      a.textContent = '↓ ' + label
+      return a
+    }),
+  )
+  q('.catalog').replaceChildren(
+    ...list.map((a, i) => {
+      const b = document.createElement('button')
+      b.dataset.award = i
+      b.textContent = a.label + ' · ' + fmt(a.value) + unit(a) + '  →'
+      return b
+    }),
+  )
+}
+function render() {
+  clearTimeout(wait)
+  clearTimeout(copyId)
+  cancelAnimationFrame(anim)
+  q('.quiz').classList.remove('opening')
+  const s = ui.scene,
+    a = award()
+  stage.dataset.scene = String(s)
+  if (s !== 4) q('.review video').pause()
+  zoom.hidden = true
+  q('.invite-box').hidden = true
+  copy.hidden = true
+  copyBtn.textContent = t('复制配文', 'Copy caption')
+  scenes.forEach((el, i) => (el.hidden = i !== s))
+  q('.back').dataset.go = String(
+    s === 3 ? (ui.fromOpen ? 0 : 2) : s === 2 && data.choices.length ? 1 : 0,
+  )
+  if (s === 1) all('[data-pick]').forEach((el) => el.classList.remove('picked'))
+  if (s === 2) {
+    q('.won .tag').textContent = a.label
+    q('.won h2').textContent = display(a)
+    q('.count b').textContent = fmt(a.value)
+    q('.count span').textContent = a.unit
+    q('.punch').textContent = a.line
+    q('.pager span').textContent = ui.index + 1 + ' / ' + awards().length
+    q('.verdict').textContent =
+      a.id === 'phrase' && ui.guess !== null
+        ? ui.guess === a.title
+          ? t('猜中了！你果然很了解自己。', 'You got it! You know yourself well.')
+          : t('你猜的是「' + ui.guess + '」', 'You picked “' + ui.guess + '”')
+        : a.basis
+  }
+  if (s === 4) review()
+  if (s === 3) {
+    picker.value = ui.index
+    all('[data-ratio]').forEach((e, i) =>
+      e.setAttribute('aria-pressed', String(i === Number(ui.vertical))),
+    )
+    q('.anon').setAttribute('aria-pressed', String(ui.anonymous))
+    nick.hidden = ui.anonymous
+    makePoster()
+  }
+  paint()
+}
+function go(s) {
+  if (s === 1 && !data.choices.length) s = 2
+  ui.fromOpen = s === 3 && ui.scene === 0
+  if (s < 2) {
+    ui.guess = null
+    ui.index = 0
+  }
+  ui.scene = s
+  q('details').open = false
+  render()
+  const a = award()
+  q('.speak').textContent = [
+    subtitle(),
+    q('.quiz h2').textContent,
+    a.label + '，' + a.title + '，' + a.value + unit(a),
+    t('预览分享卡', 'Preview share cards'),
+    t('年度故事', 'Year in review'),
+  ][s]
+  if (s === 2 && !reduce()) {
+    const start = performance.now(),
+      num = q('.count b')
+    const roll = (t) => {
+      const pct = Math.min(1, Math.max(0, (t - start) / 820))
+      num.textContent = fmt(Math.round(a.value * (1 - (1 - pct) ** 3)))
+      if (pct < 1) anim = requestAnimationFrame(roll)
+    }
+    roll(start)
+  }
+}
+function showOriginal() {
+  scenes[3].hidden = true
+  zoom.hidden = false
+  paint()
+  q('[data-action="close"]').focus({ preventScroll: true })
+}
+async function copyText() {
+  const target = q('textarea')
+  try {
+    await navigator.clipboard.writeText(target.value)
+    copyBtn.textContent = t('配文已复制', 'Copied!')
+  } catch {
+    copy.hidden = false
+    target.focus()
+    target.select()
+    copyBtn.textContent = t('已选中，可手动复制', 'Selected. Copy manually.')
+  }
+  copyId = setTimeout(() => (copyBtn.textContent = t('复制配文', 'Copy caption')), 2600)
+}
+poster.addEventListener('click', showOriginal)
+picker.addEventListener('change', () => {
+  ui.index = Number(picker.value)
+  render()
+})
+nick.addEventListener('input', makePoster)
+root.addEventListener('click', async (e) => {
+  const b = e.target.closest('button')
+  if (!b) return
+  const d = b.dataset
+  if (b.classList.contains('tone')) {
+    ui.roast = !ui.roast
+    localize()
+    render()
+    return
+  }
+  if (b.classList.contains('script-toggle')) {
+    q('.script').hidden = !q('.script').hidden
+    b.setAttribute('aria-expanded', String(!q('.script').hidden))
+    review()
+    return
+  }
+  if (d.action === 'post') {
+    try {
+      await navigator.clipboard.writeText(q('.social').textContent)
+      b.textContent = t('已复制', 'Copied')
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(q('.social'))
+      getSelection().removeAllRanges()
+      getSelection().addRange(range)
+      b.textContent = t('已选中，请手动复制', 'Selected, copy manually')
+    }
+    return
+  }
+  if (d.award !== undefined) {
+    ui.index = Number(d.award)
+    go(2)
+    return
+  }
+  if (d.action === 'invite') {
+    const box = q('.invite-box')
+    box.hidden = !box.hidden
+    const c = data.challenge
+    const payload = c.kind === 'phrase' ? ['p', ...c.ids, c.answer] : ['r', c.role]
+    q('.invite-box input').value =
+      'https://gdutxiaoxu.github.io/vibe-awards/guess.html#' +
+      btoa([1, ui.lang, ...payload].join('.')).replace(/=+$/, '')
+    q('[data-action="link"]').textContent = t('复制链接', 'Copy link')
+    if (!box.hidden) box.scrollIntoView({ block: 'nearest' })
+    return
+  }
+  if (d.action === 'link') {
+    const url = q('.invite-box input')
+    try {
+      await navigator.clipboard.writeText(url.value)
+      b.textContent = t('已复制', 'Copied!')
+    } catch {
+      url.select()
+      b.textContent = t('已选中', 'Selected')
+    }
+    return
+  }
+  if (d.theme || b.classList.contains('lang')) {
+    if (d.theme) ui.theme = d.theme
+    else ui.lang = t('en', 'zh')
+    localize()
+    render()
+    return
+  }
+  if (d.go !== undefined) {
+    if (!zoom.hidden && b.classList.contains('back')) render()
+    else go(Number(d.go))
+    return
+  }
+  if (d.pick !== undefined) {
+    if (q('.quiz').classList.contains('opening')) return
+    ui.guess = data.choices[Number(d.pick)]
+    q('.quiz').classList.add('opening')
+    b.classList.add('picked')
+    wait = setTimeout(() => go(2), reduce() ? 0 : 465)
+    return
+  }
+  if (d.step !== undefined) {
+    ui.index = (ui.index + Number(d.step) + awards().length) % awards().length
+    go(2)
+    return
+  }
+  if (d.action === 'save') {
+    const link = document.createElement('a')
+    link.download = 'vibe-' + data.year + '-' + award().id + (ui.vertical ? '-portrait' : '-x') + '.png'
+    link.href = poster.src
+    link.click()
+    return
+  }
+  if (d.action === 'copy') {
+    copyText()
+    return
+  }
+  if (d.action === 'show') {
+    showOriginal()
+    return
+  }
+  if (d.action === 'close') {
+    render()
+    q('[data-action="show"]').focus({ preventScroll: true })
+    return
+  }
+  if (d.ratio !== undefined) ui.vertical = d.ratio === '1'
+  if (b.classList.contains('anon')) ui.anonymous = !ui.anonymous
+  render()
+})
+root.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !zoom.hidden) render()
+})
+init()
+
+})()</script></body></html>

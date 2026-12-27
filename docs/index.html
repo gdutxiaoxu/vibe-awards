@@ -6,87 +6,144 @@
     <title>Vibe Awards · Your AI coding year on stage</title>
     <meta
       name="description"
-      content="A local, bilingual awards show for Codex, Claude Code, WorkBuddy, Cursor and Antigravity. Play a demo, roast your habits or challenge a friend."
+      content="Guess your coding catchphrase, meet your persona and make a short film. Local by default. Optional AI stories."
     />
-    <meta property="og:title" content="Vibe Awards · What do you keep telling AI?" />
-    <meta property="og:image" content="https://gdutxiaoxu.github.io/vibe-awards/arcade.png" />
+    <meta property="og:title" content="Vibe Awards · What’s your AI catchphrase?" />
+    <meta property="og:image" content="https://gdutxiaoxu.github.io/vibe-awards/ai-en-velvet.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="site.css" />
+    <script defer src="site.js"></script>
   </head>
   <body>
     <nav>
       <a class="logo" href="./"><i>✦</i> VIBE AWARDS</a>
       <div>
-        <button id="lang">中文</button><a href="https://github.com/gdutxiaoxu/vibe-awards">GitHub ↗</a>
+        <button id="lang">中文</button><a href="https://github.com/gdutxiaoxu/vibe-awards">GitHub ↗</a
+        ><a href="https://www.npmjs.com/package/vibe-awards">npm ↗</a>
       </div>
     </nav>
     <main>
-      <section>
-        <div class="kicker" data-zh="年度 AI 编程颁奖典礼">THE AI CODING AWARDS</div>
-        <h1 data-zh="这一年，<br>你最常对 AI<br><em>说哪句？</em>">
-          What’s your<br /><em>AI catchphrase?</em>
-        </h1>
-        <p
-          data-zh="猜口头禅，揭晓开发者画像，看看哪一天让回车键印象最深。你和 AI 的年度故事，在本机生成。"
-        >
-          Meet your developer persona, relive your busiest day and let your coding habits take the stage.
-          Built from local history.
-        </p>
-        <div class="actions">
-          <a class="primary" href="demo-en.html" data-zh="体验模拟颁奖 →" id="demo">Play the demo →</a
-          ><a class="download" href="https://www.npmjs.com/package/vibe-awards" data-zh="查看 npm ↗"
-            >View on npm ↗</a
-          ><button id="copy" aria-label="Copy install command">
-            <code>npx vibe-awards</code><span>⧉</span>
-          </button>
+      <section class="hero">
+        <div class="intro">
+          <div class="kicker" data-zh="年度 AI 编程颁奖典礼">THE AI CODING AWARDS</div>
+          <h1 data-zh="这一年，你最常<br>对 AI <em>说哪句？</em>">
+            What’s your<br /><em>AI catchphrase?</em>
+          </h1>
+          <div class="modes">
+            <button data-mode="demo" aria-pressed="true" data-zh="纯本地版">Local</button
+            ><button data-mode="ai" aria-pressed="false" data-zh="✦ AI 增强版">✦ AI edition</button>
+          </div>
+          <p id="description" aria-live="polite"></p>
+          <div class="actions">
+            <a class="primary" id="demo" href="demo-en.html" data-zh="体验模拟颁奖 →">Play the demo →</a
+            ><a href="#start" class="secondary" data-zh="在本机生成 ↘">Make yours ↘</a>
+          </div>
+          <small data-zh="网页只用虚拟数据和预制文案，不访问聊天或模型。"
+            >Synthetic history and prewritten scripts. No chat access or API calls here.</small
+          >
         </div>
-        <small id="hint" data-zh="网页演示使用虚拟数据 · 本地运行需要 Node.js 22.16+"
-          >Synthetic demo · Run locally with Node.js 22.16+</small
-        >
+        <aside>
+          <div class="rays"></div>
+          <div class="screen">
+            <video
+              muted
+              playsinline
+              loop
+              controls
+              preload="metadata"
+              poster="cup.png"
+              aria-label="15 second demo"
+            ></video>
+          </div>
+          <div class="ticket">
+            <span data-zh="年度口头禅">CATCHPHRASE</span><b data-zh="“帮忙提交一下”">“ship it”</b
+            ><em data-zh="486 次 · 演示">486 times · demo</em>
+          </div>
+        </aside>
       </section>
-      <aside>
-        <div class="orbit"></div>
-        <img src="cup.png" alt="Golden terminal trophy" />
-        <div class="ticket">
-          <span data-zh="我的年度口头禅">MY CATCHPHRASE</span><b data-zh="“帮忙提交一下”">“ship it”</b
-          ><em data-zh="486 次 · 演示">486 times · demo</em>
+      <div class="agents">
+        <span>Codex</span><span>Claude Code</span><span>WorkBuddy</span><span>Cursor</span
+        ><span>Google Antigravity</span>
+      </div>
+      <section class="showcase">
+        <div class="kicker">01 &nbsp; / &nbsp; THE GALLERY</div>
+        <h2 data-zh="选一张，晒出你的年度奖项。">Pick a look for your awards.</h2>
+        <div class="gallery">
+          <a data-theme="velvet"
+            ><img width="900" height="472" alt="Velvet" /><span data-zh="典礼金 · 年度口头禅"
+              >Velvet · Catchphrase</span
+            ></a
+          >
+          <a data-theme="aurora"
+            ><img width="900" height="472" alt="Aurora" /><span data-zh="极光银 · 开发者画像"
+              >Aurora · Persona</span
+            ></a
+          >
+          <a data-theme="arcade"
+            ><img width="900" height="472" alt="Arcade" /><span data-zh="像素街机 · 年度名场面"
+              >Arcade · Busiest day</span
+            ></a
+          >
         </div>
-      </aside>
+      </section>
+      <section id="start">
+        <div class="kicker">02 &nbsp; / &nbsp; GET STARTED</div>
+        <h2 data-zh="在你的电脑上，开启典礼。">Bring the show home.</h2>
+        <p data-zh="需要 Node.js 22.16+。先用虚拟数据试跑，再选择如何生成自己的报告。">
+          Requires Node.js 22.16+. Try a synthetic run, then choose how to make your own report.
+        </p>
+        <button class="copy" id="copy"><code></code><span>⧉</span></button>
+        <div class="methods">
+          <article>
+            <h3 data-zh="纯本地 · CLI">Local · CLI</h3>
+            <p data-zh="在本机统计今年的会话，使用内置文案，无需模型。">
+              Count this year’s chats and use built-in text. No model required.
+            </p>
+            <button class="copy"><code id="local"></code><span>⧉</span></button>
+          </article>
+          <article>
+            <h3>✦ Agent Skill</h3>
+            <p data-zh="全局安装后，以 Codex 为例。重新加载技能，让当前 Agent 基于汇总写年度故事。">
+              Install for Codex, reload skills, then ask your agent to write your story from aggregate
+              stats.
+            </p>
+            <button class="copy">
+              <code>npm install -g vibe-awards vibe-awards skill install codex</code><span>⧉</span>
+            </button>
+            <button class="copy prompt">
+              <code
+                data-zh="用 vibe-awards 根据汇总数据写双语颁奖词、特别奖和年度故事，生成故事短片并打开报告。"
+                >Use vibe-awards to write bilingual captions, a special award and a story from the
+                totals. Render the story film in English and open my report.</code
+              ><span>⧉</span>
+            </button>
+          </article>
+          <article>
+            <h3 data-zh="模型 API">Model API</h3>
+            <p data-zh="配置模型后，命令会把统计摘要和命中的词典短语发给指定服务。不会发送原始聊天。">
+              After setup, this sends counts and a matched dictionary phrase to your endpoint. Raw
+              transcripts stay local.
+            </p>
+            <button class="copy"><code id="api"></code><span>⧉</span></button
+            ><a
+              id="guide"
+              href="https://github.com/gdutxiaoxu/vibe-awards#readme"
+              data-zh="查看配置与隐私说明 ↗"
+              >Setup and privacy ↗</a
+            >
+          </article>
+        </div>
+        <p
+          data-zh="再次查看用 npx vibe-awards view。海报需要 Chrome，视频还需 FFmpeg。运行 npx vibe-awards doctor 检查环境。"
+        >
+          Reopen with npx vibe-awards view. Posters need Chrome and videos also need FFmpeg. Check with
+          npx vibe-awards doctor.
+        </p>
+      </section>
     </main>
     <footer>
-      <span>Codex</span><span>Claude Code</span><span>WorkBuddy</span><span>Cursor</span
-      ><span>Google Antigravity</span>
+      ✦ VIBE AWARDS &nbsp; / &nbsp; Apache-2.0
+      <a href="https://github.com/gdutxiaoxu/vibe-awards/releases">GitHub Releases ↗</a>
     </footer>
-    <script>
-      const button = document.getElementById('lang')
-      let zh = navigator.language.startsWith('zh')
-      function render() {
-        document.documentElement.lang = zh ? 'zh-CN' : 'en'
-        button.textContent = zh ? 'EN' : '中文'
-        document.querySelectorAll('[data-zh]').forEach((el) => {
-          el.dataset.en ??= el.innerHTML
-          el.innerHTML = zh ? el.dataset.zh : el.dataset.en
-        })
-        document.getElementById('demo').href = zh ? 'demo-zh.html' : 'demo-en.html'
-      }
-      button.onclick = () => {
-        zh = !zh
-        render()
-      }
-      document.getElementById('copy').onclick = async () => {
-        const icon = document.querySelector('#copy span')
-        try {
-          await navigator.clipboard.writeText(document.querySelector('#copy code').textContent)
-          icon.textContent = '✓'
-        } catch {
-          const r = document.createRange()
-          r.selectNodeContents(document.querySelector('code'))
-          getSelection().removeAllRanges()
-          getSelection().addRange(r)
-        }
-        setTimeout(() => (icon.textContent = '⧉'), 1800)
-      }
-      render()
-    </script>
   </body>
 </html>

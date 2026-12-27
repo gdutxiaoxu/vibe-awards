@@ -6,18 +6,38 @@ Turn local AI coding sessions into an interactive, offline awards show. Guess yo
 
 把你和 AI 的一年，变成一场颁奖典礼。支持 **Codex、Claude Code、WorkBuddy、Cursor 和 Google Antigravity**。演示图片来自程序构造的虚拟记录。
 
-![Vibe Awards demo](https://gdutxiaoxu.github.io/vibe-awards/demo.png)
+[**纯本地版演示**](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [**AI 增强版演示**](https://gdutxiaoxu.github.io/vibe-awards/ai-zh.html) · [观看 15 秒短片](https://gdutxiaoxu.github.io/vibe-awards/ai-zh.mp4)
+
+| 15 秒颁奖动画 | 你的分享卡 |
+| --- | --- |
+| ![虚拟颁奖动画](https://gdutxiaoxu.github.io/vibe-awards/preview-zh.gif) | ![颁奖词](https://gdutxiaoxu.github.io/vibe-awards/ai-zh-velvet.jpg) ![画像](https://gdutxiaoxu.github.io/vibe-awards/ai-zh-aurora.jpg) |
 
 ## 快速开始
 
-需要 Node.js 22.16+ 和 npm。第一条命令使用虚拟数据，第二条命令在本机读取支持的会话记录。
+需要 Node.js 22.16+ 和 npm。前两条命令只使用虚拟记录。AI 演示使用预制样例，无需 API Key。第三条读取本机支持的会话，生成你自己的纯本地报告。
 
 ```sh
-npx vibe-awards --demo
-npx vibe-awards
+npx vibe-awards --demo --open
+npx vibe-awards --demo --enhanced --open
+npx vibe-awards --open
 ```
 
-打开命令行打印的 `index.html`。点击「开启典礼」猜口头禅，用「下一奖」查看其他奖项。可以直接选「先看分享卡」，切换奖项、横竖版和昵称。支持在浏览器中保存 PNG 和复制配文。
+| 跑法 | 如何生成自己的报告 | 数据如何处理 |
+| --- | --- | --- |
+| 纯本地 | `npx vibe-awards --open` | 本机统计，内置颁奖词与脚本 |
+| 当前 Agent | [安装 Skill](#agent-skill) 后说「用 vibe-awards 依据统计写中英文颁奖词、特别奖和年度故事，导出故事片并打开」 | Agent 读取汇总，CLI 用 `--lines` 导入，无需另配模型。请考虑客户端自身的数据处理方式 |
+| 自配 API | 设置模型后运行 `npx vibe-awards --ai --style narrator --open` | 显式向指定服务发送有限汇总。见下方[模型配置](#个性化颁奖词) |
+
+点击「开启典礼」猜口头禅，或从「年度故事与奖项」查看画像、特别奖依据、年度总结、可复制的分享配文和六幕脚本。导出媒体后可在这里播放短片和下载文件。播放与下载需要保留同目录的媒体。页面顶部可切换三种主题、语言和毒舌文案。
+
+```sh
+npx vibe-awards doctor          # 检查数据目录和可选依赖，不请求模型
+npx vibe-awards list            # 当前目录下一级的报告，按网页修改时间排序
+npx vibe-awards view            # 打开其中最近的报告
+npx vibe-awards view ./my-show  # 指定已有报告目录
+```
+
+也可把 `list` 的父目录作为参数。用 `--open` 自动打开，或双击打印的 `index.html`，无需服务器。macOS 可执行 `open "./my-show/index.html"`。源码目录直接用 `node bin/vibe-awards.js --demo --open`。如果镜像版本滞后，可在仓库外使用 `npx --registry=https://registry.npmjs.org/ vibe-awards@0.4.0 --demo --open`。
 
 ## 使用 npm 安装
 
@@ -44,6 +64,14 @@ vibe-awards --source codex --video
 | `awards.json` | 各来源计数、异常数、奖项依据和候选短句 |
 | `x.png`、`portrait.png` | `--png` 导出首个奖项的匿名图片，1200 × 630 和 1080 × 1440 |
 | `awards.mp4` | `--video` 同时导出两张图片和 15 秒静音竖版视频，1080 × 1920，24 fps |
+| `awards.mp4`、`script.txt` | `--story` 导出两张海报和 30 秒六幕竖屏故事片，默认静音 |
+| `voice/` | macOS 用 `--narrate` 生成带本机合成旁白的故事片，并保留六段语音。需 ffprobe 和 Tingting 或 Samantha 声音 |
+
+```sh
+vibe-awards --demo --enhanced --story --open
+vibe-awards --demo --enhanced --narrate --open
+vibe-awards --lines captions.json --story --open
+```
 
 批量导出使用本机 Chrome，可通过环境变量 `VIBE_CHROME` 指定兼容 Chromium 的可执行文件。视频还需要 PATH 中的 FFmpeg 和 libx264。渲染设备需要支持中文的字体。无需下载浏览器即可使用基础 CLI。媒体生成失败时，已生成的 HTML 和 JSON 仍然可用。
 
@@ -71,9 +99,17 @@ vibe-awards --theme aurora --lang zh --video
 {"test":{"zh":"我听见应该能跑，就想看测试。","en":"Probably works is my cue to test."}}
 ```
 
-键对应 `awards.json` 里的奖项 ID。中文最多 26 字符，英文最多 62 字符。避免数字、标记和链接。缺失的语言或奖项会用内置文案补齐，导入文件完全不匹配时会提示错误。只允许替换颁奖词。
+键对应 `awards.json` 里的奖项 ID。中文最多 26 字符，英文最多 62 字符。避免数字、标记和链接。缺失的语言或奖项会用内置文案补齐，导入文件完全不匹配时会提示错误。模型不能修改统计值或奖项依据。还可以在同一 JSON 加入 `story`，字段与字数限制见 [Skill 说明](skills/vibe-awards/SKILL.md)。`story.evidence` 引用已存在的奖项 ID，`story.zh` 与 `story.en` 各包含 `portrait`、`summary`、`special`、`social` 和六句 `script`。无效字段单独回退。请在分享前检查解读。
 
 可选命令 `--ai` 会请求用户配置的兼容 Chat Completions 的接口，发送会话数、输入总数、奖项 ID 和计数、画像类别、命中的词典短语。请先确认服务商及其数据处理方式。URL 填到 API 根路径（例如本地服务的 `http://127.0.0.1:1234/v1`），程序自动追加 `/chat/completions`。远程服务须使用 HTTPS。通过环境变量设置 `VIBE_AI_BASE_URL`、`VIBE_AI_MODEL` 和按需提供的 `VIBE_AI_KEY`。超时、错误或文案不合规时给出提示并回退。不要把密钥写入命令、报告或仓库。
+
+配置好环境变量后可选 `--style witty|warm|roast|friend|cinema|narrator`，分别为幽默、温暖、调侃、朋友、电影、AI 自述。`--style` 影响模型请求，`--roast` 是单独的内置毒舌开关。终端和页面底部显示实际使用的个性化内容数量。
+
+```sh
+export VIBE_AI_BASE_URL="http://127.0.0.1:1234/v1"
+export VIBE_AI_MODEL="your-model-id"
+vibe-awards --ai --style narrator --story --open
+```
 
 ## Agent Skill
 
@@ -116,7 +152,7 @@ Codex 和 Claude Code 的会话目录也支持 `CODEX_HOME` 和 `CLAUDE_CONFIG_D
 npm ci
 npm test
 npm run test:browser
-npm run build:site
+npm run build:site         # 加 -- --films 重新生成官网 MP4 和 GIF
 npm run test:site
 npm pack --dry-run
 ```

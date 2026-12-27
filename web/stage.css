@@ -804,3 +804,94 @@ html[data-look='arcade'] {
     width: 31px;
   }
 }
+#vibe26 .quick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+#vibe26 .library {
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#vibe26 .open .year,
+#vibe26 .edition {
+  letter-spacing: 0.11em;
+  font-size: clamp(11px, 3cqw, 15px);
+}
+#vibe26 .review {
+  max-width: 670px;
+  padding: 25px 18px;
+  margin: auto;
+  gap: 16px;
+  color: var(--light);
+  overflow-wrap: anywhere;
+}
+#vibe26 .review h2 {
+  font: 600 clamp(28px, 8cqw, 48px)/1.25 var(--ch);
+}
+#vibe26 .review p {
+  font: 17px/1.7 var(--ch);
+  margin: 0;
+  text-wrap: pretty;
+}
+#vibe26 .review article {
+  width: 100%;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding: 19px 10px;
+}
+#vibe26 .review h3 {
+  font: 600 24px var(--ch);
+  color: var(--accent);
+  margin: 0;
+}
+#vibe26 .evidence {
+  font-size: 13px;
+  color: var(--accent);
+  margin: 10px auto;
+}
+#vibe26 .catalog {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 6px;
+}
+#vibe26 .catalog button {
+  padding: 9px 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--shade) 75%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+#vibe26 .catalog button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#vibe26 .review video {
+  width: min(100%, 290px);
+  aspect-ratio: 9/16;
+  background: #000;
+  border-radius: 14px;
+}
+#vibe26 .downloads {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#vibe26 .downloads a {
+  color: var(--accent);
+}
+
+#vibe26 .script {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  line-height: 2;
+}
+#vibe26 .script-toggle {
+  color: var(--accent);
+}

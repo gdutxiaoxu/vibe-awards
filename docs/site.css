@@ -12,7 +12,7 @@ body {
   max-width: 1250px;
   min-height: 100svh;
   padding: 0 5%;
-  background: radial-gradient(ellipse at 78% 44%, #4e2418 0%, #1f0e11 31%, #0e090b 69%) fixed;
+  background: radial-gradient(ellipse at 78% 38%, #4e2418 0%, #1f0e11 31%, #0e090b 69%) fixed;
   color: var(--text);
   font:
     16px/1.6 system-ui,
@@ -56,149 +56,6 @@ a:hover {
   filter: brightness(1.16);
   text-decoration: underline;
 }
-main {
-  display: grid;
-  grid-template-columns: 1.28fr 1fr;
-  align-items: center;
-  gap: 25px;
-  min-height: clamp(540px, 74svh, 850px);
-  padding: 42px 0;
-}
-.kicker,
-.ticket span {
-  font: bold 12px/1.5 system-ui;
-  letter-spacing: 0.22em;
-  color: var(--gold);
-}
-.kicker:before {
-  content: '✦';
-  margin-right: 10px;
-}
-h1 {
-  font:
-    normal clamp(52px, 6.45vw, 90px)/1.03 Didot,
-    Georgia,
-    serif;
-  letter-spacing: -0.06em;
-  margin: 24px 0;
-}
-h1 em {
-  font-weight: 400;
-  color: var(--gold);
-}
-:lang(zh) h1 {
-  font-family: 'Songti SC', serif;
-  letter-spacing: 0.01em;
-  line-height: 1.12;
-}
-p {
-  max-width: 490px;
-  color: #d9c9bb;
-  font-size: clamp(16px, 1.45vw, 19px);
-  text-wrap: pretty;
-}
-.actions {
-  gap: 12px;
-  margin: 32px 0 10px;
-  flex-wrap: wrap;
-}
-.primary,
-#copy,
-.answers button {
-  padding: 13px 20px;
-  border-radius: 12px;
-  min-height: 54px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.primary {
-  font-weight: 650;
-  background: linear-gradient(110deg, #ffcb75, #fff1bf);
-  color: #2b1707;
-}
-#copy,
-.answers button {
-  background: #120d10;
-  border: 1px solid var(--edge);
-  color: var(--gold);
-  font-size: 15px;
-}
-#copy span {
-  margin-left: 14px;
-}
-small {
-  font-size: 13px;
-  color: #c7afa3;
-}
-aside {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-}
-aside img {
-  width: 100%;
-  filter: drop-shadow(0 18px 22px #09010090);
-}
-.orbit,
-.orbit:after,
-.orbit:before {
-  position: absolute;
-  inset: 9% 2%;
-  border: 1px solid var(--edge);
-  border-radius: 50%;
-  z-index: -1;
-}
-.orbit {
-  background: repeating-conic-gradient(from 20deg, #f4b85e09 0deg 3deg, transparent 3deg 9deg);
-  box-shadow: 0 0 100px #db711638;
-}
-.orbit:before,
-.orbit:after {
-  inset: 4%;
-  content: '';
-}
-.orbit:after {
-  inset: 14%;
-  background: radial-gradient(#ffda78aa, #fa962b00 70%);
-}
-.ticket {
-  position: absolute;
-  bottom: 2%;
-  right: 0;
-  border: 1px solid #ffcf8370;
-  background: #2b1516;
-  box-shadow: 0 8px 24px #1503099c;
-  border-radius: 12px;
-  padding: 18px 24px;
-  transform: rotate(-7deg);
-  text-align: center;
-}
-.ticket b,
-.ticket em {
-  display: block;
-}
-.ticket b {
-  font: italic 34px Georgia;
-}
-.ticket em {
-  color: var(--gold);
-  font: italic 15px Georgia;
-}
-.ticket span {
-  font-size: 10px;
-}
-footer {
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-top: 1px solid var(--edge);
-  padding: 28px 0;
-  color: #cab8aa;
-  font-weight: 600;
-  font-size: 14px;
-}
 .challenge {
   max-width: 580px;
   text-align: center;
@@ -234,92 +91,348 @@ footer {
 .challenge p {
   margin: 20px auto;
 }
-@media (max-width: 780px) {
-  nav {
-    height: 68px;
-  }
-  nav div {
-    gap: 12px;
-  }
-  .logo {
-    font-size: 11px;
-  }
-  main {
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 56px 0;
+  min-height: clamp(610px, 77svh, 840px);
+}
+.kicker {
+  font: 600 12px/1.6 system-ui;
+  color: var(--gold);
+  letter-spacing: 0.19em;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, 'Songti SC', serif;
+  margin: 0;
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(44px, 5.8vw, 78px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 22px 0 30px;
+}
+h1 em {
+  color: var(--gold);
+}
+:lang(zh) h1 {
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 1.21;
+}
+:lang(zh) h1 em {
+  font-style: normal;
+}
+.modes {
+  display: inline-flex;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  background: #110b0bcc;
+}
+.modes button {
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 14px;
+}
+.modes [aria-pressed='true'] {
+  background: #5e362a;
+  color: #ffe7bb;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+p {
+  color: #dacbbf;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.intro p {
+  max-width: 470px;
+  font-size: 17px;
+  margin: 20px 0 25px;
+  min-height: 5.3em;
+}
+.actions {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.primary,
+.secondary,
+.answers button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.primary {
+  background: linear-gradient(115deg, #ffebbb, #edb662);
+  color: #341913;
+  box-shadow: 0 4px 30px #ffb24b1f;
+}
+small {
+  display: block;
+  font-size: 12px;
+  color: #c9b6a9;
+  margin-top: 16px;
+}
+aside {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+}
+.rays {
+  position: absolute;
+  inset: 2% -4%;
+  border-radius: 50%;
+  border: 1px solid #ffc98229;
+  background: repeating-conic-gradient(from 10deg, #f5ad390f 0deg 1deg, transparent 2deg 6deg);
+  mask-image: radial-gradient(#000 46%, transparent 72%);
+}
+.screen {
+  position: relative;
+  aspect-ratio: 9/16;
+  width: clamp(234px, 25vw, 308px);
+  border-radius: 24px;
+  border: 1px solid #ffd69e88;
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px #0009,
+    0 0 95px #f78d3729;
+  background: #10080a;
+}
+video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ticket {
+  position: absolute;
+  left: -10%;
+  bottom: 25%;
+  transform: rotate(-7deg);
+  box-shadow: 0 8px 32px #080001a3;
+  background: linear-gradient(130deg, #50261c, #210e10);
+  border: 1px solid #ffda9490;
+  padding: 14px 20px;
+  text-align: center;
+  border-radius: 13px;
+}
+.ticket b,
+.ticket em {
+  display: block;
+  font:
+    italic 27px Georgia,
+    'Songti SC',
+    serif;
+}
+.ticket em {
+  font-size: 15px;
+  color: var(--gold);
+  margin-top: 6px;
+}
+.ticket span {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.agents,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 15px;
+  color: #d5c5bb;
+  font-size: 14px;
+  border-block: 1px solid var(--edge);
+  padding: 26px 0;
+}
+.agents {
+  font-weight: 600;
+  justify-content: space-evenly;
+}
+.showcase,
+#start {
+  padding: 72px 0;
+}
+#start {
+  border-top: 1px solid var(--edge);
+}
+h2 {
+  text-wrap: balance;
+  font-size: clamp(30px, 3.5vw, 48px);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+.gallery,
+.methods {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  transition: transform 0.2s;
+}
+.gallery a:hover img {
+  transform: translateY(-4px);
+}
+.gallery span {
+  color: var(--gold);
+  font-size: 14px;
+}
+h3 {
+  font-size: 25px;
+  color: var(--gold);
+}
+.methods article {
+  padding: 22px;
+  background: #1c1111b0;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+}
+.methods p,
+#start > p {
+  font-size: 15px;
+}
+.methods a {
+  display: block;
+  margin-top: 22px;
+  color: var(--gold);
+  font-size: 14px;
+}
+.copy {
+  border: 1px solid var(--edge);
+  background: #0b0809db;
+  border-radius: 10px;
+  padding: 13px 15px;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  max-width: 100%;
+  text-align: left;
+}
+.copy code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.methods .copy {
+  width: 100%;
+}
+.prompt {
+  margin-top: 12px;
+  color: var(--text);
+}
+.prompt code {
+  font-family: inherit;
+}
+footer {
+  border-bottom: 0;
+}
+@media (max-width: 940px) {
+  .methods {
     grid-template-columns: 1fr;
-    text-align: center;
-    gap: 20px;
-    padding: 36px 0;
-  }
-  h1 {
-    font-size: clamp(42px, 11vw, 64px);
-    margin: 15px 0;
-  }
-  p {
-    margin: auto;
-  }
-  .actions {
-    justify-content: center;
-    gap: 8px;
-    margin-top: 20px;
-  }
-  .primary,
-  #copy {
-    font-size: 14px;
-    padding: 10px 13px;
-    min-height: 46px;
-  }
-  aside {
-    width: min(85%, 375px);
-    margin: auto;
   }
   .ticket {
-    padding: 12px 16px;
+    left: -5%;
+    bottom: 26%;
+    padding: 10px;
   }
   .ticket b {
-    font-size: 24px;
+    font-size: 20px;
   }
-  footer {
+}
+@media (max-width: 760px) {
+  nav {
+    height: 64px;
     font-size: 12px;
+  }
+  nav div {
+    gap: 11px;
+  }
+  .logo {
+    letter-spacing: 0.06em;
+    font-size: 12px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 36px 0;
+  }
+  .intro p {
+    font-size: 15px;
+    min-height: auto;
+    margin: 16px auto 20px;
+  }
+  .actions {
+    gap: 9px;
+    justify-content: center;
+  }
+  .primary,
+  .secondary {
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+  h1,
+  :lang(zh) h1 {
+    font-size: clamp(35px, 10.5vw, 56px);
+    margin: 12px 0 20px;
+  }
+  aside {
+    width: min(98%, 420px);
+    margin: auto;
+  }
+  .screen {
+    width: 210px;
+  }
+  .ticket {
+    bottom: auto;
+    top: 9%;
+    left: -2%;
+  }
+  .ticket b {
+    font-size: 16px;
+  }
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .showcase,
+  #start {
+    padding: 46px 0;
+  }
+  .agents {
+    font-size: 13px;
   }
 }
 @media (max-width: 410px) {
   .answers {
     grid-template-columns: 1fr;
   }
-  nav {
-    font-size: 12px;
-  }
   .challenge {
     margin: 10px auto;
   }
-}
-#copy {
-  max-width: 100%;
-  font-size: 13px;
-}
-#copy code {
-  overflow-wrap: anywhere;
-}
-@media (max-width: 510px) {
-  #copy {
-    font-size: 11px;
-    padding: 10px 8px;
+  nav div {
+    gap: 7px;
   }
-  #copy span {
-    margin-left: 6px;
+  .logo i {
+    margin-right: 2px;
   }
-}
-
-.download {
-  border: 1px solid var(--edge);
-  padding: 13px 18px;
-  border-radius: 12px;
-  color: var(--gold);
-  font-weight: 600;
-}
-@media (max-width: 780px) {
-  .download {
-    font-size: 14px;
-    padding: 10px 13px;
+  .modes button {
+    padding: 8px 14px;
   }
 }

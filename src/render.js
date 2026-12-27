@@ -1,8 +1,9 @@
 import { present } from './presentation.js'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { spawn } from 'node:child_process'
+import { promisify } from 'node:util'
+import { execFile, spawn } from 'node:child_process'
 import { pipeline } from 'node:stream/promises'
 import { once } from 'node:events'
 
@@ -18,7 +19,7 @@ export async function pageHTML(report) {
   return (
     '<!doctype html><html lang="' +
     (report.lang === 'en' ? 'en' : 'zh-CN') +
-    '" ><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'"><title>Vibe Awards · ' +
+    "\" ><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: file: 'self'; media-src file: 'self'; base-uri 'none'; form-action 'none'\"><title>Vibe Awards · " +
     report.year +
     '</title><style>' +
     css +
@@ -33,7 +34,41 @@ export async function pageHTML(report) {
 }
 const decode = (url) => Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')
 
-async function video(page, dest) {
+// Keep the six local speech stems beside the film for editing.
+async function speech(dir, { lang, script }) {
+  const exec = promisify(execFile)
+  const folder = join(dir, 'voice')
+  await mkdir(folder, { mode: 0o700 })
+  const inputs = [],
+    filters = []
+  for (const [i, line] of script.entries()) {
+    const path = join(folder, i + '.aiff')
+    await exec('/usr/bin/say', ['-v', lang === 'zh' ? 'Tingting' : 'Samantha', '-o', path, '--', line])
+    const { stdout } = await exec('ffprobe', [
+      '-v',
+      'error',
+      '-show_entries',
+      'format=duration',
+      '-of',
+      'csv=p=0',
+      path,
+    ])
+    const speed = Math.max(1, Number(stdout) / 4.65)
+    inputs.push('-i', path)
+    filters.push(
+      '[' +
+        (i + 1) +
+        ':a]aresample=44100,atempo=' +
+        speed +
+        ',apad,atrim=duration=5,asetpts=PTS-STARTPTS[s' +
+        i +
+        ']',
+    )
+  }
+  filters.push('[s0][s1][s2][s3][s4][s5]concat=n=6:v=0:a=1[a]')
+  return [...inputs, '-filter_complex', filters.join(';'), '-map', '0:v', '-map', '[a]', '-c:a', 'aac']
+}
+async function video(page, dest, duration, audio) {
   const fps = 24
   const processVideo = spawn(
     'ffmpeg',
@@ -51,7 +86,7 @@ async function video(page, dest) {
       'mjpeg',
       '-i',
       '-',
-      '-an',
+      ...audio,
       '-c:v',
       'libx264',
       '-pix_fmt',
@@ -65,7 +100,7 @@ async function video(page, dest) {
     { stdio: ['pipe', 'ignore', 'inherit'] },
   )
   async function* frames() {
-    for (let frame = 0; frame < fps * 15; frame++)
+    for (let frame = 0; frame < fps * duration; frame++)
       yield decode(await page.evaluate((t) => window.vibeMedia.movieFrame(t), frame / fps))
   }
   const [[code]] = await Promise.all([
@@ -74,7 +109,7 @@ async function video(page, dest) {
   ])
   if (code !== 0) throw new Error('FFmpeg failed. Check that libx264 is installed.')
 }
-export async function exportMedia(dir, withVideo) {
+export async function exportMedia(dir, withVideo, narration) {
   const { chromium } = await import('playwright-core')
   const browser = await chromium
     .launch(
@@ -96,7 +131,16 @@ export async function exportMedia(dir, withVideo) {
       const url = await page.evaluate((v) => window.vibeMedia.poster(0, v), vertical)
       await writeFile(join(dir, name), decode(url), { flag: 'wx', mode: 0o600 })
     }
-    if (withVideo) await video(page, join(dir, 'awards.mp4'))
+    if (withVideo) {
+      const audio = narration
+        ? await speech(dir, narration).catch(() => {
+            throw new Error(
+              'Narration needs macOS say (Tingting/Samantha) and ffprobe. Try --story without --narrate.',
+            )
+          })
+        : ['-an']
+      await video(page, join(dir, 'awards.mp4'), withVideo === 30 ? 30 : 15, audio)
+    }
   } finally {
     await browser.close()
   }

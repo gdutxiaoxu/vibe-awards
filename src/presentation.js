@@ -1,3 +1,4 @@
+import { makeStory } from './story.js'
 import { englishSpotlight, roastLine } from './spotlight.js'
 import { phrases } from './awards.js'
 export const themes = ['velvet', 'aurora', 'arcade']
@@ -92,7 +93,15 @@ function translate(a, lang) {
 }
 export function present(
   report,
-  { lang = 'zh', theme = 'velvet', roast = false, lines = {}, origin = 'built-in' } = {},
+  {
+    lang = 'zh',
+    theme = 'velvet',
+    roast = false,
+    lines = {},
+    origin = 'built-in',
+    story,
+    film = false,
+  } = {},
 ) {
   const versions = {}
   const sequence = [...report.awards]
@@ -123,6 +132,10 @@ export function present(
   return {
     ...report,
     challenge,
+    film,
+    stories: Object.fromEntries(
+      languages.map((locale) => [locale, makeStory(versions[locale], locale, story, origin)]),
+    ),
     roast,
     lang,
     theme,

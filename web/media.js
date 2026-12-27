@@ -110,14 +110,32 @@ function movieFrame(seconds) {
   const { c, cv, line, foil } = movie
   const fade = (x) => Math.max(0, Math.min(1, x))
   const ease = (x) => 1 - (1 - fade(x)) ** 3
-  const chapter = seconds < 3 ? 0 : seconds < 7 ? 1 : seconds < 11 ? 2 : 3
-  const local = seconds - [0, 3, 7, 11][chapter]
-  const a = awards()[chapter === 2 ? 1 : 0] || awards()[0]
+  const story = data.film === 30
+  const beat = Math.min(5, Math.floor(seconds / 5))
+  const chapter = story
+    ? [0, 1, 2, 3, 1, 3][beat]
+    : seconds < 3
+      ? 0
+      : seconds < 7
+        ? 1
+        : seconds < 11
+          ? 2
+          : 3
+  const local = story ? seconds % 5 : seconds - [0, 3, 7, 11][chapter]
+  const script = data.stories[ui.lang].script
+  const list = awards()
+  const focus =
+    beat === 1
+      ? list.find((x) => x.id === 'persona')
+      : beat === 2
+        ? list.find((x) => x.id === data.stories[ui.lang].focus)
+        : list[0]
+  const a = story ? focus || list[0] : list[chapter === 2 ? 1 : 0] || list[0]
   const entrance = ease(local / 0.84)
   const y = 752 + Math.sin(seconds * 2) * 12
   backdrop(c, 1080, 1920, 540, y, 445, true)
   c.save()
-  c.globalAlpha = fade(local * 3 + 0.14) * fade(((chapter === 0 ? 3 : 4) - local) * 5)
+  c.globalAlpha = fade(local * 3 + 0.14) * fade(((story ? 5 : chapter === 0 ? 3 : 4) - local) * 5)
   line(
     'VIBE  AWARDS   ✦   ' + data.year + (data.demo ? '   DEMO' : ''),
     540,
@@ -133,10 +151,13 @@ function movieFrame(seconds) {
   c.restore()
   if (chapter === 0) {
     line(subtitle(), 540, 1360, 'bold 83px ' + serif, foil(1360, 83))
-    line(invitation(), 540, 1510, '500 55px ' + serif, cream)
+    if (story) {
+      movie.caption(script[beat], 540, 1530, 60, cream)
+      line(invitation(), 540, 1700, '500 46px ' + serif, gold)
+    } else line(invitation(), 540, 1510, '500 55px ' + serif, cream)
   } else if (chapter === 3) {
-    movie.caption(a.line, 540, 1350, 72, gold)
-    line(question(a), 540, 1510, '500 65px ' + serif, cream)
+    movie.caption(story ? script[beat] : a.line, 540, 1350, 72, gold)
+    line(story && beat === 3 ? '✦  ·  ·  ·  ✦' : question(a), 540, 1510, '500 65px ' + serif, cream)
     line('#VibeAwards', 540, 1710, 'italic 55px ' + latin, gold)
   } else {
     line('—   ' + a.label + '   —', 540, 1250, '500 52px ' + serif, gold)
@@ -148,7 +169,7 @@ function movieFrame(seconds) {
       'bold 146px ' + serif,
       foil(1620, 146),
     )
-    movie.caption(a.line, 540, 1760, 55, cream)
+    movie.caption(story ? script[beat] : a.line, 540, 1760, 55, cream)
   }
   c.restore()
   const rand = seedRandom(52)
