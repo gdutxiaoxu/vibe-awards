@@ -34,12 +34,17 @@
         </p>
         <div class="actions">
           <a class="primary" href="demo-en.html" data-zh="体验模拟颁奖 →" id="demo">Play the demo →</a
+          ><a
+            class="download"
+            href="https://github.com/gdutxiaoxu/vibe-awards/releases/download/v0.3.0/vibe-awards-0.3.0.tgz"
+            data-zh="下载安装包 ↓"
+            >Download .tgz ↓</a
           ><button id="copy" aria-label="Copy install command">
-            <code>npx github:gdutxiaoxu/vibe-awards#v0.3.0</code><span>⧉</span>
+            <code>npm i -g ./vibe-awards-0.3.0.tgz</code><span>⧉</span>
           </button>
         </div>
-        <small id="hint" data-zh="演示使用虚拟数据 · 本地运行需 Node.js 22.16+"
-          >Synthetic demo · Run locally with Node.js 22.16+</small
+        <small id="hint" data-zh="虚拟数据演示 · 在下载目录安装后运行 vibe-awards · Node.js 22.16+"
+          >Synthetic demo · Install from Downloads, then run vibe-awards · Node.js 22.16+</small
         >
       </section>
       <aside>
@@ -74,7 +79,7 @@
       document.getElementById('copy').onclick = async () => {
         const icon = document.querySelector('#copy span')
         try {
-          await navigator.clipboard.writeText('npx github:gdutxiaoxu/vibe-awards#v0.3.0')
+          await navigator.clipboard.writeText('npm i -g ./vibe-awards-0.3.0.tgz')
           icon.textContent = '✓'
         } catch {
           const r = document.createRange()
