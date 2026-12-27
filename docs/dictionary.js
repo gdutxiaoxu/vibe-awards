@@ -1,0 +1,2 @@
+const phrases=["帮忙提交一下","好的，按照上面的方案开始修改","好的，开始修改","给出方案","仔细思考","继续","帮我看看","开始修改","帮忙看一下","好的","先不要修改","提交一下","continue","go ahead","ship it","fix it","looks good","please proceed"];
+const roles={"design":["蓝图建筑师","The Architect"],"test":["漏洞侦探","The Detective"],"git":["合并指挥官","The Conductor"],"visual":["画面导演","The Director"],"research":["好奇探险家","The Explorer"],"polish":["细节雕刻师","The Sculptor"],"open":["灵感发起人","The Spark"]};

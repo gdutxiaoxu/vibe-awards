@@ -1,0 +1,56 @@
+{
+  "name": "vibe-awards",
+  "version": "0.3.0",
+  "description": "Create bilingual AI coding awards, posters and a short film from local Codex, Claude Code, WorkBuddy, Cursor and Google Antigravity chats.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "bin": {
+    "vibe-awards": "bin/vibe-awards.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "skills",
+    "README.en.md"
+  ],
+  "keywords": [
+    "codex",
+    "claude-code",
+    "workbuddy",
+    "cursor",
+    "wrapped",
+    "agent-skills",
+    "antigravity"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/vibe-awards.js --demo",
+    "test:browser": "node test/browser.mjs",
+    "format": "prettier --write bin src web test scripts package.json docs/index.html docs/guess.html docs/guess.js docs/site.css",
+    "build:site": "node scripts/site.mjs",
+    "test:site": "node test/site.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  },
+  "author": "gdutxiaoxu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gdutxiaoxu/vibe-awards.git"
+  },
+  "homepage": "https://gdutxiaoxu.github.io/vibe-awards/",
+  "bugs": {
+    "url": "https://github.com/gdutxiaoxu/vibe-awards/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

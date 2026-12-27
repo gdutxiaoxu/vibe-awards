@@ -1,0 +1,125 @@
+# Vibe Awards
+
+[在线体验](https://gdutxiaoxu.github.io/vibe-awards/) · [中文演示](https://gdutxiaoxu.github.io/vibe-awards/demo-zh.html) · [English demo](https://gdutxiaoxu.github.io/vibe-awards/demo-en.html) · [Apache-2.0](LICENSE)
+
+Turn local AI coding sessions into an interactive, offline awards show. Guess your catchphrase, reveal your awards and make a share card or a 15-second film. Switch between Chinese and English and choose a gold, silver or pixel-art stage. [English guide](README.en.md)
+
+把你和 AI 的一年，变成一场颁奖典礼。支持 **Codex、Claude Code、WorkBuddy、Cursor 和 Google Antigravity**。演示图片来自程序构造的虚拟记录。
+
+![Vibe Awards demo](https://gdutxiaoxu.github.io/vibe-awards/demo.png)
+
+## 快速开始
+
+需要 Node.js 22.16+ 和 npm。从项目目录运行。演示模式不会读取个人会话。
+
+```sh
+npm ci
+npm run demo
+node bin/vibe-awards.js
+```
+
+打开命令行打印的 `index.html`。点击「开启典礼」猜口头禅，用「下一奖」查看其他奖项。可以直接选「先看分享卡」，切换奖项、横竖版和昵称。支持在浏览器中保存 PNG 和复制配文。
+
+## 使用 npm 安装
+
+可以直接从 GitHub 安装指定版本，也可以在源码目录用 npm pack 生成本地安装包。
+
+```sh
+npm install -g github:gdutxiaoxu/vibe-awards#v0.3.0
+vibe-awards --help
+vibe-awards --demo
+vibe-awards --year 2026 --source codex,claude,workbuddy,cursor,antigravity
+```
+
+默认使用当前本地自然年和全部来源。在当前目录新建带时间戳的输出目录。指定 `--out` 时请使用一个尚不存在的目录，父目录需存在。只读指定文件或目录时使用一个来源。
+
+```sh
+vibe-awards --source claude --input ~/.claude/projects --out my-claude-awards
+vibe-awards --source workbuddy,cursor --png
+vibe-awards --source codex --video
+```
+
+| 产物 | 如何生成 |
+| --- | --- |
+| `index.html` | 独立、离线的互动颁奖页面 |
+| `awards.json` | 各来源计数、异常数、奖项依据和候选短句 |
+| `x.png`、`portrait.png` | `--png` 导出首个奖项的匿名图片，1200 × 630 和 1080 × 1440 |
+| `awards.mp4` | `--video` 同时导出两张图片和 15 秒静音竖版视频，1080 × 1920，24 fps |
+
+批量导出使用本机 Chrome，可通过环境变量 `VIBE_CHROME` 指定兼容 Chromium 的可执行文件。视频还需要 PATH 中的 FFmpeg 和 libx264。渲染设备需要支持中文的字体。无需下载浏览器即可使用基础 CLI。媒体生成失败时，已生成的 HTML 和 JSON 仍然可用。
+
+## 画像、名场面和好友挑战
+
+- 开发者画像取命中会话最多的主题，并列时按规则顺序选择。没有主题命中时显示通用画像。只用于娱乐。
+- 年度名场面显示本地输入最多的一天及条数。并列时取最早日期，跳过估算时间。在发布图片前确认是否愿意公开该日期。
+- 加上 `--roast`，或点击页面右上角「毒舌」，可随时切换调侃文案。关闭后会恢复原来的个性化颁奖词。开关不影响统计。
+- 点击「邀请朋友猜猜看」再手动复制链接。没有口头禅时改猜开发者画像。链接片段中包含可解读的题目编号和答案，不含次数、日期、昵称和原始聊天。收到链接的人可以看到对应口头禅或画像。答题结果只在浏览器显示。
+
+## 三种主题与双语版
+
+```sh
+vibe-awards --demo --lang en --theme arcade --png
+vibe-awards --theme aurora --lang zh --video
+```
+
+`velvet` 是酒红剧院，`aurora` 是银色奖杯和极光星轨，`arcade` 是霓虹街机。页面右上角可以随时切换主题和语言。海报下载沿用页面当前选择，CLI 导出的图片和视频使用命令行参数。口头禅保留匹配原文。
+
+## 个性化颁奖词
+
+默认使用内置文案。使用 Skill 时，可以让当前 Agent 根据汇总数据写双语颁奖词，保存到私有目录，然后通过 `vibe-awards --lines captions.json` 导入。也可以自己编写文件。
+
+```json
+{"test":{"zh":"我听见应该能跑，就想看测试。","en":"Probably works is my cue to test."}}
+```
+
+键对应 `awards.json` 里的奖项 ID。中文最多 26 字符，英文最多 62 字符。避免数字、标记和链接。缺失的语言或奖项会用内置文案补齐，导入文件完全不匹配时会提示错误。只允许替换颁奖词。
+
+可选命令 `--ai` 会请求用户配置的兼容 Chat Completions 的接口，发送会话数、输入总数、奖项 ID 和计数、画像类别、命中的词典短语。请先确认服务商及其数据处理方式。URL 填到 API 根路径（例如本地服务的 `http://127.0.0.1:1234/v1`），程序自动追加 `/chat/completions`。远程服务须使用 HTTPS。通过环境变量设置 `VIBE_AI_BASE_URL`、`VIBE_AI_MODEL` 和按需提供的 `VIBE_AI_KEY`。超时、错误或文案不合规时给出提示并回退。不要把密钥写入命令、报告或仓库。
+
+## Agent Skill
+
+全局安装 CLI 后，在需要的客户端安装一次。以下命令分别复制同一份 [Skill](skills/vibe-awards/SKILL.md) 到用户技能目录，不会覆盖已有目录。按需选择，npm 安装本身不会写入这些位置。
+
+```sh
+vibe-awards skill install codex
+vibe-awards skill install claude
+vibe-awards skill install workbuddy
+vibe-awards skill install cursor
+vibe-awards skill install antigravity
+```
+
+重新加载客户端的 Skill 后可试试「用 vibe-awards 生成我的年度 AI 编程颁奖典礼和匿名海报」。CLI 必须在该客户端的 PATH 中。使用共享技能目录的多个客户端可能同时发现同一份 Skill。
+
+| 来源 | 默认记录 | Skill 安装位置 |
+| --- | --- | --- |
+| Codex | `~/.codex/sessions`、`archived_sessions` 中的 JSONL 和 JSONL.ZST | `~/.agents/skills/vibe-awards` |
+| Claude Code | `~/.claude/projects` 下的 JSONL | `~/.claude/skills/vibe-awards` |
+| WorkBuddy | `~/.workbuddy/projects` 下的 JSONL | `~/.workbuddy/skills/vibe-awards` |
+| Cursor | `~/.cursor/projects` 的 JSONL 和 agent-transcripts 文本，以及系统应用数据目录的 `Cursor/User/globalStorage/state.vscdb` | `~/.cursor/skills/vibe-awards` |
+
+| Google Antigravity | `~/.gemini/{antigravity,antigravity-cli,antigravity-ide}/brain/<ID>/.system_generated/logs/` | `~/.gemini/config/skills/vibe-awards` |
+
+按 [Google 日志目录说明](https://antigravity.google/docs/hooks/?tab=ide) 和 [技能发现规则](https://antigravity.google/docs/customization-discovery/) 接入。优先处理 `transcript_full.jsonl`，其次 `transcript.jsonl`。只统计可识别的 USER_INPUT 事件，排除缺少日期的记录和明确标记的子代理。未读取其他数据库或对话摘要。可用 `--source antigravity --input PATH` 指定上述任一记录文件或其目录。
+
+Codex 和 Claude Code 的会话目录也支持 `CODEX_HOME` 和 `CLAUDE_CONFIG_DIR`。Cursor 数据库以只读方式查询，部分 Node 版本会显示内置 SQLite 的实验性提示。缺少客户端、关闭历史记录、日志格式变化、数据库锁定或文件损坏都可能影响覆盖范围。详见命令行和页面底部的来源说明。
+
+## 统计与隐私
+
+- 每个来源在年度范围内按会话 ID 计数。跨客户端分别统计，同一任务可能涉及多个会话。过滤可识别的子代理、工具结果和系统包装。仍可能包含未标记的自动输入。
+- Codex 优先使用已完成的用户消息事件，其次使用旧版事件和用户角色消息。Cursor 会合并同 ID 数据库记录与转录。缺少时间时按会话创建时间或文件修改时间估算。估算时间不计入活跃日和凌晨奖。
+- 口头禅只从内置中英文短语中匹配整句，忽略大小写、全半角及末尾常见标点。至少出现两次才进入猜题。主题奖按关键词涉及的会话数计算，不代表实际提交、验证通过或工作时长。数据不足时会减少奖项。
+- 默认本地处理，无需 API Key。只有显式指定 `--ai` 才会向模型服务发送上述汇总字段。原始对话、文件路径、会话 ID 和代码不写入报告。页面保留汇总数据，分享前请预览并核对数字，优先分享单张海报。手填昵称只绘制在本次分享卡上。
+- 一行超过 64 MiB 时跳过并计数。解析不完整会在来源报告中标注。只留存本机可读记录，无法还原已删除或云端独有的会话。
+
+## 开发
+
+```sh
+npm ci
+npm test
+npm run test:browser
+npm run build:site
+npm run test:site
+npm pack --dry-run
+```
+
+浏览器验收需要本机 Chrome。贡献解析样例请使用虚构记录。默认输出目录、开发产物和本地会话不加入版本控制。授权使用 [Apache License 2.0](LICENSE)。
